@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Urbanist Variable", "Urbanist", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #2563eb;
+  --color-brand-deep: #1d4ed8;
+  --color-brand-ink: #1e3a8a;
+  --color-brand-mist: #dbeafe;
+
+  --color-ink: #0b0f19;
+  --color-paper: #f5f6f8;
+  --color-night: #07090d;
+  --color-panel: #ffffff;
+}
+
+@layer base {
+  :root {
+    --canvas: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --sidebar: #ffffff;
+    --header: #ffffff;
+    --ink: #0b0f19;
+    --muted: #5b6472;
+    --faint: #8b93a1;
+    --line: rgba(11, 15, 25, 0.08);
+    --line-strong: rgba(11, 15, 25, 0.15);
+    --soft: rgba(11, 15, 25, 0.035);
+    --soft-strong: rgba(11, 15, 25, 0.07);
+    --green-ink: #1d4ed8;
+    --brand: #2563eb;
+    --brand-soft: rgba(37, 99, 235, 0.1);
+    --brand-ink: #1e40af;
+    --overlay: rgba(11, 15, 25, 0.48);
+    --panel-shadow: 0 1px 2px rgba(11, 15, 25, 0.04);
+  }
+
+  html {
+    overflow-x: clip;
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    --canvas: #07090d;
+    --surface: #0f1218;
+    --surface-2: #141821;
+    --sidebar: #0b0e13;
+    --header: #0b0e13;
+    --ink: #f5f7fa;
+    --muted: #9aa4b2;
+    --faint: #697386;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --soft: rgba(255, 255, 255, 0.045);
+    --soft-strong: rgba(255, 255, 255, 0.09);
+    --green-ink: #93c5fd;
+    --brand: #2563eb;
+    --brand-soft: rgba(37, 99, 235, 0.2);
+    --brand-ink: #bfdbfe;
+    --overlay: rgba(0, 0, 0, 0.64);
+    --panel-shadow: none;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-brand-mist);
+    color: var(--color-brand-ink);
+  }
+
+  html.dark ::selection {
+    background: rgba(37, 99, 235, 0.4);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .dec-panel {
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .dec-field {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid var(--line-strong);
+    background-color: var(--surface);
+    color: var(--ink);
+    padding: 0.625rem 0.875rem;
+    font-size: 14px;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .dec-field::placeholder {
+    color: var(--faint);
+  }
+
+  .dec-field:hover {
+    border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+
+  .dec-field:focus-visible {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+
+  .dec-field[aria-invalid="true"] {
+    border-color: #dc2626;
+  }
+
+  .dec-field:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .dec-table-scroll {
+    overflow-x: auto;
+  }
+
+  .dec-table-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .dec-table-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--line-strong);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DEC Fast : rendu plat et opaque du kit Liquid Glass.
+   Le moteur WebGL est désactivé (engine.ts) ; ces règles figent le repli CSS
+   pour supprimer tout flou d'arrière-plan, toute transparence et tout effet
+   liquide, sans modifier les composants ni leurs interactions.
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-glass-host] > canvas,
+[data-glass-popup] > canvas,
+[data-glass-anchor] > canvas,
+[data-glass-skip] canvas {
+  display: none !important;
+}
+
+[data-glass-letter],
+[data-glass-in],
+[data-glass-char] {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Contrôles clairs : surface opaque, bordure 1 px, ombre discrète. */
+html:not(.dark) [data-glass-host]:not(.dec-action) {
+  background-color: #ffffff !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 1px 2px rgba(11, 15, 25, 0.05) !important;
+}
+
+html.dark [data-glass-host]:not(.dec-action) {
+  background-color: var(--surface-2) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+/* Segments (GlassTabs) : piste neutre, sélection blanche ou bleue sobre. */
+[data-glass-host].dec-tabs {
+  background-color: var(--soft-strong) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+
+/* Action principale : bleu #2563EB plein, texte blanc. */
+[data-glass-host].dec-action {
+  background-color: #2563eb !important;
+  border: 1px solid #1d4ed8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.28) !important;
+}
+
+[data-glass-host].dec-action:hover {
+  background-color: #1d4ed8 !important;
+}
+
+[data-glass-host].dec-action:disabled,
+[data-glass-host].dec-action[aria-disabled="true"] {
+  opacity: 0.5 !important;
+}
+
+/* Surfaces flottantes (popovers, menus, listes, toasts) : opaques, sans flou. */
+[data-glass-popup][data-glass-off] {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 18px 50px rgba(11, 15, 25, 0.16) !important;
+}
+
+html.dark [data-glass-popup][data-glass-off] {
+  background-color: var(--surface-2) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-glass-popup] [role="listbox"],
+[data-glass-popup] [role="menu"],
+[data-glass-popup] [data-glass-list] {
+  color: var(--ink);
+}
+
+/* Dialogues : panneau net, bordure et ombre maîtrisées. */
+[data-glass-host].group\/glass {
+  background-color: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: 0 24px 64px rgba(11, 15, 25, 0.2) !important;
+}
+
+/* Anneaux de focus : un seul bleu, #2563EB. */
+[data-glass-host]:focus-visible,
+[data-glass-popup] :focus-visible,
+[data-glass-anchor]:focus-visible {
+  --tw-ring-color: #2563eb !important;
+  outline-color: #2563eb !important;
+}
+
+/* Le curseur de confirmation reste plat. */
+[data-glass-slide="disc"] {
+  box-shadow: 0 1px 2px rgba(11, 15, 25, 0.12) !important;
+}
