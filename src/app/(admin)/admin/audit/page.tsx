@@ -5,7 +5,7 @@ import { AdminGate } from '@/components/admin/AdminGate'
 
 export const metadata: Metadata = {
   title: 'Journal d’audit',
-  description: 'Traçabilité des actions réalisées dans la démonstration DEC Fast.',
+  description: 'Traçabilité des actions réalisées dans DEC Fast.',
 }
 
 export default function AdminAuditPage() {

@@ -22,18 +22,18 @@ import {
 import Link from 'next/link'
 import { useMemo, useState, type FormEvent } from 'react'
 
-import { GlassTabs, type GlassTabOption } from '@/components/liquid-glass'
+import { Tabs, type TabOption } from '@/components/controls'
 import {
-  GlassDialog,
-  GlassDialogClose,
-  GlassDialogContent,
-  GlassDialogDescription,
-  GlassDialogFooter,
-  GlassDialogIcon,
-  GlassDialogTitle,
-} from '@/components/liquid-glass/glass-dialog'
-import { GlassActionButton } from '@/components/liquid-glass'
-import { toast } from '@/components/liquid-glass/glass-toast'
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogIcon,
+  DialogTitle,
+} from '@/components/controls/dialog'
+import { ActionButton } from '@/components/controls'
+import { toast } from '@/components/controls/toaster'
 import {
   EmptyState,
   InfoNote,
@@ -70,7 +70,7 @@ const ACTION_BUTTON: Record<WorkflowActionDef['tone'], string> = {
   primary: primaryButtonClass,
   neutral: secondaryButtonClass,
   danger:
-    'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-red-600 bg-[var(--surface)] px-5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-400 dark:text-red-300',
+    'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-red-600 bg-[var(--surface)] px-5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50',
 }
 
 const DOCUMENT_REVIEW_ACTIONS: { status: RequestDocumentStatus; label: string; className: string }[] = [
@@ -84,13 +84,13 @@ const DOCUMENT_REVIEW_ACTIONS: { status: RequestDocumentStatus; label: string; c
     status: 'to_replace',
     label: 'À remplacer',
     className:
-      'border border-amber-500/50 bg-[var(--surface)] text-amber-800 hover:bg-amber-500/10 focus-visible:ring-amber-500 dark:text-amber-200',
+      'border border-amber-500/50 bg-[var(--surface)] text-amber-800 hover:bg-amber-500/10 focus-visible:ring-amber-500',
   },
   {
     status: 'non_compliant',
     label: 'Non conforme',
     className:
-      'border border-red-500/50 bg-[var(--surface)] text-red-700 hover:bg-red-500/10 focus-visible:ring-red-500 dark:text-red-300',
+      'border border-red-500/50 bg-[var(--surface)] text-red-700 hover:bg-red-500/10 focus-visible:ring-red-500',
   },
 ]
 
@@ -259,7 +259,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
     }
     setRevokeOpen(false)
     setRevokeReason('')
-    toast.success('Document de démonstration révoqué', {
+    toast.success('Document révoqué', {
       description: `${issued.documentReference} n’est plus téléchargeable et la vérification publique indique « révoqué ».`,
     })
   }
@@ -275,7 +275,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
     }
   }
 
-  const visibilityOptions: GlassTabOption<'internal' | 'citizen'>[] = [
+  const visibilityOptions: TabOption<'internal' | 'citizen'>[] = [
     { value: 'internal', label: 'Note interne' },
     { value: 'citizen', label: 'Visible du citoyen' },
   ]
@@ -339,7 +339,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
       </Panel>
 
       {request.status === 'additional_info_required' ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900 dark:text-amber-100">
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900">
           <HugeiconsIcon icon={Clock01Icon} className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Complément demandé au citoyen : le dossier est suspendu en attente de sa réponse.</p>
@@ -351,7 +351,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
       ) : null}
 
       {flaggedDocuments.length > 0 && request.status !== 'rejected' && request.status !== 'completed' ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900 dark:text-amber-100">
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900">
           <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">
@@ -370,7 +370,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
           <Panel className="p-5 sm:p-6">
             <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Informations transmises par le citoyen</h2>
             <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">
-              Comparez ces informations fictives aux pièces justificatives avant d’accepter ou de rejeter la demande.
+              Comparez ces informations aux pièces justificatives avant d’accepter ou de rejeter la demande.
             </p>
             {type ? (
               <div className="mt-4">
@@ -526,7 +526,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                   className="w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
                 />
                 {commentError ? (
-                  <p role="alert" className="mt-2 text-[12px] font-medium text-red-700 dark:text-red-300">
+                  <p role="alert" className="mt-2 text-[12px] font-medium text-red-700">
                     {commentError}
                   </p>
                 ) : null}
@@ -534,7 +534,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                   <div className="min-w-0">
                     <p className="mb-1.5 text-[11px] font-semibold tracking-[0.1em] text-[var(--muted)] uppercase">Visibilité</p>
                     <div className="overflow-x-auto pb-1">
-                      <GlassTabs
+                      <Tabs
                         className="dec-tabs"
                         size="sm"
                         aria-label="Visibilité du commentaire"
@@ -602,7 +602,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             {actions.length === 0 ? (
               <p className="mt-4 rounded-2xl border border-dashed border-[var(--line-strong)] px-4 py-3.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
                 {request.status === 'completed'
-                  ? 'Le dossier est clôturé : aucune action de workflow n’est disponible. Le document de démonstration reste consultable.'
+                  ? 'Le dossier est clôturé : aucune action de workflow n’est disponible. Le document reste consultable.'
                   : 'La demande est rejetée : aucune action de workflow n’est disponible. Le citoyen peut déposer une nouvelle demande.'}
               </p>
             ) : (
@@ -633,13 +633,13 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
               <HugeiconsIcon icon={QrCode01Icon} className="size-4 text-[var(--brand-ink)]" />
-              Document de démonstration
+              Document
             </h2>
 
             {!issued ? (
               <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--muted)]">
                 Aucun document n’a encore été émis pour cette demande. L’action « Rendre disponible », depuis le statut
-                « En préparation », génère la référence, le jeton de vérification et le PDF de démonstration.
+                « En préparation », génère la référence, le jeton de vérification et le PDF.
               </p>
             ) : (
               <div className="mt-3">
@@ -670,7 +670,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 </div>
 
                 {issued.revokedAt ? (
-                  <div className="mt-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-[12.5px] leading-relaxed text-red-900 dark:text-red-100">
+                  <div className="mt-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-[12.5px] leading-relaxed text-red-900">
                     <p className="flex items-center gap-2 font-semibold">
                       <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
                       Document révoqué le {formatDateTime(issued.revokedAt)}
@@ -731,16 +731,16 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     <p className="truncate text-[14px] font-semibold">
                       {citizen.firstName} {citizen.lastName}
                     </p>
-                    <p className="text-[12px] text-[var(--muted)]">{ROLE_LABELS[citizen.role]} · compte fictif</p>
+                    <p className="text-[12px] text-[var(--muted)]">{ROLE_LABELS[citizen.role]}</p>
                   </div>
                 </div>
                 <dl className="mt-3 flex flex-col gap-2 text-[12.5px]">
                   <div className="flex items-center justify-between gap-3">
-                    <dt className="text-[var(--muted)]">NPI fictif</dt>
+                    <dt className="text-[var(--muted)]">NPI</dt>
                     <dd className="font-mono font-semibold">{'npiDemo' in citizen ? citizen.npiDemo : 'Non renseigné'}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <dt className="text-[var(--muted)]">E-mail fictif</dt>
+                    <dt className="text-[var(--muted)]">E-mail</dt>
                     <dd className="min-w-0 truncate font-medium">{citizen.email}</dd>
                   </div>
                   {citizen.role === 'citizen' ? (
@@ -750,7 +750,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                         <dd className="font-medium tabular-nums">{maskPhone(citizen.phoneMasked)}</dd>
                       </div>
                       <div className="flex items-center justify-between gap-3">
-                        <dt className="text-[var(--muted)]">Année de naissance fictive</dt>
+                        <dt className="text-[var(--muted)]">Année de naissance</dt>
                         <dd className="font-medium tabular-nums">{citizen.birthYearDemo}</dd>
                       </div>
                     </>
@@ -764,29 +764,28 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
           <Panel className="p-5">
             <InfoNote>
-              Les informations affichées ici sont fictives et servent uniquement à la démonstration DEC Fast. Aucun
-              document officiel n’est produit.
+              Les informations affichées ici sont déclaratives et proviennent du dossier du citoyen.
             </InfoNote>
           </Panel>
         </aside>
       </div>
 
-      <GlassDialog
+      <Dialog
         open={Boolean(pendingAction)}
         onOpenChange={(open) => {
           if (!open) closeAction()
         }}
       >
-        <GlassDialogContent>
+        <DialogContent>
           {actionDef ? (
             <>
-              <GlassDialogIcon className={actionDef.tone === 'danger' ? 'bg-red-500/15 text-red-600 dark:text-red-300' : 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'}>
+              <DialogIcon className={actionDef.tone === 'danger' ? 'bg-red-500/15 text-red-600' : 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'}>
                 <HugeiconsIcon icon={actionDef.tone === 'danger' ? AlertCircleIcon : ShieldCheckIcon} />
-              </GlassDialogIcon>
-              <GlassDialogTitle>{actionDef.label}</GlassDialogTitle>
-              <GlassDialogDescription>
+              </DialogIcon>
+              <DialogTitle>{actionDef.label}</DialogTitle>
+              <DialogDescription>
                 {actionDef.description} Statut cible : {STATUS_META[actionDef.to].label}.
-              </GlassDialogDescription>
+              </DialogDescription>
               <div className="mt-2 flex flex-col gap-3">
                 <div>
                   <label htmlFor="action-comment" className="mb-1.5 block px-1 text-[12.5px] font-semibold text-[var(--ink)]">
@@ -825,7 +824,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       Visibilité du commentaire
                     </p>
                     <div className="overflow-x-auto pb-1">
-                      <GlassTabs
+                      <Tabs
                         className="dec-tabs"
                         size="sm"
                         aria-label="Visibilité du commentaire de transition"
@@ -840,18 +839,18 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 {actionError ? (
                   <p
                     role="alert"
-                    className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800 dark:text-red-200"
+                    className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800"
                   >
                     <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                     {actionError}
                   </p>
                 ) : null}
               </div>
-              <GlassDialogFooter stack={false}>
-                <GlassDialogClose type="button" variant="quiet" disabled={actionBusy} onClick={closeAction}>
+              <DialogFooter stack={false}>
+                <DialogClose type="button" variant="quiet" disabled={actionBusy} onClick={closeAction}>
                   Annuler
-                </GlassDialogClose>
-                <GlassActionButton
+                </DialogClose>
+                <ActionButton
                   type="button"
                   size="md"
                   className={`dec-action ${actionDef.tone === 'danger' ? '!bg-red-600 !border-red-700 hover:!bg-red-700' : ''}`}
@@ -862,28 +861,28 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                   onAction={confirmAction}
                 >
                   Confirmer : {actionDef.label}
-                </GlassActionButton>
-              </GlassDialogFooter>
+                </ActionButton>
+              </DialogFooter>
             </>
           ) : null}
-        </GlassDialogContent>
-      </GlassDialog>
+        </DialogContent>
+      </Dialog>
 
-      <GlassDialog
+      <Dialog
         open={revokeOpen}
         onOpenChange={(open) => {
           if (!open && !revokeBusy) setRevokeOpen(false)
         }}
       >
-        <GlassDialogContent>
-          <GlassDialogIcon className="bg-red-500/15 text-red-600 dark:text-red-300">
+        <DialogContent>
+          <DialogIcon className="bg-red-500/15 text-red-600">
             <HugeiconsIcon icon={SecurityCheckIcon} />
-          </GlassDialogIcon>
-          <GlassDialogTitle>Révoquer le document de démonstration</GlassDialogTitle>
-          <GlassDialogDescription>
+          </DialogIcon>
+          <DialogTitle>Révoquer le document</DialogTitle>
+          <DialogDescription>
             Le document {issued?.documentReference ?? ''} ne sera plus téléchargeable et la page publique de vérification
             indiquera « révoqué ». Le dossier et son historique restent conservés.
-          </GlassDialogDescription>
+          </DialogDescription>
           <div className="mt-2">
             <label htmlFor="revoke-reason" className="mb-1.5 block px-1 text-[12.5px] font-semibold text-[var(--ink)]">
               Motif de la révocation <span className="text-[var(--brand-ink)]">*</span>
@@ -896,17 +895,17 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 setRevokeReason(event.target.value)
                 if (revokeError) setRevokeError('')
               }}
-              placeholder="Ex. : erreur constatée dans les informations du document de démonstration."
+              placeholder="Ex. : erreur constatée dans les informations du document."
               className="w-full rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
             />
             {revokeError ? (
-              <p role="alert" className="mt-2 text-[12px] font-medium text-red-700 dark:text-red-300">
+              <p role="alert" className="mt-2 text-[12px] font-medium text-red-700">
                 {revokeError}
               </p>
             ) : null}
           </div>
-          <GlassDialogFooter stack={false}>
-            <GlassDialogClose
+          <DialogFooter stack={false}>
+            <DialogClose
               type="button"
               variant="quiet"
               disabled={revokeBusy}
@@ -915,7 +914,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
               }}
             >
               Annuler
-            </GlassDialogClose>
+            </DialogClose>
             <button
               type="button"
               onClick={() => void confirmRevoke()}
@@ -924,9 +923,9 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             >
               {revokeBusy ? 'Révocation en cours' : 'Confirmer la révocation'}
             </button>
-          </GlassDialogFooter>
-        </GlassDialogContent>
-      </GlassDialog>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

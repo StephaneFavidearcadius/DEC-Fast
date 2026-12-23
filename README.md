@@ -12,13 +12,13 @@
 - **Back-office** : tableau de bord d'indicateurs calculés sur les données, file des demandes avec recherche, filtres (statut, type, période), tri et pagination, détail de dossier (informations, pièces à vérifier ou non conformes, commentaires internes ou visibles du citoyen, historique, actions de workflow, émission ou révocation du document de démonstration), gestion des types de documents, gestion des comptes agents avec rôles et permissions, journal d'audit, paramètres fonctionnels et réinitialisation de la démonstration.
 - **Workflow administratif** : statuts `submitted`, `under_review`, `additional_info_required`, `processing`, `document_preparation`, `available`, `completed`, `rejected`. Les transitions sont contrôlées par une fonction métier dédiée, chaque changement crée une entrée d'historique et un événement d'audit.
 - **Document de démonstration** : PDF généré dans le navigateur (jsPDF + QR code), référence unique `DEC-DOC-...`, jeton de vérification opaque, page publique limitée qui n'affiche aucune donnée personnelle sensible (ni nom, ni NPI, ni date de naissance, ni coordonnées).
-- **Interface** : thème clair et sombre complets, barre latérale repliable, tiroir mobile, composants du kit `liquid-glass` conservés (props et interactions) mais rendus plats et opaques (aucun WebGL, aucune réfraction, aucun flou d'arrière-plan), accent bleu `#2563EB`, police Urbanist, logo et favicon DEC Fast.
+- **Interface** : thème clair unique (aucun mode sombre), page d'accueil blanche, barre latérale repliable, tiroir mobile, contrôles plats et natifs dans `src/components/controls` (aucun canvas, aucun `backdrop-filter`, aucun effet de verre), accent bleu `#2563EB`, police Urbanist, logo et favicon DEC Fast. Les accès de test sont rappelés dans un panneau discret « Accès test » du pied de page public.
 
 ## Stack réellement utilisée
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - React Hook Form et Zod pour les formulaires et la validation
-- Kit `liquid-glass` copié dans `src/components/liquid-glass` (rendu liquide désactivé par `LIQUID_RENDERING_ENABLED = false` dans `engine.ts`)
+- Contrôles plats et natifs dans `src/components/controls` (remplacement du kit `liquid-glass`, supprimé)
 - `jspdf` et `qrcode` pour le PDF de démonstration
 - Vitest, Testing Library et jsdom pour les tests
 - oxlint pour le lint
@@ -61,7 +61,7 @@ Toutes les valeurs ci-dessous sont fictives et réservées à la démonstration.
 | `9900000000002` | Kossi ADJOVI | 4 demandes préchargées : Relevé soumise, BEPC en traitement, CEP en préparation, Attestation terminée avec document de démonstration disponible |
 
 1. Aller sur `/connexion` (ou cliquer sur « Commencer une demande »).
-2. Saisir un NPI fictif ci-dessus ou cliquer sur le bouton de préremplissage.
+2. Saisir un NPI fictif ci-dessus.
 3. Cliquer sur « Recevoir le code OTP de test ». Aucun SMS n'est envoyé : le code de test s'affiche à l'écran (par défaut `135790`).
 4. Saisir le code puis cliquer sur « Se connecter ».
 
@@ -72,7 +72,7 @@ Toutes les valeurs ci-dessous sont fictives et réservées à la démonstration.
 | Agent administratif | `agent@decfast.demo` | `DecFast2026!` | Lecture, prise en charge, vérification des pièces, transitions, commentaires, émission de document. Pas de révocation, ni gestion des types, comptes, audit ou paramètres |
 | Administrateur | `admin@decfast.demo` | `DecFast2026!` | Toutes les permissions, y compris révocation, types de documents, comptes agents, audit et paramètres |
 
-Le bouton « Utiliser » de `/connexion/agent` préremplit le formulaire. Après 5 échecs, le compte est temporairement verrouillé (throttling de démonstration). Côté citoyen, les demandes de code sont limitées (5 par fenêtre de 10 minutes, 30 secondes entre deux demandes) et un code est invalidé après 5 tentatives.
+Les identifiants de test sont rappelés dans le panneau discret « Accès test » du pied de page public. Après 5 échecs, le compte est temporairement verrouillé (throttling de démonstration). Côté citoyen, les demandes de code sont limitées (5 par fenêtre de 10 minutes, 30 secondes entre deux demandes) et un code est invalidé après 5 tentatives.
 
 ### Document de démonstration à vérifier
 
@@ -80,11 +80,11 @@ Le bouton « Utiliser » de `/connexion/agent` préremplit le formulaire. Après
 - Référence : `DEC-DOC-2026-5R7T1W` (Kossi ADJOVI) - jeton : `Kp3Lm8Rt2Xv6Qn9Zs4Hc7Jd1`
 - Page publique : `/verification-document` (saisie libre) ou `/verification-document/Vf9xK2mQ7pL4tR8sN3wZ6yB1`
 
-La vérification n'affiche que le type générique, la référence du document, la référence de la demande, la date d'émission et l'état de validité de démonstration.
+La vérification n'affiche que le type générique, la référence du document, la référence de la demande, la date d'émission et l'état de validité.
 
 ### Réinitialiser la démonstration
 
-Les données sont stockées dans le `localStorage` du navigateur sous la clé `decfast-state-v1`. Un administrateur connecté peut tout réinitialiser depuis `/admin/parametres` (« Réinitialiser la démonstration »). Effacer les données du site dans le navigateur produit le même effet.
+Les données sont stockées dans le `localStorage` du navigateur sous la clé `decfast-state-v2`. Un administrateur connecté peut tout réinitialiser depuis `/admin/parametres` (« Réinitialiser les données »). Effacer les données du site dans le navigateur produit le même effet.
 
 ## Architecture
 
@@ -95,12 +95,12 @@ src/
 │   ├── (auth)/                  Connexion citoyen, connexion agent
 │   ├── (citoyen)/citoyen/       Espace citoyen (tableau de bord, demandes, notifications, profil)
 │   ├── (admin)/admin/           Back-office (tableau de bord, demandes, types, agents, audit, paramètres)
-│   ├── layout.tsx               Métadonnées, thème clair/sombre, AppProvider
-│   ├── globals.css              Jetons de design, thème, surcharges de rendu plat
+│   ├── layout.tsx               Métadonnées, thème clair unique, AppProvider
+│   ├── globals.css              Jetons de design, thème clair, styles plats
 │   └── not-found.tsx            Page 404
 ├── components/
 │   ├── providers/AppProvider.tsx  État applicatif, persistance localStorage, actions asynchrones
-│   ├── liquid-glass/            Kit de composants conservé, rendu liquide désactivé
+│   ├── controls/                Contrôles plats natifs (boutons, champs, dialogues, onglets, toasts)
 │   ├── layout/                  Coquilles publique, citoyen et admin, navigation, primitives UI
 │   ├── public/                  Vues publiques
 │   ├── auth/                    Vues d'authentification
@@ -170,12 +170,12 @@ Sur Vercel, importer le dépôt GitHub, conserver les réglages Next.js par déf
 
 ## Limites connues du MVP
 
-- **Pas de backend Supabase dans cette version** : l'authentification, les rôles, les permissions, le workflow, l'audit et la persistance sont simulés côté application et stockés dans le `localStorage` du navigateur (clé `decfast-state-v1`). Les contrôles d'accès du service protègent la logique de démonstration, mais ne constituent pas une barrière de sécurité serveur. Les migrations SQL, politiques RLS, bucket privé et Supabase Auth restent à implémenter pour une version connectée.
+- **Pas de backend Supabase dans cette version** : l'authentification, les rôles, les permissions, le workflow, l'audit et la persistance sont simulés côté application et stockés dans le `localStorage` du navigateur (clé `decfast-state-v2`). Les contrôles d'accès du service protègent la logique de démonstration, mais ne constituent pas une barrière de sécurité serveur. Les migrations SQL, politiques RLS, bucket privé et Supabase Auth restent à implémenter pour une version connectée.
 - **Aucune route API** (`src/app/api`) n'est implémentée : toutes les opérations passent par le service côté client et `AppProvider`.
 - **Persistance locale** : les données ne sont pas partagées entre appareils ni entre navigateurs et disparaissent si le stockage du navigateur est effacé. Le bouton de réinitialisation du back-office restaure le jeu de données fictif.
 - **Pièces justificatives** : seules les métadonnées sont enregistrées ; aucun fichier n'est stocké ni téléchargeable. Les pièces préchargées et téléversées portent la mention fictive.
 - **PDF de démonstration** : généré et téléchargé dans le navigateur, sans signature électronique ni valeur officielle. Le QR code pointe vers la page de vérification de l'application.
 - **Sécurité de démonstration** : l'OTP de test est fixe et affiché à l'écran ; les mots de passe des comptes agents sont des constantes de démonstration. Aucun envoi de SMS, e-mail ou notification externe n'est effectué.
 - **Hors périmètre** : paiement ou Mobile Money, vérification réelle d'identité ou de diplôme, connexion à l'ANIP, à la DEC ou à une base officielle, livraison ou retrait physiques (modes configurables mais non opérationnels), signature électronique officielle.
-- **Qualité** : les tests Vitest et Testing Library sont fournis ; Playwright et Lighthouse ne sont pas installés ni exécutés dans cette version. La vérification visuelle a été réalisée manuellement sur les thèmes clair et sombre, les principaux parcours (connexion citoyen et agent, création de demande, traitement d'un dossier, vérification publique, page 404), l'absence d'erreurs console et l'absence de débordement horizontal en vue bureau. Le rendu mobile repose sur les classes responsive et le tiroir de navigation du kit, sans test sur appareil réel.
-- **Écarts assumés par rapport au brief** : shadcn/ui, Lucide, TanStack Query, Supabase et Playwright ne sont pas utilisés ; l'interface s'appuie sur le kit `liquid-glass` existant (icônes Hugeicons, rendu plat) et sur l'état local décrit ci-dessus.
+- **Qualité** : les tests Vitest et Testing Library sont fournis ; Playwright et Lighthouse ne sont pas installés ni exécutés dans cette version. La vérification visuelle a été réalisée manuellement en thème clair, sur les principaux parcours (connexion citoyen et agent, création de demande, traitement d'un dossier, vérification publique, page 404), l'absence d'erreurs console et l'absence de débordement horizontal en vue bureau. Le rendu mobile repose sur les classes responsive et le tiroir de navigation, sans test sur appareil réel.
+- **Écarts assumés par rapport au brief** : shadcn/ui, Lucide, TanStack Query, Supabase et Playwright ne sont pas utilisés ; l'interface s'appuie sur les contrôles plats de `src/components/controls` (icônes Hugeicons) et sur l'état local décrit ci-dessus.

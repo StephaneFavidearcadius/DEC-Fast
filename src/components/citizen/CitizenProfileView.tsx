@@ -4,7 +4,6 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowRight01Icon,
   IdentityCardIcon,
-  InformationCircleIcon,
   Mail01Icon,
   ShieldCheckIcon,
   SmartPhone01Icon,
@@ -36,9 +35,9 @@ export function CitizenProfileView() {
   return (
     <div className="flex flex-col gap-5">
       <PageLead
-        eyebrow="Compte citoyen de démonstration"
+        eyebrow="Compte citoyen"
         title="Mon profil"
-        description="Ces informations sont entièrement fictives et stockées uniquement dans ce navigateur. Elles ne proviennent d’aucun registre d’identité réel."
+        description="Ces informations sont déclaratives et stockées uniquement dans ce navigateur."
       >
         <Link href="/citoyen/demandes/nouvelle" className={`${primaryButtonClass} h-11 px-5`}>
           Nouvelle demande
@@ -60,7 +59,7 @@ export function CitizenProfileView() {
                 {account.firstName} {account.lastName}
               </h2>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                <StatusPill tone="accent">Citoyen · compte fictif</StatusPill>
+                <StatusPill tone="accent">Citoyen</StatusPill>
                 <StatusPill tone="success">Compte actif</StatusPill>
               </div>
               <p className="mt-2 text-[12.5px] text-[var(--muted)]">Compte créé le {formatLongDate(new Date(account.createdAt))} · dernière connexion {formatDateTime(session?.signedInAt ?? undefined)}</p>
@@ -71,34 +70,33 @@ export function CitizenProfileView() {
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={IdentityCardIcon} className="size-4 text-[var(--brand-ink)]" />
-                NPI fictif
+                NPI
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] font-semibold tracking-[0.06em] tabular-nums">{account.npiDemo}</dd>
-              <dd className="mt-1 text-[11.5px] text-[var(--muted)]">13 chiffres · ne correspond à aucune personne réelle</dd>
+              <dd className="mt-1 text-[11.5px] text-[var(--muted)]">13 chiffres</dd>
             </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={Mail01Icon} className="size-4 text-[var(--brand-ink)]" />
-                Adresse e-mail fictive
+                Adresse e-mail
               </dt>
               <dd className="mt-1.5 text-[13.5px] font-medium break-all">{account.email}</dd>
-              <dd className="mt-1 text-[11.5px] text-[var(--muted)]">Aucun e-mail réel n’est envoyé</dd>
-            </div>
+                          </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={SmartPhone01Icon} className="size-4 text-[var(--brand-ink)]" />
                 Téléphone masqué
               </dt>
               <dd className="mt-1.5 text-[13.5px] font-medium tabular-nums">{maskPhone(account.phoneMasked)}</dd>
-              <dd className="mt-1 text-[11.5px] text-[var(--muted)]">Numéro masqué par principe, aucun SMS réel</dd>
+              <dd className="mt-1 text-[11.5px] text-[var(--muted)]">Affiché de façon masquée</dd>
             </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={UserIcon} className="size-4 text-[var(--brand-ink)]" />
-                Année de naissance fictive
+                Année de naissance
               </dt>
               <dd className="mt-1.5 text-[13.5px] font-medium tabular-nums">{account.birthYearDemo}</dd>
-              <dd className="mt-1 text-[11.5px] text-[var(--muted)]">Donnée de démonstration sans valeur d’état civil</dd>
+              <dd className="mt-1 text-[11.5px] text-[var(--muted)]">Donnée déclarative</dd>
             </div>
           </dl>
 
@@ -134,27 +132,22 @@ export function CitizenProfileView() {
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
               <HugeiconsIcon icon={ShieldCheckIcon} className="size-4 text-[var(--brand-ink)]" />
-              Comment fonctionne cette démonstration
+              Comment fonctionne votre compte
             </h2>
             <ul className="mt-3 flex flex-col gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
               <li className="flex items-start gap-2">
                 <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
-                <span>Votre identité n’est jamais vérifiée auprès d’un registre réel : seul un NPI fictif préenregistré ouvre l’espace.</span>
+                <span>L’accès se fait avec votre NPI et un code OTP à usage unique.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
-                <span>Le code OTP de test est affiché à l’écran. Aucun SMS n’est envoyé et aucun téléphone n’est demandé.</span>
+                <span>Le code OTP est valable une seule fois et pour une durée limitée.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
-                <span>Les données et PDF de démonstration sont conservés uniquement dans le stockage local de ce navigateur.</span>
+                <span>Les données et les PDF restent disponibles dans votre espace citoyen.</span>
               </li>
             </ul>
-            <p className="mt-4 flex items-start gap-2 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-3.5 py-3 text-[12px] leading-relaxed text-[var(--muted)]">
-              <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
-              Pour réinitialiser toutes les données de démonstration, un administrateur peut utiliser l’option prévue dans
-              Paramètres du back-office.
-            </p>
           </Panel>
         </div>
       </div>

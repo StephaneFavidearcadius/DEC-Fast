@@ -10,8 +10,8 @@ import {
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
-import { GlassInput } from '@/components/liquid-glass/glass-input'
-import { GlassTabs, type GlassTabOption } from '@/components/liquid-glass'
+import { TextField } from '@/components/controls/text-field'
+import { Tabs, type TabOption } from '@/components/controls'
 import { EmptyState, PageLead, PageLoading, Panel, primaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
@@ -61,14 +61,14 @@ export function CitizenRequestsView() {
       return b.updatedAt.localeCompare(a.updatedAt)
     })
 
-  const options: GlassTabOption<FilterId>[] = (Object.keys(FILTERS) as FilterId[]).map((id) => {
+  const options: TabOption<FilterId>[] = (Object.keys(FILTERS) as FilterId[]).map((id) => {
     const count = requests.filter((request) => FILTERS[id].test(request.status)).length
     return {
       value: id,
       label: (
         <span className="inline-flex items-center gap-1.5">
           {FILTERS[id].label}
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums dark:bg-white/10">{count}</span>
+          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">{count}</span>
         </span>
       ),
     }
@@ -79,7 +79,7 @@ export function CitizenRequestsView() {
       <PageLead
         eyebrow="Suivi des demandes"
         title="Mes demandes de documents"
-        description="Chaque demande fictive dispose de sa référence, de son historique et des pièces transmises. Filtrez par statut ou recherchez par référence ou type de document."
+        description="Chaque demande dispose de sa référence, de son historique et des pièces transmises. Filtrez par statut ou recherchez par référence ou type de document."
       >
         <Link href="/citoyen/demandes/nouvelle" className={`${primaryButtonClass} h-11 px-5`}>
           <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
@@ -90,7 +90,7 @@ export function CitizenRequestsView() {
       <Panel className="p-4 sm:p-5">
         <div className="flex flex-col gap-3">
           <div className="-mx-1 overflow-x-auto px-1 pb-1">
-            <GlassTabs
+            <Tabs
               className="dec-tabs"
               aria-label="Filtrer les demandes par statut"
               options={options}
@@ -100,7 +100,7 @@ export function CitizenRequestsView() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="min-w-0 flex-1">
-              <GlassInput
+              <TextField
                 name="search-requests"
                 type="search"
                 size="sm"
@@ -136,7 +136,7 @@ export function CitizenRequestsView() {
           <EmptyState
             icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
             title="Aucune demande enregistrée"
-            description="Commencez par choisir un document de démonstration : diplôme, attestation ou relevé de notes fictif."
+            description="Commencez par choisir un document : diplôme, attestation ou relevé de notes."
           >
             <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
               <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
@@ -186,7 +186,7 @@ export function CitizenRequestsView() {
                       {request.documents.length} pièce{request.documents.length > 1 ? 's' : ''} · mise à jour {timeAgo(request.updatedAt)}
                     </span>
                     {request.status === 'additional_info_required' ? (
-                      <span className="mt-1.5 block text-[12px] font-medium text-amber-800 dark:text-amber-200">
+                      <span className="mt-1.5 block text-[12px] font-medium text-amber-800">
                         Un complément est attendu : ouvrez le dossier pour transmettre une pièce ou consulter le motif.
                       </span>
                     ) : null}

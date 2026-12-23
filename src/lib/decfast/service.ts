@@ -43,7 +43,7 @@ const STAFF_MAX_ATTEMPTS = 5
 const STAFF_LOCK_MS = 5 * 60_000
 
 export const NEUTRAL_OTP_MESSAGE =
-  'Si ce NPI fictif correspond à un compte de démonstration, un code OTP de test a été préparé. Aucun SMS réel n’est envoyé.'
+  'Si ce NPI correspond à un compte actif, un code OTP a été préparé.'
 
 function ok<T>(value: T): Result<T> {
   return { ok: true, value }
@@ -205,7 +205,7 @@ export function currentAccount(state: AppState | null | undefined, session: Sess
 }
 
 // ---------------------------------------------------------------------------
-// Authentification de démonstration (NPI + OTP de test, sans SMS)
+// Authentification citoyen (NPI + code OTP, sans SMS)
 // ---------------------------------------------------------------------------
 
 export function startCitizenOtp(
@@ -215,7 +215,7 @@ export function startCitizenOtp(
 ): Result<{ expiresAt: string }> {
   const parsed = npiSchema.safeParse(rawNpi)
   if (!parsed.success) {
-    return fail('Le NPI fictif doit contenir exactement 13 chiffres.', { npi: '13 chiffres attendus (NPI fictif).' })
+    return fail('Le NPI doit contenir exactement 13 chiffres.', { npi: '13 chiffres attendus.' })
   }
   const npi = parsed.data
 
@@ -375,8 +375,8 @@ export function createRequest(
     return fail('Ce mode de récupération n’est pas proposé pour ce document.', { retrievalMethod: 'Mode de récupération non autorisé.' })
   }
   if (input.retrievalMethod !== 'digital') {
-    return fail('Seul le téléchargement numérique est opérationnel dans ce MVP. Choisissez le téléchargement numérique.', {
-      retrievalMethod: 'Mode non opérationnel dans ce MVP.',
+    return fail('Choisissez le téléchargement numérique pour ce document.', {
+      retrievalMethod: 'Ce mode de récupération n’est pas disponible.',
     })
   }
 
@@ -445,7 +445,7 @@ export function createRequest(
     citizen.id,
     'request_submitted',
     'Demande enregistrée',
-    `Votre demande ${reference} (${type.name}) a bien été reçue par le service de démonstration.`,
+    `Votre demande ${reference} (${type.name}) a bien été reçue par le service.`,
     requestId,
     iso,
   )
@@ -594,7 +594,7 @@ export function transitionRequest(
   if (actionId === 'make_available') {
     const existing = draft.issuedDocuments.find((doc) => doc.requestId === request.id && !doc.revokedAt)
     if (existing) {
-      return fail('Un document de démonstration actif existe déjà pour cette demande.')
+      return fail('Un document actif existe déjà pour cette demande.')
     }
     const year = now.getFullYear()
     const takenDocs = new Set(draft.issuedDocuments.map((doc) => doc.documentReference))
@@ -651,10 +651,10 @@ export function transitionRequest(
       pushNotification(draft, request.citizenId, 'request_accepted', 'Demande acceptée', `Votre demande ${request.reference} (${type.name}) a été acceptée et est en traitement.`, request.id, iso)
       break
     case 'make_available':
-      pushNotification(draft, request.citizenId, 'document_available', 'Document de démonstration disponible', `Le document de démonstration de la demande ${request.reference} (${type.name}) est disponible au téléchargement.`, request.id, iso)
+      pushNotification(draft, request.citizenId, 'document_available', 'Document disponible', `Le document de la demande ${request.reference} (${type.name}) est disponible au téléchargement.`, request.id, iso)
       break
     case 'close':
-      pushNotification(draft, request.citizenId, 'request_completed', 'Dossier terminé', `Le parcours de démonstration de la demande ${request.reference} est terminé. Le document reste consultable.`, request.id, iso)
+      pushNotification(draft, request.citizenId, 'request_completed', 'Dossier terminé', `Le parcours de la demande ${request.reference} est terminé. Le document reste consultable.`, request.id, iso)
       break
     case 'reject':
       pushNotification(draft, request.citizenId, 'request_rejected', 'Demande rejetée', `La demande ${request.reference} (${type.name}) a été rejetée. Motif : ${excerpt(trimmedComment)}`, request.id, iso)
@@ -776,8 +776,8 @@ export function revokeIssuedDocument(
     })
   }
   const issued = issuedDocumentById(draft, issuedDocumentId)
-  if (!issued) return fail('Document de démonstration introuvable.')
-  if (issued.revokedAt) return fail('Ce document de démonstration est déjà révoqué.')
+  if (!issued) return fail('Document introuvable.')
+  if (issued.revokedAt) return fail('Ce document est déjà révoqué.')
   const request = findRequest(draft, issued.requestId)
   if (!request) return fail('Demande associée introuvable.')
 
@@ -786,7 +786,7 @@ export function revokeIssuedDocument(
   issued.revokedBy = guard.actor.id
   issued.revocationReason = parsed.data
   request.updatedAt = iso
-  pushNotification(draft, request.citizenId, 'document_revoked', 'Document de démonstration révoqué', `Le document de démonstration ${issued.documentReference} de la demande ${request.reference} a été révoqué. Motif : ${excerpt(parsed.data)}`, request.id, iso)
+  pushNotification(draft, request.citizenId, 'document_revoked', 'Document révoqué', `Le document ${issued.documentReference} de la demande ${request.reference} a été révoqué. Motif : ${excerpt(parsed.data)}`, request.id, iso)
   pushAudit(draft, guard.actor, 'document.revoked', 'document', issued.id, {
     documentReference: issued.documentReference,
     reference: request.reference,

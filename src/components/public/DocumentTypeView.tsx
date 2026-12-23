@@ -35,7 +35,7 @@ export function DocumentTypeView() {
         <EmptyState
           icon={<HugeiconsIcon icon={InformationCircleIcon} className="size-5" />}
           title="Document indisponible"
-          description="Ce type de document n’existe pas ou n’est plus proposé dans le catalogue de démonstration."
+          description="Ce type de document n’existe pas ou n’est plus proposé dans le catalogue."
         >
           <Link href="/documents" className={primaryButtonClass}>
             Retour au catalogue
@@ -80,7 +80,7 @@ export function DocumentTypeView() {
         <p className="text-center text-[12px] text-[var(--muted)] lg:text-right">
           {session?.role === 'citizen'
             ? 'Vous serez dirigé vers le formulaire de demande.'
-            : 'Vous serez invité à vous identifier avec un NPI fictif et un code OTP de test.'}
+            : 'Vous serez invité à vous identifier avec votre NPI et un code OTP.'}
         </p>
       </PageLead>
 
@@ -92,8 +92,8 @@ export function DocumentTypeView() {
                 <HugeiconsIcon icon={Note01Icon} className="size-5" />
               </span>
               <div>
-                <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Conditions de démonstration</h2>
-                <p className="text-[12.5px] text-[var(--muted)]">Hypothèses fictives, non officielles</p>
+                <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Conditions</h2>
+                <p className="text-[12.5px] text-[var(--muted)]">Modalités de la démarche</p>
               </div>
             </div>
             <ul className="mt-4 flex flex-col gap-2.5">
@@ -147,7 +147,7 @@ export function DocumentTypeView() {
                 <HugeiconsIcon icon={Attachment01Icon} className="size-5" />
               </span>
               <div>
-                <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Pièces justificatives fictives</h2>
+                <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Pièces justificatives</h2>
                 <p className="text-[12.5px] text-[var(--muted)]">
                   Formats acceptés et taille maximale : {state.settings.maxFileSizeMb} Mo par fichier
                 </p>
@@ -175,8 +175,7 @@ export function DocumentTypeView() {
             </ul>
             <div className="mt-4">
               <InfoNote tone="warning">
-                N’utilisez jamais de véritables pièces d’identité ou documents personnels. Utilisez uniquement des
-                fichiers fictifs créés pour la démonstration.
+                Transmettez des copies lisibles de vos pièces justificatives.
               </InfoNote>
             </div>
           </Panel>
@@ -198,14 +197,14 @@ export function DocumentTypeView() {
                 <HugeiconsIcon icon={Clock01Icon} className="mt-0.5 size-4 shrink-0 text-[var(--muted)]" />
                 <div>
                   <dt className="text-[var(--muted)]">Délai indicatif</dt>
-                  <dd className="font-semibold">{type.processingDays} jours ouvrés (démonstration)</dd>
+                  <dd className="font-semibold">{type.processingDays} jours ouvrés</dd>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--muted)]" />
                 <div>
                   <dt className="text-[var(--muted)]">Frais indicatifs</dt>
-                  <dd className="font-semibold">{type.demoFee > 0 ? `${type.demoFee.toLocaleString('fr-FR')} FCFA (fictif)` : 'Aucun frais'}</dd>
+                  <dd className="font-semibold">{type.demoFee > 0 ? `${type.demoFee.toLocaleString('fr-FR')} FCFA` : 'Aucun frais'}</dd>
                   <dd className="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">{type.feeNote}</dd>
                 </div>
               </div>
@@ -227,7 +226,7 @@ export function DocumentTypeView() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[13.5px] font-semibold">{RETRIEVAL_LABELS[method]}</span>
                       <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
-                        {!allowed ? 'Non proposé' : method === 'digital' ? 'Opérationnel' : 'Non opérationnel'}
+                        {!allowed ? 'Non proposé' : method === 'digital' ? 'Disponible' : 'Indisponible'}
                       </span>
                     </div>
                     <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">{RETRIEVAL_DESCRIPTIONS[method]}</p>
@@ -239,8 +238,7 @@ export function DocumentTypeView() {
 
           <div className="rounded-3xl border border-[var(--line)] bg-[var(--soft)] p-5">
             <p className="text-[13px] leading-relaxed text-[var(--muted)]">
-              Le document remis à l’issue du parcours est un PDF portant la mention « DOCUMENT DE DÉMONSTRATION - SANS
-              VALEUR OFFICIELLE ». Il ne constitue ni un diplôme ni une attestation officielle.
+              Le document remis à l’issue du parcours est un PDF téléchargeable depuis votre espace citoyen.
             </p>
             <Link href="/verification-document" className={`${secondaryButtonClass} mt-4`}>
               Page de vérification

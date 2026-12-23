@@ -6,12 +6,12 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   'requests.transition': 'Faire évoluer le statut d’une demande',
   'requests.comment': 'Ajouter une observation ou une note interne',
   'documents.verify': 'Marquer une pièce comme vérifiée ou non conforme',
-  'documents.issue': 'Rendre un document de démonstration disponible',
-  'documents.revoke': 'Révoquer un document de démonstration',
+  'documents.issue': 'Rendre un document disponible',
+  'documents.revoke': 'Révoquer un document',
   'document_types.manage': 'Configurer les types de documents et les pièces requises',
   'agents.manage': 'Gérer les comptes agents et les rôles',
   'audit.read': 'Consulter le journal d’audit',
-  'settings.manage': 'Modifier les paramètres fonctionnels du MVP',
+  'settings.manage': 'Modifier les paramètres du service',
 }
 
 export const ALL_PERMISSIONS = Object.keys(PERMISSION_LABELS) as Permission[]

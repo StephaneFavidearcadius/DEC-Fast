@@ -36,14 +36,14 @@ export const CITIZEN_NAV: readonly NavItem[] = [
     href: '/citoyen/demandes',
     label: 'Mes demandes',
     icon: File01Icon,
-    description: 'Suivez l’avancement de chaque demande fictive.',
+    description: 'Suivez l’avancement de chaque demande.',
     badge: 'citizenRequests',
   },
   {
     href: '/citoyen/demandes/nouvelle',
     label: 'Nouvelle demande',
     icon: PlusSignIcon,
-    description: 'Déposez une nouvelle demande de document de démonstration.',
+    description: 'Déposez une nouvelle demande de document.',
   },
   {
     href: '/citoyen/notifications',
@@ -56,7 +56,7 @@ export const CITIZEN_NAV: readonly NavItem[] = [
     href: '/citoyen/profil',
     label: 'Mon profil',
     icon: UserIcon,
-    description: 'Informations fictives de votre compte citoyen de démonstration.',
+    description: 'Informations de votre compte citoyen.',
   },
 ]
 
@@ -65,7 +65,7 @@ const STAFF_NAV: readonly NavItem[] = [
     href: '/admin',
     label: 'Tableau de bord',
     icon: DashboardSquare01Icon,
-    description: 'Vue d’ensemble du traitement des demandes fictives.',
+    description: 'Vue d’ensemble du traitement des demandes.',
   },
   {
     href: '/admin/demandes',
@@ -85,21 +85,21 @@ const STAFF_NAV: readonly NavItem[] = [
     href: '/admin/agents',
     label: 'Comptes agents',
     icon: UserGroupIcon,
-    description: 'Comptes agent et administrateur de la démonstration.',
+    description: 'Comptes agents et administrateurs.',
     permission: 'agents.manage',
   },
   {
     href: '/admin/audit',
     label: 'Journal d’audit',
     icon: Audit01Icon,
-    description: 'Traçabilité des actions sensibles de la démonstration.',
+    description: 'Traçabilité des actions sensibles.',
     permission: 'audit.read',
   },
   {
     href: '/admin/parametres',
     label: 'Paramètres',
     icon: Settings02Icon,
-    description: 'Paramètres de démonstration et réinitialisation des données.',
+    description: 'Paramètres du service et réinitialisation des données.',
     permission: 'settings.manage',
   },
 ]

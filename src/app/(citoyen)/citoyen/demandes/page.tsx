@@ -4,7 +4,7 @@ import { CitizenRequestsView } from '@/components/citizen/CitizenRequestsView'
 
 export const metadata: Metadata = {
   title: 'Mes demandes',
-  description: 'Suivez l’avancement de vos demandes de documents de démonstration DEC Fast.',
+  description: 'Suivez l’avancement de vos demandes de documents DEC Fast.',
 }
 
 export default function CitizenRequestsPage() {

@@ -10,8 +10,8 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useMemo, useState } from 'react'
 
-import { Switch } from '@/components/liquid-glass/controls/Switch'
-import { toast } from '@/components/liquid-glass/glass-toast'
+import { Switch } from '@/components/controls/switch'
+import { toast } from '@/components/controls/toaster'
 import { PageLead, PageLoading, Panel, StatusPill, primaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { CategoryLabel, DocumentTypeIcon } from '@/components/shared/document-type-icon'
@@ -21,7 +21,7 @@ import { RETRIEVAL_LABELS } from '@/lib/decfast/workflow'
 import { DocumentTypeEditorDialog } from './DocumentTypeEditorDialog'
 
 export function AdminDocumentTypesView() {
-  const { state, theme, toggleDocumentType } = useApp()
+  const { state, toggleDocumentType } = useApp()
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editing, setEditing] = useState<DocumentType | null>(null)
   const [togglingId, setTogglingId] = useState<string | null>(null)
@@ -70,7 +70,7 @@ export function AdminDocumentTypesView() {
     <div className="flex flex-col gap-5">
       <PageLead
         eyebrow="Catalogue · Administration"
-        title="Types de documents de démonstration"
+        title="Types de documents"
         description="Activez ou désactivez un document, ajustez ses conditions, ses champs de formulaire et les pièces justificatives attendues. Les demandes déjà déposées conservent la configuration de leur dossier."
       >
         <button type="button" onClick={openCreate} className={`${primaryButtonClass} h-11 px-5`}>
@@ -169,7 +169,7 @@ export function AdminDocumentTypesView() {
                     <dd className="mt-0.5 text-[13px] font-semibold tabular-nums">{type.processingDays} jours</dd>
                   </div>
                   <div className="rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-2.5">
-                    <dt className="text-[10.5px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">Frais fictifs</dt>
+                    <dt className="text-[10.5px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">Frais indicatifs</dt>
                     <dd className="mt-0.5 text-[13px] font-semibold tabular-nums">
                       {type.demoFee > 0 ? `${type.demoFee.toLocaleString('fr-FR')} FCFA` : 'Gratuits'}
                     </dd>
@@ -191,7 +191,7 @@ export function AdminDocumentTypesView() {
                     {type.allowedRetrievalMethods.map((method) => (
                       <span key={method} className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium">
                         {RETRIEVAL_LABELS[method]}
-                        {method === 'digital' ? '' : ' (non opérationnel)'}
+
                       </span>
                     ))}
                   </div>
@@ -206,7 +206,6 @@ export function AdminDocumentTypesView() {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-3.5">
                   <div className="min-w-0">
                     <Switch
-                      theme={theme}
                       color="#2563EB"
                       size="sm"
                       checked={type.isActive}

@@ -5,7 +5,7 @@ import { AdminSettingsView } from '@/components/admin/AdminSettingsView'
 
 export const metadata: Metadata = {
   title: 'Paramètres',
-  description: 'Paramètres fonctionnels de la démonstration DEC Fast.',
+  description: 'Paramètres fonctionnels du service DEC Fast.',
 }
 
 export default function AdminSettingsPage() {

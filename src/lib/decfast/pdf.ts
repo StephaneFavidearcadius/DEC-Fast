@@ -130,7 +130,7 @@ export function renderDemoPdf(model: DemoPdfModel, qrDataUrl: string): jsPDF {
   doc.text('DEC Fast', margin, 14.5)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(9)
-  doc.text('Espace de démonstration - diplômes et attestations', margin, 21.5)
+  doc.text('Espace citoyen - diplômes et attestations', margin, 21.5)
 
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(8.5)
@@ -338,11 +338,11 @@ export async function downloadDemoDocument(
   issued: IssuedDocument,
 ): Promise<void> {
   if (issued.revokedAt) {
-    throw new Error('Ce document de démonstration a été révoqué et ne peut plus être téléchargé.')
+    throw new Error('Ce document a été révoqué et ne peut plus être téléchargé.')
   }
   const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000'
   const model = buildDemoPdfModel(state, request, issued, origin)
-  if (!model) throw new Error('Impossible de préparer le document de démonstration.')
+  if (!model) throw new Error('Impossible de préparer le document.')
   const blob = await generateDemoDocumentPdf(model)
   downloadBlob(blob, pdfFilenameFor(issued.documentReference))
 }

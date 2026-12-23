@@ -2,10 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-import { GlassToaster } from '@/components/liquid-glass/glass-toast'
+import { Toaster } from '@/components/controls/toaster'
 
 import * as service from '@/lib/decfast/service'
-import { STATE_STORAGE_KEY, THEME_STORAGE_KEY, createSeedState } from '@/lib/decfast/seed'
+import { STATE_STORAGE_KEY, createSeedState } from '@/lib/decfast/seed'
 import type {
   AppNotification,
   AppSettings,
@@ -18,15 +18,10 @@ import type {
   StaffAccount,
 } from '@/lib/decfast/types'
 
-export type Theme = 'light' | 'dark'
-
 export type AppContextValue = {
   ready: boolean
   state: AppState | null
   session: Session | null
-  theme: Theme
-  setTheme: (theme: Theme) => void
-  toggleTheme: () => void
   startCitizenOtp: (npi: string) => Promise<Result<{ expiresAt: string }>>
   verifyCitizenOtp: (npi: string, code: string) => Promise<Result<{ session: Session }>>
   signInStaff: (email: string, password: string) => Promise<Result<{ session: Session }>>
@@ -80,7 +75,7 @@ function loadState(): AppState {
       if (isAppState(parsed)) return parsed
     }
   } catch {
-    // Stockage local illisible ou indisponible : on repart du jeu de démonstration.
+    // Stockage local illisible ou indisponible : on repart des données initiales.
   }
   return createSeedState()
 }
@@ -102,44 +97,11 @@ export function useApp(): AppContextValue {
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState | null>(null)
   const stateRef = useRef<AppState | null>(null)
-  const [theme, setTheme] = useState<Theme>('light')
-  const [themeReady, setThemeReady] = useState(false)
 
   useEffect(() => {
     const initial = loadState()
     stateRef.current = initial
     setState(initial)
-
-    let saved: string | null = null
-    try {
-      saved = window.localStorage.getItem(THEME_STORAGE_KEY)
-    } catch {
-      saved = null
-    }
-    const next: Theme =
-      saved === 'light' || saved === 'dark'
-        ? saved
-        : window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light'
-    setTheme(next)
-    setThemeReady(true)
-  }, [])
-
-  useEffect(() => {
-    if (!themeReady) return
-    const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
-    root.style.colorScheme = theme
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
-    } catch {
-      // Le thème reste appliqué pour la session.
-    }
-  }, [theme, themeReady])
-
-  const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
   }, [])
 
   const mutate = useCallback(<T,>(apply: (draft: AppState) => Result<T>): Result<T> => {
@@ -169,9 +131,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       ready: state !== null,
       state,
       session,
-      theme,
-      setTheme,
-      toggleTheme,
       startCitizenOtp: (npi) => run((draft) => service.startCitizenOtp(draft, npi)),
       verifyCitizenOtp: (npi, code) => run((draft) => service.verifyCitizenOtp(draft, npi, code)),
       signInStaff: (email, password) => run((draft) => service.signInStaff(draft, email, password)),
@@ -196,12 +155,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
         persistState(fresh)
       },
     }
-  }, [state, theme, toggleTheme, run])
+  }, [state, run])
 
   return (
     <AppContext.Provider value={value}>
       {children}
-      <GlassToaster side="bottom" align="end" aria-label="Notifications de l’application" />
+      <Toaster side="bottom" align="end" aria-label="Notifications de l’application" />
     </AppContext.Provider>
   )
 }

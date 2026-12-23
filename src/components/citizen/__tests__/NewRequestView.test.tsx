@@ -38,7 +38,7 @@ describe('parcours de dépôt d’une demande citoyen', () => {
       </AppProvider>,
     )
 
-    expect(await screen.findByRole('heading', { name: 'Déposer une demande de document fictif' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Déposer une demande de document' })).toBeInTheDocument()
 
     // Étape 1 : sans type choisi, la validation bloque.
     await user.click(screen.getByRole('button', { name: /Continuer/ }))
@@ -58,7 +58,7 @@ describe('parcours de dépôt d’une demande citoyen', () => {
     fireEvent.input(document.getElementById('field-birthDate') as HTMLInputElement, { target: { value: '2009-04-12' } })
     await user.type(screen.getByPlaceholderText('Ex. Parakou'), 'Parakou')
     await user.type(screen.getByPlaceholderText('Ex. 2024'), '2024')
-    await user.type(screen.getByPlaceholderText('Ex. CEG fictif de Parakou'), 'CEG fictif de Parakou')
+    await user.type(screen.getByPlaceholderText('Ex. CEG de Parakou'), 'CEG fictif de Parakou')
     await user.click(screen.getByRole('button', { name: /Continuer/ }))
 
     // Étape 3 : pièces obligatoires.
@@ -71,9 +71,9 @@ describe('parcours de dépôt d’une demande citoyen', () => {
       const input = screen.getByLabelText(`Fichier pour ${label}`)
       await user.upload(input, new File(['contenu fictif'], filename, { type: 'application/pdf' }))
     }
-    await upload('Pièce d’identité fictive', 'identite.pdf')
-    await upload('Attestation de réussite au CEP (fictive)', 'attestation.pdf')
-    await upload('Certificat de scolarité (fictif)', 'certificat.pdf')
+    await upload('Pièce d’identité', 'identite.pdf')
+    await upload('Attestation de réussite au CEP', 'attestation.pdf')
+    await upload('Certificat de scolarité', 'certificat.pdf')
     await user.click(screen.getByRole('button', { name: /Continuer/ }))
 
     // Étape 4 : relecture puis soumission.
@@ -105,7 +105,7 @@ describe('parcours de dépôt d’une demande citoyen', () => {
       </AppProvider>,
     )
 
-    await screen.findByRole('heading', { name: 'Déposer une demande de document fictif' })
+    await screen.findByRole('heading', { name: 'Déposer une demande de document' })
     await user.click(screen.getByRole('button', { name: /Diplôme du BEPC/ }))
     await user.click(screen.getByRole('button', { name: /Continuer/ }))
     await screen.findByRole('heading', { name: /2\. Informations pour « BEPC »/ })
@@ -114,11 +114,11 @@ describe('parcours de dépôt d’une demande citoyen', () => {
     fireEvent.input(document.getElementById('field-birthDate') as HTMLInputElement, { target: { value: '2009-04-12' } })
     await user.type(screen.getByPlaceholderText('Ex. Parakou'), 'Parakou')
     await user.type(screen.getByPlaceholderText('Ex. 2024'), '2024')
-    await user.type(screen.getByPlaceholderText('Ex. CEG fictif de Parakou'), 'CEG fictif de Parakou')
+    await user.type(screen.getByPlaceholderText('Ex. CEG de Parakou'), 'CEG fictif de Parakou')
     await user.click(screen.getByRole('button', { name: /Continuer/ }))
 
     await screen.findByRole('heading', { name: /3\. Mode de récupération et pièces/ })
-    const input = screen.getByLabelText('Fichier pour Pièce d’identité fictive')
+    const input = screen.getByLabelText('Fichier pour Pièce d’identité')
     await user.upload(input, new File(['contenu'], 'identite.docx', { type: 'application/msword' }))
     expect(await screen.findByText(/Format non autorisé/)).toBeInTheDocument()
   }, 15000)

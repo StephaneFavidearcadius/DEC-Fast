@@ -5,7 +5,7 @@ import { AdminGate } from '@/components/admin/AdminGate'
 
 export const metadata: Metadata = {
   title: 'Types de documents',
-  description: 'Catalogue, formulaires dynamiques et pièces justificatives des documents de démonstration DEC Fast.',
+  description: 'Catalogue, formulaires dynamiques et pièces justificatives des documents DEC Fast.',
 }
 
 export default function AdminDocumentTypesPage() {

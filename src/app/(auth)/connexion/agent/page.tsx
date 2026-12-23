@@ -5,7 +5,7 @@ import { StaffAuthView } from '@/components/auth/StaffAuthView'
 
 export const metadata: Metadata = {
   title: 'Connexion agent',
-  description: 'Connectez-vous au back-office de démonstration DEC Fast avec un compte agent ou administrateur fictif.',
+  description: 'Connectez-vous au back-office DEC Fast avec un compte agent ou administrateur.',
 }
 
 export default function StaffLoginPage() {

@@ -6,11 +6,10 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { GlassTabs } from '@/components/liquid-glass'
 import { useApp } from '@/components/providers/AppProvider'
 
-import { Brand, THEME_OPTIONS } from './theme-options'
-import { primaryButtonClass, secondaryButtonClass } from './ui'
+import { Brand } from './theme-options'
+import { primaryButtonClass } from './ui'
 
 const PUBLIC_NAV = [
   { href: '/', label: 'Accueil' },
@@ -20,7 +19,7 @@ const PUBLIC_NAV = [
 
 export function PublicShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/'
-  const { theme, setTheme, session, state } = useApp()
+  const { session, state } = useApp()
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -36,19 +35,19 @@ export function PublicShell({ children }: { children: ReactNode }) {
     : 'Espace citoyen'
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--canvas)] text-[var(--ink)]">
+    <div className="flex min-h-screen flex-col bg-white text-[var(--ink)]">
       <a
         href="#contenu"
         className="sr-only z-50 rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Aller au contenu
       </a>
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--header)]">
+      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white">
         <div className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="DEC Fast, accueil"
-            className="rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--header)] focus-visible:outline-none"
+            className="rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none"
           >
             <Brand />
           </Link>
@@ -62,7 +61,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={`rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
-                    active ? 'bg-[var(--soft-strong)] text-[var(--ink)]' : 'text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--ink)]'
+                    active ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)]' : 'text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {item.label}
@@ -72,34 +71,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <GlassTabs
-                aria-label="Thème de l’interface"
-                size="md"
-                value={theme}
-                onValueChange={setTheme}
-                options={THEME_OPTIONS}
-                className="dec-tabs"
-              />
-            </div>
-            {session && session.role !== 'citizen' ? (
-              <Link href="/admin" className={`${primaryButtonClass} hidden sm:inline-flex`}>
-                {spaceLabel}
-              </Link>
-            ) : session ? (
-              <Link href="/citoyen" className={`${primaryButtonClass} hidden sm:inline-flex`}>
-                {spaceLabel}
-              </Link>
-            ) : (
-              <>
-                <Link href="/connexion/agent" className={`${secondaryButtonClass} hidden md:inline-flex`}>
-                  Espace agent
-                </Link>
-                <Link href="/connexion" className={`${primaryButtonClass} hidden sm:inline-flex`}>
-                  Espace citoyen
-                </Link>
-              </>
-            )}
+            <Link href={spaceHref} className={`${primaryButtonClass} hidden sm:inline-flex`}>
+              {spaceLabel}
+            </Link>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
@@ -114,7 +88,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         </div>
 
         {menuOpen ? (
-          <div id="menu-public-mobile" className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-4 lg:hidden">
+          <div id="menu-public-mobile" className="border-t border-[var(--line)] bg-white px-4 py-4 lg:hidden">
             <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
               {PUBLIC_NAV.map((item) => (
                 <Link
@@ -130,45 +104,27 @@ export function PublicShell({ children }: { children: ReactNode }) {
               <Link href={spaceHref} className={primaryButtonClass}>
                 {spaceLabel}
               </Link>
-              {!session ? (
-                <Link href="/connexion/agent" className={secondaryButtonClass}>
-                  Espace agent
-                </Link>
-              ) : account ? (
+              {session && account ? (
                 <p className="px-2 text-center text-[12px] text-[var(--muted)]">
                   Connecté en tant que {account.firstName} {account.lastName}
                 </p>
               ) : null}
-              <div className="mt-2 flex justify-center sm:hidden">
-                <GlassTabs
-                  aria-label="Thème de l’interface"
-                  size="md"
-                  value={theme}
-                  onValueChange={setTheme}
-                  options={THEME_OPTIONS}
-                  className="dec-tabs"
-                />
-              </div>
             </div>
           </div>
         ) : null}
       </header>
 
-      <main id="contenu" className="flex-1">
+      <main id="contenu" className="flex-1 bg-white">
         {children}
       </main>
 
-      <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
+      <footer className="border-t border-[var(--line)] bg-white">
         <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
           <div className="min-w-0 max-w-md">
             <Brand />
             <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted)]">
-              Plateforme de démonstration pour demander et suivre ses diplômes et attestations scolaires. Toutes les
-              données, pièces et documents sont fictifs.
-            </p>
-            <p className="mt-3 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-3.5 py-2.5 text-[12px] leading-relaxed text-[var(--muted)]">
-              Projet indépendant de démonstration, sans lien avec la DEC, l’ANIP ou l’État béninois. Aucun SMS réel,
-              aucun paiement et aucun document officiel.
+              Demandez et suivez vos diplômes et attestations scolaires en ligne, du dépôt du dossier jusqu’au
+              téléchargement du document.
             </p>
           </div>
           <div>
@@ -190,8 +146,27 @@ export function PublicShell({ children }: { children: ReactNode }) {
         </div>
         <div className="border-t border-[var(--line)]">
           <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[12px] text-[var(--faint)] sm:px-6 lg:px-8">
-            <span>DEC Fast · Démonstration · Données fictives</span>
-            <span>Interface Urbanist · Kit Liquid Glass en rendu plat</span>
+            <span>DEC Fast · Diplômes et attestations</span>
+            <details className="relative">
+              <summary className="cursor-pointer list-none rounded-full px-2 py-1 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+                Accès test
+              </summary>
+              <div className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-[var(--line-strong)] bg-white p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[0_18px_50px_rgba(11,15,25,0.16)]">
+                <p className="font-semibold text-[var(--ink)]">Accès test</p>
+                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
+                  <dt>Citoyen</dt>
+                  <dd className="font-medium text-[var(--ink)]">NPI 9900000000001 ou 9900000000002</dd>
+                  <dt>Code OTP</dt>
+                  <dd className="font-medium text-[var(--ink)]">affiché à l’écran (135790)</dd>
+                  <dt>Agent</dt>
+                  <dd className="font-medium break-all text-[var(--ink)]">agent@decfast.demo</dd>
+                  <dt>Admin</dt>
+                  <dd className="font-medium break-all text-[var(--ink)]">admin@decfast.demo</dd>
+                  <dt>Mot de passe</dt>
+                  <dd className="font-medium text-[var(--ink)]">DecFast2026!</dd>
+                </dl>
+              </div>
+            </details>
           </div>
         </div>
       </footer>

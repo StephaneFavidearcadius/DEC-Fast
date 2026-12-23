@@ -16,4 +16,4 @@ export const authLeadClass = 'mt-3 text-[14px] leading-relaxed text-[var(--muted
 export const authFooterTextClass = 'mt-6 border-t border-[var(--line)] pt-5 text-center text-[13px] text-[var(--muted)]'
 
 export const authErrorClass =
-  'flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] leading-relaxed font-medium text-red-800 dark:text-red-200'
+  'flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] leading-relaxed font-medium text-red-800'

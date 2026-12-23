@@ -24,7 +24,7 @@ export const STATUS_ORDER: readonly RequestStatus[] = [
 export const STATUS_META: Record<RequestStatus, StatusMeta> = {
   submitted: {
     label: 'Soumise',
-    description: 'La demande vient d’être reçue par le service de démonstration.',
+    description: 'La demande vient d’être reçue par le service.',
     tone: 'neutral',
     step: 1,
   },
@@ -48,19 +48,19 @@ export const STATUS_META: Record<RequestStatus, StatusMeta> = {
   },
   document_preparation: {
     label: 'En préparation',
-    description: 'Le document de démonstration est en cours de préparation.',
+    description: 'Le document est en cours de préparation.',
     tone: 'accent',
     step: 4,
   },
   available: {
     label: 'Disponible',
-    description: 'Le document de démonstration peut être consulté et téléchargé.',
+    description: 'Le document peut être consulté et téléchargé.',
     tone: 'success',
     step: 5,
   },
   completed: {
     label: 'Terminée',
-    description: 'Le parcours de délivrance simulé est terminé.',
+    description: 'Le parcours de délivrance est terminé.',
     tone: 'success',
     step: 6,
   },
@@ -146,7 +146,7 @@ export const WORKFLOW_ACTIONS: Record<WorkflowActionId, WorkflowActionDef> = {
     from: ['under_review'],
     to: 'processing',
     label: 'Accepter la demande',
-    description: 'Les informations et les pièces sont jugées conformes pour la démonstration.',
+    description: 'Les informations et les pièces sont jugées conformes.',
     tone: 'primary',
     requiresComment: false,
     commentLabel: 'Observation facultative',
@@ -158,11 +158,11 @@ export const WORKFLOW_ACTIONS: Record<WorkflowActionId, WorkflowActionDef> = {
     from: ['processing'],
     to: 'document_preparation',
     label: 'Lancer la préparation',
-    description: 'Le document de démonstration passe en préparation.',
+    description: 'Le document passe en préparation.',
     tone: 'primary',
     requiresComment: false,
     commentLabel: 'Observation facultative',
-    commentPlaceholder: 'Ex. : préparation du document de démonstration lancée.',
+    commentPlaceholder: 'Ex. : préparation du document lancée.',
     successMessage: 'Document en préparation.',
   },
   make_available: {
@@ -170,19 +170,19 @@ export const WORKFLOW_ACTIONS: Record<WorkflowActionId, WorkflowActionDef> = {
     from: ['document_preparation'],
     to: 'available',
     label: 'Rendre disponible',
-    description: 'Génère la référence de démonstration et rend le PDF téléchargeable par le citoyen.',
+    description: 'Génère la référence du document et rend le PDF téléchargeable par le citoyen.',
     tone: 'primary',
     requiresComment: false,
     commentLabel: 'Observation facultative',
-    commentPlaceholder: 'Ex. : document de démonstration prêt.',
-    successMessage: 'Document de démonstration disponible.',
+    commentPlaceholder: 'Ex. : document prêt.',
+    successMessage: 'Document disponible.',
   },
   close: {
     id: 'close',
     from: ['available'],
     to: 'completed',
     label: 'Clôturer le dossier',
-    description: 'Le parcours simulé est terminé. Le document reste consultable par le citoyen.',
+    description: 'Le parcours est terminé. Le document reste consultable par le citoyen.',
     tone: 'neutral',
     requiresComment: false,
     commentLabel: 'Observation facultative',
@@ -194,7 +194,7 @@ export const WORKFLOW_ACTIONS: Record<WorkflowActionId, WorkflowActionDef> = {
     from: ['submitted', 'under_review', 'additional_info_required', 'processing', 'document_preparation'],
     to: 'rejected',
     label: 'Rejeter la demande',
-    description: 'Le rejet est définitif dans ce scénario et exige un motif clair pour le citoyen.',
+    description: 'Le rejet est définitif et exige un motif clair pour le citoyen.',
     tone: 'danger',
     requiresComment: true,
     commentLabel: 'Motif du rejet',
@@ -218,9 +218,9 @@ export const RETRIEVAL_LABELS: Record<RetrievalMethod, string> = {
 }
 
 export const RETRIEVAL_DESCRIPTIONS: Record<RetrievalMethod, string> = {
-  digital: 'PDF de démonstration téléchargeable depuis l’espace citoyen.',
-  physical_delivery: 'Option configurable, non opérationnelle dans ce MVP.',
-  physical_pickup: 'Option configurable, non opérationnelle dans ce MVP.',
+  digital: 'PDF téléchargeable depuis l’espace citoyen.',
+  physical_delivery: 'Le document est remis à votre adresse après préparation.',
+  physical_pickup: 'Le document est retiré auprès du service des diplômes.',
 }
 
 export const DOCUMENT_STATUS_LABELS: Record<string, string> = {

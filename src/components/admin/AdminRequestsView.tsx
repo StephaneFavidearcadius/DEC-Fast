@@ -6,8 +6,8 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 
-import { GlassInput } from '@/components/liquid-glass/glass-input'
-import { GlassSelect, type GlassSelectOption } from '@/components/liquid-glass/glass-select'
+import { TextField } from '@/components/controls/text-field'
+import { SelectField, type SelectFieldOption } from '@/components/controls/select'
 import { EmptyState, PageLead, PageLoading, Panel, linkClass, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { RequestStatusPill } from '@/components/shared/request-parts'
@@ -80,14 +80,14 @@ export function AdminRequestsView() {
   const safePage = Math.min(page, totalPages)
   const paginated = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
 
-  const statusOptions: GlassSelectOption[] = [
+  const statusOptions: SelectFieldOption[] = [
     { value: 'all', label: `Tous les statuts (${requests.length})` },
     ...STATUS_ORDER.map((item) => ({
       value: item,
       label: `${STATUS_META[item].label} (${requests.filter((request) => request.status === item).length})`,
     })),
   ]
-  const typeOptions: GlassSelectOption[] = [
+  const typeOptions: SelectFieldOption[] = [
     { value: 'all', label: 'Tous les documents' },
     ...state.documentTypes.map((type) => ({
       value: type.id,
@@ -101,31 +101,31 @@ export function AdminRequestsView() {
     <div className="flex flex-col gap-5">
       <PageLead
         eyebrow="File de traitement"
-        title="Demandes de démonstration"
+        title="Demandes"
         description="Recherchez un dossier par référence, citoyen ou document, puis filtrez par statut pour prioriser la vérification, les compléments et la préparation des documents."
       />
 
       <Panel className="p-4 sm:p-5">
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_240px_240px_170px] xl:items-end">
-          <GlassInput
+          <TextField
             name="search-admin-requests"
             type="search"
             size="sm"
-            placeholder="Référence, citoyen, NPI fictif ou document"
+            placeholder="Référence, citoyen, NPI ou document"
             value={query}
             onValueChange={setQuery}
             start={<HugeiconsIcon icon={Search01Icon} />}
             clearLabel="Effacer la recherche"
             className="w-full"
           />
-          <GlassSelect
+          <SelectField
             label="Statut"
             options={statusOptions}
             value={status}
             onValueChange={(value) => setStatus(value ?? 'all')}
             className="w-full"
           />
-          <GlassSelect
+          <SelectField
             label="Type de document"
             options={typeOptions}
             value={typeId}
@@ -177,7 +177,7 @@ export function AdminRequestsView() {
             description={
               hasActiveFilters
                 ? 'Modifiez le statut, le type de document ou la recherche pour élargir les résultats.'
-                : 'Les demandes déposées par les citoyens de démonstration apparaîtront ici dès leur soumission.'
+                : 'Les demandes déposées par les citoyens apparaîtront ici dès leur soumission.'
             }
           >
             {hasActiveFilters ? (
@@ -242,7 +242,7 @@ export function AdminRequestsView() {
                         <td className="px-4 py-3.5">
                           <p className="text-[13px] font-medium tabular-nums">{request.documents.length} jointe{request.documents.length > 1 ? 's' : ''}</p>
                           {toCheck > 0 ? (
-                            <p className="mt-0.5 text-[11.5px] font-medium text-amber-800 dark:text-amber-200">{toCheck} à revoir</p>
+                            <p className="mt-0.5 text-[11.5px] font-medium text-amber-800">{toCheck} à revoir</p>
                           ) : (
                             <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">Aucune pièce signalée</p>
                           )}

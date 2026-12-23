@@ -16,14 +16,14 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import {
-  GlassPopover,
-  GlassPopoverClose,
-  GlassPopoverContent,
-  GlassPopoverDescription,
-  GlassPopoverTitle,
-  GlassPopoverTrigger,
-} from '@/components/liquid-glass/glass-popover'
-import { toast } from '@/components/liquid-glass/glass-toast'
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/controls/popover'
+import { toast } from '@/components/controls/toaster'
 import { useApp } from '@/components/providers/AppProvider'
 import { initialsOf } from '@/lib/decfast/format'
 import { notificationsFor } from '@/lib/decfast/service'
@@ -84,8 +84,8 @@ export function NotificationsBell() {
   }
 
   return (
-    <GlassPopover>
-      <GlassPopoverTrigger aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} non lue${unreadCount > 1 ? 's' : ''}` : 'Notifications'} className="!h-10 !w-10 shrink-0 !px-0">
+    <Popover>
+      <PopoverTrigger aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} non lue${unreadCount > 1 ? 's' : ''}` : 'Notifications'} className="!h-10 !w-10 shrink-0 !px-0">
         <span className="relative flex items-center justify-center">
           <HugeiconsIcon icon={Notification01Icon} />
           {unreadCount > 0 ? (
@@ -97,16 +97,16 @@ export function NotificationsBell() {
             </span>
           ) : null}
         </span>
-      </GlassPopoverTrigger>
-      <GlassPopoverContent over="edge" side="bottom" align="end" sideOffset={10} className="w-[min(23rem,calc(100vw-2rem))]">
+      </PopoverTrigger>
+      <PopoverContent over="edge" side="bottom" align="end" sideOffset={10} className="w-[min(23rem,calc(100vw-2rem))]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <GlassPopoverTitle>Notifications</GlassPopoverTitle>
-            <GlassPopoverDescription>
+            <PopoverTitle>Notifications</PopoverTitle>
+            <PopoverDescription>
               {unreadCount > 0
                 ? `${unreadCount} notification${unreadCount > 1 ? 's' : ''} non lue${unreadCount > 1 ? 's' : ''}.`
                 : 'Vous êtes à jour.'}
-            </GlassPopoverDescription>
+            </PopoverDescription>
           </div>
           {unreadCount > 0 ? (
             <span className="mt-1 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand-ink)] tabular-nums">
@@ -124,7 +124,7 @@ export function NotificationsBell() {
             <p className="max-w-[230px] text-[12px] leading-relaxed text-[var(--muted)]">
               {isCitizen
                 ? 'Les changements de statut et les documents disponibles apparaîtront ici.'
-                : 'Les notifications sont destinées aux citoyens dans cette démonstration.'}
+                : 'Les notifications sont destinées aux citoyens.'}
             </p>
           </div>
         ) : (
@@ -158,28 +158,28 @@ export function NotificationsBell() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           {isCitizen ? (
-            <GlassPopoverClose
+            <PopoverClose
               onClick={() => router.push('/citoyen/notifications')}
               className="!text-[12.5px] !font-semibold !text-[var(--brand-ink)]"
             >
               Tout voir
-            </GlassPopoverClose>
+            </PopoverClose>
           ) : (
             <span className="text-[11.5px] text-[var(--muted)]">Centre de notifications</span>
           )}
           {unreadCount > 0 ? (
-            <GlassPopoverClose
+            <PopoverClose
               variant="solid"
               disabled={markingAll}
               onClick={() => void markAll()}
               className="!bg-[#2563eb] !text-[12.5px] !text-white hover:!bg-[#1d4ed8]"
             >
               {markingAll ? 'Mise à jour…' : 'Tout marquer comme lu'}
-            </GlassPopoverClose>
+            </PopoverClose>
           ) : null}
         </div>
-      </GlassPopoverContent>
-    </GlassPopover>
+      </PopoverContent>
+    </Popover>
   )
 }
 

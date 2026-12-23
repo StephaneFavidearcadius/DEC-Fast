@@ -4,8 +4,8 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Audit01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useState } from 'react'
 
-import { GlassInput } from '@/components/liquid-glass/glass-input'
-import { GlassSelect, type GlassSelectOption } from '@/components/liquid-glass/glass-select'
+import { TextField } from '@/components/controls/text-field'
+import { SelectField, type SelectFieldOption } from '@/components/controls/select'
 import { EmptyState, PageLead, PageLoading, Panel, StatusPill, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { formatDateTime, timeAgo } from '@/lib/decfast/format'
@@ -111,14 +111,14 @@ export function AdminAuditView() {
   const paginated = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
   const hasFilters = resource !== 'all' || action !== 'all' || query.trim().length > 0
 
-  const resourceOptions: GlassSelectOption[] = [
+  const resourceOptions: SelectFieldOption[] = [
     { value: 'all', label: `Toutes les ressources (${logs.length})` },
     ...RESOURCE_OPTIONS.map((option) => ({
       value: option.value,
       label: `${option.label} (${logs.filter((entry) => entry.resourceType === option.value).length})`,
     })),
   ]
-  const actionOptions: GlassSelectOption[] = [
+  const actionOptions: SelectFieldOption[] = [
     { value: 'all', label: 'Toutes les actions' },
     ...actions.map((item) => ({
       value: item,
@@ -137,12 +137,12 @@ export function AdminAuditView() {
       <PageLead
         eyebrow="Administration · Traçabilité"
         title="Journal d’audit"
-        description="Chaque action sensible de la démonstration est enregistrée : connexions, dépôts et transitions de demandes, vérification des pièces, émission ou révocation d’un document, gestion du catalogue, des comptes et des paramètres."
+        description="Chaque action sensible est enregistrée : connexions, dépôts et transitions de demandes, vérification des pièces, émission ou révocation d’un document, gestion du catalogue, des comptes et des paramètres."
       />
 
       <Panel className="p-4 sm:p-5">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_260px_260px] lg:items-end">
-          <GlassInput
+          <TextField
             name="search-audit"
             type="search"
             size="sm"
@@ -153,14 +153,14 @@ export function AdminAuditView() {
             clearLabel="Effacer la recherche"
             className="w-full"
           />
-          <GlassSelect
+          <SelectField
             label="Type de ressource"
             options={resourceOptions}
             value={resource}
             onValueChange={(value) => setResource(value ?? 'all')}
             className="w-full"
           />
-          <GlassSelect
+          <SelectField
             label="Action"
             options={actionOptions}
             value={action}
@@ -190,7 +190,7 @@ export function AdminAuditView() {
           <EmptyState
             icon={<HugeiconsIcon icon={Audit01Icon} className="size-5" />}
             title="Le journal d’audit est vide"
-            description="Les actions réalisées dans la démonstration apparaîtront ici automatiquement."
+            description="Les actions réalisées apparaîtront ici automatiquement."
           />
         </Panel>
       ) : filtered.length === 0 ? (
@@ -285,7 +285,7 @@ export function AdminAuditView() {
 
       <Panel className="p-4 sm:p-5">
         <p className="text-[12.5px] leading-relaxed text-[var(--muted)]">
-          Le journal est conservé localement dans ce navigateur, avec les autres données de la démonstration. Une
+          Le journal est conservé localement dans ce navigateur, avec les autres données de l’application. Une
           réinitialisation complète depuis les paramètres remet le journal dans son état initial.
         </p>
       </Panel>

@@ -17,10 +17,10 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { GlassActionButton } from '@/components/liquid-glass'
-import { GlassSelect, type GlassSelectOption } from '@/components/liquid-glass/glass-select'
-import { GlassInput } from '@/components/liquid-glass/glass-input'
-import { toast } from '@/components/liquid-glass/glass-toast'
+import { ActionButton } from '@/components/controls'
+import { SelectField, type SelectFieldOption } from '@/components/controls/select'
+import { TextField } from '@/components/controls/text-field'
+import { toast } from '@/components/controls/toaster'
 import { InfoNote, PageLead, PageLoading, Panel, linkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { CategoryLabel, DocumentTypeIcon } from '@/components/shared/document-type-icon'
@@ -49,9 +49,9 @@ type DraftShape = {
 }
 
 const STEPS: { step: Step; label: string; hint: string }[] = [
-  { step: 1, label: 'Document', hint: 'Choisir le type de document fictif' },
+  { step: 1, label: 'Document', hint: 'Choisir le type de document' },
   { step: 2, label: 'Informations', hint: 'Renseigner le formulaire' },
-  { step: 3, label: 'Pièces', hint: 'Joindre les justificatifs de démonstration' },
+  { step: 3, label: 'Pièces', hint: 'Joindre les justificatifs demandés' },
   { step: 4, label: 'Vérification', hint: 'Relire et soumettre la demande' },
 ]
 
@@ -203,7 +203,7 @@ export function NewRequestView() {
     if (step === 3) {
       if (!type) return
       if (!type.allowedRetrievalMethods.includes('digital')) {
-        setFormError('Ce type de document ne propose pas le téléchargement numérique, seul mode opérationnel dans ce MVP.')
+        setFormError('Ce type de document ne propose pas le téléchargement numérique.')
         return
       }
       setRetrieval('digital')
@@ -292,7 +292,7 @@ export function NewRequestView() {
         <PageLead
           eyebrow="Nouvelle demande"
           title="Aucun document n’est ouvert aux demandes"
-          description="Tous les types de documents de démonstration sont momentanément désactivés par l’administration."
+          description="Tous les types de documents sont momentanément désactivés par l’administration."
         />
         <Panel className="p-6">
           <InfoNote tone="warning">
@@ -311,8 +311,8 @@ export function NewRequestView() {
     <div className="flex flex-col gap-5">
       <PageLead
         eyebrow="Nouvelle demande"
-        title="Déposer une demande de document fictif"
-        description="Quatre étapes : choisissez le document, renseignez les informations demandées, joignez des pièces de démonstration puis relisez avant de soumettre."
+        title="Déposer une demande de document"
+        description="Quatre étapes : choisissez le document, renseignez les informations demandées, joignez les pièces justificatives puis relisez avant de soumettre."
       >
         <Link href="/citoyen/demandes" className={secondaryButtonClass}>
           <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
@@ -392,7 +392,7 @@ export function NewRequestView() {
           {formError ? (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] leading-relaxed font-medium text-red-800 dark:text-red-200"
+              className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] leading-relaxed font-medium text-red-800"
             >
               <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
               {formError}
@@ -401,10 +401,9 @@ export function NewRequestView() {
 
           {step === 1 ? (
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em]">1. Choisissez le document fictif</h2>
+              <h2 className="text-[18px] font-semibold tracking-[-0.02em]">1. Choisissez le document</h2>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
-                Seuls les documents actifs sont proposés. Les conditions, délais et frais affichés sont indicatifs et
-                fictifs.
+                Seuls les documents actifs sont proposés. Les conditions, délais et frais affichés sont indicatifs.
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {activeTypes.map((item) => {
@@ -456,8 +455,7 @@ export function NewRequestView() {
               <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--brand-ink)] uppercase">{type.category}</p>
               <h2 className="mt-1 text-[18px] font-semibold tracking-[-0.02em]">2. Informations pour « {type.shortName} »</h2>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
-                Toutes les informations saisies doivent être fictives. Elles servent uniquement à alimenter le PDF de
-                démonstration.
+                Renseignez les informations demandées. Elles seront reportées sur le PDF du document.
               </p>
               <div className="mt-5 flex flex-col gap-4">
                 {type.formFields.map((field) => (
@@ -488,7 +486,7 @@ export function NewRequestView() {
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
                 Formats acceptés : {state.settings.allowedExtensions.map((extension) => `.${extension}`).join(', ')} ·{' '}
                 {state.settings.maxFileSizeMb} Mo maximum par fichier. Les fichiers ne sont pas envoyés : seules leurs
-                métadonnées fictives sont enregistrées dans ce navigateur.
+                métadonnées sont enregistrées dans ce navigateur.
               </p>
 
               <fieldset className="mt-5">
@@ -518,7 +516,7 @@ export function NewRequestView() {
                             {RETRIEVAL_LABELS[method]}
                             {operational ? null : (
                               <span className="ml-2 rounded-full bg-[var(--soft-strong)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted)]">
-                                Non opérationnel dans ce MVP
+                                Bientôt disponible
                               </span>
                             )}
                           </span>
@@ -533,7 +531,7 @@ export function NewRequestView() {
               </fieldset>
 
               <div className="mt-6">
-                <h3 className="text-[12.5px] font-semibold text-[var(--ink)]">Pièces justificatives de démonstration</h3>
+                <h3 className="text-[12.5px] font-semibold text-[var(--ink)]">Pièces justificatives</h3>
                 <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">
                   Chaque emplacement accepte un seul fichier. Une pièce obligatoire manquante bloque la soumission.
                 </p>
@@ -582,7 +580,7 @@ export function NewRequestView() {
                             <button
                               type="button"
                               onClick={() => removeFile(requirement.code)}
-                              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold text-red-700 transition-colors hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none dark:text-red-300"
+                              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold text-red-700 transition-colors hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
                             >
                               <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
                               Retirer
@@ -605,11 +603,11 @@ export function NewRequestView() {
                               }}
                             />
                           </label>
-                          <span className="text-[11.5px] text-[var(--muted)]">Fichier fictif uniquement</span>
+                          <span className="text-[11.5px] text-[var(--muted)]">PDF, JPG ou PNG</span>
                         </div>
 
                         {error ? (
-                          <p role="alert" className="mt-2 text-[12px] font-medium text-red-700 dark:text-red-300">
+                          <p role="alert" className="mt-2 text-[12px] font-medium text-red-700">
                             {error}
                           </p>
                         ) : null}
@@ -626,7 +624,7 @@ export function NewRequestView() {
               <h2 className="text-[18px] font-semibold tracking-[-0.02em]">4. Vérifiez avant de soumettre</h2>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
                 Relisez les informations ci-dessous. Après soumission, la demande entre dans le circuit de traitement de
-                démonstration et vous pourrez suivre chaque étape.
+                traitement et vous pourrez suivre chaque étape.
               </p>
 
               <section className="mt-5">
@@ -638,7 +636,7 @@ export function NewRequestView() {
                   <div className="min-w-0">
                     <p className="text-[14.5px] font-semibold">{type.name}</p>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
-                      {RETRIEVAL_LABELS.digital} · Délai indicatif {type.processingDays} jours · Frais fictifs{' '}
+                      {RETRIEVAL_LABELS.digital} · Délai indicatif {type.processingDays} jours · Frais indicatifs{' '}
                       {type.demoFee > 0 ? `${type.demoFee.toLocaleString('fr-FR')} FCFA` : 'gratuits'}
                     </p>
                   </div>
@@ -705,8 +703,7 @@ export function NewRequestView() {
 
               <div className="mt-5">
                 <InfoNote tone="brand">
-                  En soumettant, vous confirmez que les informations et fichiers transmis sont fictifs et destinés à la
-                  seule démonstration DEC Fast. Aucune valeur officielle ne sera délivrée.
+                  En soumettant, vous confirmez que les informations et les fichiers transmis sont exacts et lisibles.
                 </InfoNote>
               </div>
             </div>
@@ -728,7 +725,7 @@ export function NewRequestView() {
                 <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
               </button>
             ) : (
-              <GlassActionButton
+              <ActionButton
                 type="button"
                 size="md"
                 className="dec-action"
@@ -739,7 +736,7 @@ export function NewRequestView() {
                 onAction={submit}
               >
                 Soumettre la demande
-              </GlassActionButton>
+              </ActionButton>
             )}
           </div>
         </Panel>
@@ -764,7 +761,7 @@ export function NewRequestView() {
                     <dd className="font-semibold">{type.processingDays} jours</dd>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <dt className="text-[var(--muted)]">Frais fictifs</dt>
+                    <dt className="text-[var(--muted)]">Frais indicatifs</dt>
                     <dd className="font-semibold">{type.demoFee > 0 ? `${type.demoFee.toLocaleString('fr-FR')} FCFA` : 'Gratuits'}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-3">
@@ -785,7 +782,7 @@ export function NewRequestView() {
 
           {type && type.conditions.length > 0 ? (
             <Panel className="p-5">
-              <h2 className="text-[15px] font-semibold tracking-[-0.01em]">Conditions de démonstration</h2>
+              <h2 className="text-[15px] font-semibold tracking-[-0.01em]">Conditions</h2>
               <ul className="mt-3 flex flex-col gap-2">
                 {type.conditions.map((condition) => (
                   <li key={condition} className="flex items-start gap-2 text-[12px] leading-relaxed text-[var(--muted)]">
@@ -842,10 +839,10 @@ function DynamicField({
   )
 
   if (field.type === 'select') {
-    const options: GlassSelectOption[] = (field.options ?? []).map((option) => ({ value: option, label: option }))
+    const options: SelectFieldOption[] = (field.options ?? []).map((option) => ({ value: option, label: option }))
     return (
       <div>
-        <GlassSelect
+        <SelectField
           label={label}
           name={field.key}
           options={options}
@@ -856,7 +853,7 @@ function DynamicField({
         />
         {field.help ? <p className="mt-1.5 px-1 text-[12px] text-[var(--muted)]">{field.help}</p> : null}
         {error ? (
-          <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">
+          <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700">
             {error}
           </p>
         ) : null}
@@ -885,7 +882,7 @@ function DynamicField({
         />
         {field.help ? <p className="mt-1.5 px-1 text-[12px] text-[var(--muted)]">{field.help}</p> : null}
         {error ? (
-          <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">
+          <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700">
             {error}
           </p>
         ) : null}
@@ -898,7 +895,7 @@ function DynamicField({
       <label htmlFor={`field-${field.key}`} className="mb-2 block px-1 text-[12.5px] font-semibold text-[var(--ink)]">
         {label}
       </label>
-      <GlassInput
+      <TextField
         id={`field-${field.key}`}
         name={field.key}
         type={field.type === 'date' ? 'date' : 'text'}
@@ -913,7 +910,7 @@ function DynamicField({
       />
       {field.help ? <p className="mt-1.5 px-1 text-[12px] text-[var(--muted)]">{field.help}</p> : null}
       {error ? (
-        <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">
+        <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700">
           {error}
         </p>
       ) : null}

@@ -77,8 +77,8 @@ const TONE_CLASS: Record<StatusTone, string> = {
   info: 'bg-[var(--soft)] text-[var(--ink)]',
   accent: 'bg-[var(--brand-soft)] text-[var(--brand-ink)]',
   success: 'bg-[var(--brand-soft)] text-[var(--brand-ink)]',
-  warning: 'bg-amber-500/15 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200',
-  danger: 'bg-red-500/10 text-red-700 dark:bg-red-400/15 dark:text-red-200',
+  warning: 'bg-amber-500/15 text-amber-800',
+  danger: 'bg-red-500/10 text-red-700',
 }
 
 type StatusPillProps = {
@@ -110,7 +110,7 @@ export const primaryButtonClass =
 export const secondaryButtonClass =
   'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50'
 
-export function PageLoading({ label = 'Chargement de la démonstration' }: { label?: string }) {
+export function PageLoading({ label = 'Chargement' }: { label?: string }) {
   return (
     <div role="status" aria-live="polite" className="grid min-h-[60vh] place-items-center px-4">
       <div className="flex flex-col items-center gap-3 text-center">
@@ -141,23 +141,14 @@ export function EmptyState({ icon, title, description, children }: EmptyStatePro
   )
 }
 
-export function DemoBadge({ children = 'Démonstration' }: { children?: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--brand-soft)] bg-[var(--brand-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--brand-ink)]">
-      <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
-      {children}
-    </span>
-  )
-}
-
 export function InfoNote({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'brand' | 'warning' | 'danger' }) {
   const classes =
     tone === 'brand'
       ? 'border-[var(--brand-soft)] bg-[var(--brand-soft)] text-[var(--brand-ink)]'
       : tone === 'warning'
-        ? 'border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-100'
+        ? 'border-amber-500/30 bg-amber-500/10 text-amber-900'
         : tone === 'danger'
-          ? 'border-red-500/25 bg-red-500/10 text-red-800 dark:text-red-100'
+          ? 'border-red-500/25 bg-red-500/10 text-red-800'
           : 'border-[var(--line)] bg-[var(--soft)] text-[var(--muted)]'
   return <div className={`rounded-2xl border px-4 py-3 text-[12.5px] leading-relaxed ${classes}`}>{children}</div>
 }

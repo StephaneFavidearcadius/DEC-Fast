@@ -5,7 +5,7 @@ import { AdminGate } from '@/components/admin/AdminGate'
 
 export const metadata: Metadata = {
   title: 'Comptes agents',
-  description: 'Gestion des comptes agents et administrateurs de démonstration DEC Fast.',
+  description: 'Gestion des comptes agents et administrateurs de DEC Fast.',
 }
 
 export default function AdminAgentsPage() {

@@ -21,7 +21,7 @@ export default function NotFound() {
         </h1>
         <p className="mx-auto mt-3 max-w-[420px] text-[14px] leading-relaxed text-[var(--muted)]">
           Le lien est peut-être incomplet ou la page a été déplacée. Revenez à l’accueil de DEC Fast ou consultez le
-          catalogue des documents de démonstration.
+          catalogue des documents.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link href="/" className={primaryButtonClass}>
@@ -33,7 +33,7 @@ export default function NotFound() {
             Catalogue des documents
           </Link>
         </div>
-        <p className="mt-6 text-[12px] text-[var(--faint)]">DEC Fast · Démonstration · Données fictives</p>
+        <p className="mt-6 text-[12px] text-[var(--faint)]">DEC Fast</p>
       </div>
     </div>
   )

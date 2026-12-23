@@ -25,7 +25,7 @@ import { statsForRequests, visibleRequests } from '@/lib/decfast/service'
 import { STATUS_META, STATUS_ORDER } from '@/lib/decfast/workflow'
 
 const STATUS_BAR_COLOR: Record<string, string> = {
-  submitted: 'bg-slate-400 dark:bg-slate-500',
+  submitted: 'bg-slate-400',
   under_review: 'bg-sky-500',
   additional_info_required: 'bg-amber-500',
   processing: 'bg-[var(--brand)]',
@@ -58,7 +58,7 @@ export function AdminDashboardView() {
       <PageLead
         eyebrow={`Back-office · ${ROLE_LABELS[role]} · ${account?.firstName ?? ''} ${account?.lastName ?? ''}`}
         title="Tableau de bord du traitement"
-        description="Vue d’ensemble de la file de demandes fictives : dossiers à prendre en charge, compléments attendus, documents à rendre disponibles et activité récente."
+        description="Vue d’ensemble de la file de demandes : dossiers à prendre en charge, compléments attendus, documents à rendre disponibles et activité récente."
       >
         <Link href="/admin/demandes?statut=submitted" className={`${primaryButtonClass} h-11 px-5`}>
           <HugeiconsIcon icon={File01Icon} className="size-4" />
@@ -76,7 +76,7 @@ export function AdminDashboardView() {
         <StatCard
           label="Demandes ouvertes"
           value={String(open)}
-          caption={`${stats.total} demande${stats.total > 1 ? 's' : ''} au total dans la démonstration`}
+          caption={`${stats.total} demande${stats.total > 1 ? 's' : ''} au total`}
           icon={<HugeiconsIcon icon={File01Icon} className="size-4" />}
         />
         <StatCard
@@ -181,7 +181,7 @@ export function AdminDashboardView() {
                 <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
               </span>
               <span className="mt-2.5 block text-[13px] font-semibold">Rendre disponibles</span>
-              <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Générer les documents de démonstration</span>
+              <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Générer les documents</span>
             </Link>
             {hasPermission(role, 'agents.manage') ? (
               <Link
@@ -195,7 +195,7 @@ export function AdminDashboardView() {
                   <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Comptes agents</span>
-                <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Créer ou désactiver un compte de démonstration</span>
+                <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Créer ou désactiver un compte</span>
               </Link>
             ) : null}
             {hasPermission(role, 'document_types.manage') ? (
@@ -225,7 +225,7 @@ export function AdminDashboardView() {
                   <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Paramètres</span>
-                <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">OTP de test, fichiers et réinitialisation</span>
+                <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Code OTP, fichiers et réinitialisation</span>
               </Link>
             ) : null}
           </div>
@@ -248,7 +248,7 @@ export function AdminDashboardView() {
             <EmptyState
               icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
               title="Aucune demande dans la file"
-              description="Les demandes déposées par les citoyens de démonstration apparaîtront ici."
+              description="Les demandes déposées par les citoyens apparaîtront ici."
             />
           </div>
         ) : (

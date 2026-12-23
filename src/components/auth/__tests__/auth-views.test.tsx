@@ -43,31 +43,31 @@ beforeEach(() => {
   push.mockReset()
 })
 
-describe('connexion citoyen (NPI fictif + OTP de test)', () => {
+describe('connexion citoyen (NPI + OTP)', () => {
   it('refuse un NPI incomplet avec un message explicite', async () => {
     const user = userEvent.setup()
     renderWithProvider(<CitizenAuthView />)
 
-    await user.click(screen.getByRole('button', { name: /Recevoir le code OTP de test/ }))
+    await user.click(screen.getByRole('button', { name: /Recevoir le code OTP/ }))
     expect(await findErrorBanner(/13 chiffres/)).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /Identifiez-vous avec un NPI fictif/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Identifiez-vous avec votre NPI/ })).toBeInTheDocument()
   })
 
   it('parcourt le parcours NPI puis OTP et redirige vers l’espace citoyen', async () => {
     const user = userEvent.setup()
     renderWithProvider(<CitizenAuthView />)
 
-    await user.click(await screen.findByRole('button', { name: /9900000000001/ }))
-    await user.click(screen.getByRole('button', { name: /Recevoir le code OTP de test/ }))
+    await user.type(await screen.findByPlaceholderText('Votre NPI'), '9900000000001')
+    await user.click(screen.getByRole('button', { name: /Recevoir le code OTP/ }))
 
-    expect(await screen.findByRole('heading', { name: /Saisissez le code OTP de test/ }, { timeout: 3000 })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /Saisissez le code OTP/ }, { timeout: 3000 })).toBeInTheDocument()
     expect(screen.getAllByText('135790').length).toBeGreaterThan(0)
 
     await user.type(screen.getByPlaceholderText('••••••'), '135790')
     await user.click(screen.getByRole('button', { name: /Se connecter/ }))
 
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/citoyen'), { timeout: 4000 })
-    const stored = window.localStorage.getItem('decfast-state-v1')
+    const stored = window.localStorage.getItem('decfast-state-v2')
     expect(stored).toContain('"role":"citizen"')
     expect(stored).toContain('"userId":"cit-001"')
   })
@@ -76,9 +76,9 @@ describe('connexion citoyen (NPI fictif + OTP de test)', () => {
     const user = userEvent.setup()
     renderWithProvider(<CitizenAuthView />)
 
-    await user.click(await screen.findByRole('button', { name: /9900000000001/ }))
-    await user.click(screen.getByRole('button', { name: /Recevoir le code OTP de test/ }))
-    await screen.findByRole('heading', { name: /Saisissez le code OTP de test/ }, { timeout: 3000 })
+    await user.type(await screen.findByPlaceholderText('Votre NPI'), '9900000000001')
+    await user.click(screen.getByRole('button', { name: /Recevoir le code OTP/ }))
+    await screen.findByRole('heading', { name: /Saisissez le code OTP/ }, { timeout: 3000 })
 
     await user.type(screen.getByPlaceholderText('••••••'), '000000')
     await user.click(screen.getByRole('button', { name: /Se connecter/ }))
@@ -89,18 +89,17 @@ describe('connexion citoyen (NPI fictif + OTP de test)', () => {
 })
 
 describe('connexion au back-office', () => {
-  it('remplit le compte agent de démonstration et redirige vers le back-office', async () => {
+  it('connecte le compte agent et redirige vers le back-office', async () => {
     const user = userEvent.setup()
     renderWithProvider(<StaffAuthView />)
 
     await screen.findByRole('heading', { name: 'Connexion au back-office' })
-    const fillButtons = screen.getAllByRole('button', { name: /Utiliser/ })
-    await user.click(fillButtons[0])
-    expect(screen.getByPlaceholderText('agent@decfast.demo')).toHaveValue('agent@decfast.demo')
+    await user.type(screen.getByPlaceholderText('vous@decfast.bj'), 'agent@decfast.demo')
+    await user.type(screen.getByPlaceholderText('Votre mot de passe'), 'DecFast2026!')
 
     await user.click(screen.getByRole('button', { name: /Se connecter/ }))
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/admin'), { timeout: 4000 })
-    const stored = window.localStorage.getItem('decfast-state-v1')
+    const stored = window.localStorage.getItem('decfast-state-v2')
     expect(stored).toContain('"email":"agent@decfast.demo"')
     expect(stored).toContain('"userId":"agt-001"')
   })
@@ -109,8 +108,8 @@ describe('connexion au back-office', () => {
     const user = userEvent.setup()
     renderWithProvider(<StaffAuthView />)
 
-    await user.type(await screen.findByPlaceholderText('agent@decfast.demo'), 'inconnu@decfast.demo')
-    await user.type(screen.getByPlaceholderText('Mot de passe de démonstration'), 'mauvais')
+    await user.type(await screen.findByPlaceholderText('vous@decfast.bj'), 'inconnu@decfast.demo')
+    await user.type(screen.getByPlaceholderText('Votre mot de passe'), 'mauvais')
     await user.click(screen.getByRole('button', { name: /Se connecter/ }))
 
     expect(await findErrorBanner('Identifiants incorrects.')).toBeInTheDocument()

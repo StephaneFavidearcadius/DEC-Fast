@@ -37,7 +37,7 @@ export function CitizenHomeView() {
       <PageLead
         eyebrow={`Espace citoyen · ${formatLongDate()}`}
         title={`Bonjour ${account?.firstName ?? ''}, où en sont vos démarches ?`}
-        description="Retrouvez vos demandes de documents fictifs, les compléments éventuels à fournir et les PDF de démonstration disponibles au téléchargement."
+        description="Retrouvez vos demandes de documents, les compléments éventuels à fournir et les PDF disponibles au téléchargement."
       >
         <Link href="/citoyen/demandes/nouvelle" className={`${primaryButtonClass} h-11 px-5`}>
           <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
@@ -65,7 +65,7 @@ export function CitizenHomeView() {
         <StatCard
           label="Documents disponibles"
           value={String(documents.length)}
-          caption="PDF de démonstration téléchargeables"
+          caption="PDF téléchargeables"
           icon={<HugeiconsIcon icon={Download04Icon} className="size-4" />}
         />
         <StatCard
@@ -93,7 +93,7 @@ export function CitizenHomeView() {
               <EmptyState
                 icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
                 title="Aucune demande pour le moment"
-                description="Déposez votre première demande fictive : choisissez un type de document, renseignez le formulaire et transmettez des pièces de démonstration."
+                description="Déposez votre première demande : choisissez un type de document, renseignez le formulaire et transmettez vos pièces."
               >
                 <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
                   <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
@@ -135,7 +135,7 @@ export function CitizenHomeView() {
 
         <div className="flex flex-col gap-5">
           <Panel className="p-5 sm:p-6">
-            <h2 className="text-[19px] font-semibold tracking-[-0.02em]">Documents de démonstration</h2>
+            <h2 className="text-[19px] font-semibold tracking-[-0.02em]">Documents</h2>
             <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">PDF prêts à télécharger et vérifiables par QR code.</p>
             {documents.length === 0 ? (
               <p className="mt-4 rounded-2xl border border-dashed border-[var(--line-strong)] px-4 py-5 text-center text-[12.5px] leading-relaxed text-[var(--muted)]">
@@ -177,7 +177,7 @@ export function CitizenHomeView() {
               </li>
               <li className="flex items-start gap-2">
                 <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
-                <span>Utilisez uniquement des informations et des fichiers fictifs : cette démonstration n’a aucune valeur officielle.</span>
+                <span>Vos informations et vos pièces doivent être exactes et lisibles.</span>
               </li>
             </ul>
           </Panel>

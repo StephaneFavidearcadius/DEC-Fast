@@ -9,7 +9,7 @@ export const YEAR_REGEX = /^(19|20)\d{2}$/
 export const npiSchema = z
   .string()
   .trim()
-  .regex(NPI_REGEX, 'Le NPI fictif doit contenir exactement 13 chiffres.')
+  .regex(NPI_REGEX, 'Le NPI doit contenir exactement 13 chiffres.')
 
 export const otpCodeSchema = z
   .string()
@@ -85,11 +85,11 @@ export const documentTypeInputSchema = z
     isActive: z.boolean(),
     processingDays: z.coerce.number().int('Indiquez un nombre de jours entier.').min(1, 'Minimum 1 jour.').max(60, 'Maximum 60 jours.'),
     demoFee: z.coerce.number().min(0, 'Le montant indicatif ne peut pas être négatif.').max(100000),
-    feeNote: z.string().trim().min(5, 'Précisez la mention sur les frais fictifs.').max(200),
+    feeNote: z.string().trim().min(5, 'Précisez la mention sur les frais.').max(200),
     allowedRetrievalMethods: z
       .array(z.enum(['digital', 'physical_delivery', 'physical_pickup']))
       .min(1, 'Choisissez au moins un mode de récupération.'),
-    conditions: z.array(z.string().trim().min(3)).min(1, 'Ajoutez au moins une condition de démonstration.').max(12),
+    conditions: z.array(z.string().trim().min(3)).min(1, 'Ajoutez au moins une condition.').max(12),
     formFields: z.array(formFieldSchema).min(1, 'Ajoutez au moins un champ au formulaire.').max(20),
     requiredDocuments: z.array(requiredDocumentSchema).min(1, 'Ajoutez au moins une pièce requise.').max(12),
   })
@@ -111,7 +111,7 @@ export const documentTypeInputSchema = z
   })
 
 export const settingsSchema = z.object({
-  demoOtpCode: z.string().trim().regex(OTP_REGEX, 'Le code OTP de démonstration contient 6 chiffres.'),
+  demoOtpCode: z.string().trim().regex(OTP_REGEX, 'Le code OTP contient 6 chiffres.'),
   otpValidityMinutes: z.coerce.number().int('Nombre entier attendu.').min(1, 'Minimum 1 minute.').max(30, 'Maximum 30 minutes.'),
   maxFileSizeMb: z.coerce.number().int('Nombre entier attendu.').min(1, 'Minimum 1 Mo.').max(20, 'Maximum 20 Mo.'),
   allowedExtensions: z.array(z.enum(ALLOWED_EXTENSIONS)).min(1, 'Choisissez au moins une extension.'),
@@ -120,7 +120,7 @@ export const settingsSchema = z.object({
     .trim()
     .toUpperCase()
     .regex(/^[A-Z]{2,6}$/, 'Le préfixe contient 2 à 6 lettres majuscules.'),
-  demoNotice: z.string().trim().min(10, 'La mention de démonstration est requise.').max(160),
+  demoNotice: z.string().trim().min(10, 'La mention légale est requise.').max(160),
 })
 
 export const newFileSchema = z.object({

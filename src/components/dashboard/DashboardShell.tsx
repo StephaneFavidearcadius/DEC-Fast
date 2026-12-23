@@ -8,8 +8,6 @@ import {
   Home01Icon,
   Logout01Icon,
   Menu01Icon,
-  Moon02Icon,
-  Sun03Icon,
   UserIcon,
 } from '@hugeicons/core-free-icons'
 import Link from 'next/link'
@@ -17,13 +15,13 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import {
-  GlassDropdownMenu,
-  GlassDropdownMenuContent,
-  GlassDropdownMenuItem,
-  GlassDropdownMenuSeparator,
-  GlassDropdownMenuTrigger,
-} from '@/components/liquid-glass/glass-dropdown-menu'
-import { toast } from '@/components/liquid-glass/glass-toast'
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/controls/dropdown-menu'
+import { toast } from '@/components/controls/toaster'
 import { Brand } from '@/components/layout/theme-options'
 import { PageLoading } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
@@ -34,40 +32,6 @@ import type { Account } from '@/lib/decfast/types'
 
 import { matchNavItem, navFor, type NavBadge, type NavItem } from './nav'
 import { AvatarBubble, NotificationsBell } from './NotificationsBell'
-
-function ThemeSwitch({ theme, onToggle }: { theme: 'light' | 'dark'; onToggle: () => void }) {
-  const base = 'grid size-8 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
-  const active = 'bg-[var(--surface)] text-[var(--ink)] shadow-[0_1px_2px_rgba(11,15,25,0.08)]'
-  const idle = 'text-[var(--muted)] hover:text-[var(--ink)]'
-  return (
-    <div className="inline-flex items-center rounded-full border border-[var(--line)] bg-[var(--soft)] p-1" role="group" aria-label="Thème de l’interface">
-      <button
-        type="button"
-        onClick={() => {
-          if (theme !== 'light') onToggle()
-        }}
-        aria-pressed={theme === 'light'}
-        aria-label="Thème clair"
-        title="Thème clair"
-        className={`${base} ${theme === 'light' ? active : idle}`}
-      >
-        <HugeiconsIcon icon={Sun03Icon} className="size-4" />
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          if (theme !== 'dark') onToggle()
-        }}
-        aria-pressed={theme === 'dark'}
-        aria-label="Thème sombre"
-        title="Thème sombre"
-        className={`${base} ${theme === 'dark' ? active : idle}`}
-      >
-        <HugeiconsIcon icon={Moon02Icon} className="size-4" />
-      </button>
-    </div>
-  )
-}
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--sidebar)]'
@@ -116,7 +80,7 @@ function SidebarBody({
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-semibold">{fullName}</span>
           <span className="block truncate text-[11.5px] text-[var(--muted)]">
-            {account.role === 'citizen' ? 'Citoyen · compte fictif' : `${ROLE_LABELS[account.role]} · démonstration`}
+            {account.role === 'citizen' ? 'Citoyen' : ROLE_LABELS[account.role]}
           </span>
         </span>
       ) : null}
@@ -207,19 +171,6 @@ function SidebarBody({
         })}
       </nav>
 
-      {!collapsed ? (
-        <div className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
-          <p className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--ink)]">
-            <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
-            Démonstration locale
-          </p>
-          <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted)]">
-            {area === 'citizen'
-              ? 'Données fictives enregistrées uniquement dans ce navigateur. Aucun SMS, paiement ou document officiel.'
-              : 'Toutes les demandes, pièces et décisions sont fictives. Chaque action est tracée dans le journal d’audit.'}
-          </p>
-        </div>
-      ) : null}
 
       <div className="mt-4 flex flex-col gap-1 border-t border-[var(--line)] pt-3">
         <Link
@@ -270,7 +221,7 @@ function SidebarBody({
 export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; children: ReactNode }) {
   const pathname = usePathname() ?? (area === 'citizen' ? '/citoyen' : '/admin')
   const router = useRouter()
-  const { state, session, ready, signOut, theme, toggleTheme } = useApp()
+  const { state, session, ready, signOut } = useApp()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -359,7 +310,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
   const handleSignOut = useCallback(async () => {
     await signOut()
     setMobileOpen(false)
-    toast('Déconnexion', { description: 'Votre session de démonstration est fermée.' })
+    toast('Déconnexion', { description: 'Votre session est fermée.' })
     router.replace(area === 'citizen' ? '/connexion' : '/connexion/agent')
   }, [signOut, router, area])
 
@@ -404,7 +355,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
             type="button"
             aria-label="Fermer la navigation"
             onClick={closeMobile}
-            className="absolute inset-0 cursor-default bg-black/45 dark:bg-black/70"
+            className="absolute inset-0 cursor-default bg-black/45"
           />
           <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-[var(--line)] bg-[var(--sidebar)] p-4 py-5 text-[var(--ink)] shadow-2xl">
             <SidebarBody
@@ -439,7 +390,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
               </button>
               <div className="min-w-0">
                 <p className="hidden text-[10.5px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase sm:block">
-                  {area === 'citizen' ? 'Espace citoyen · Démonstration' : 'Back-office · Démonstration'}
+                  {area === 'citizen' ? 'Espace citoyen' : 'Back-office'}
                 </p>
                 <h1 className="truncate text-[18px] leading-tight font-semibold tracking-[-0.02em] sm:mt-0.5 sm:text-[19px]">
                   {pageTitle}
@@ -449,54 +400,42 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'}
-                title={theme === 'dark' ? 'Thème clair' : 'Thème sombre'}
-                className="grid size-10 place-items-center rounded-full border border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none sm:hidden"
-              >
-                <HugeiconsIcon icon={theme === 'dark' ? Sun03Icon : Moon02Icon} className="size-[18px]" />
-              </button>
-              <div className="hidden sm:block">
-                <ThemeSwitch theme={theme} onToggle={toggleTheme} />
-              </div>
               <NotificationsBell />
-              <GlassDropdownMenu>
-                <GlassDropdownMenuTrigger aria-label={`Menu du compte de ${account.firstName} ${account.lastName}`} className="!h-10 !gap-2 !px-1.5 sm:!pr-3">
+              <DropdownMenu>
+                <DropdownMenuTrigger aria-label={`Menu du compte de ${account.firstName} ${account.lastName}`} className="!h-10 !gap-2 !px-1.5 sm:!pr-3">
                   <AvatarBubble firstName={account.firstName} lastName={account.lastName} className="!size-7 !border-0 !bg-transparent !text-[11px]" />
                   <span className="hidden max-w-[130px] truncate text-[13px] font-semibold sm:inline">{account.firstName}</span>
-                </GlassDropdownMenuTrigger>
-                <GlassDropdownMenuContent align="end" sideOffset={10} className="w-64">
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" sideOffset={10} className="w-64">
                   <div className="px-3.5 py-2.5">
                     <p className="truncate text-[13.5px] font-semibold text-[var(--ink)]">
                       {account.firstName} {account.lastName}
                     </p>
                     <p className="mt-0.5 truncate text-[12px] text-[var(--muted)]">
-                      {account.role === 'citizen' ? `NPI fictif ${account.npiDemo}` : account.email}
+                      {account.role === 'citizen' ? `NPI ${account.npiDemo}` : account.email}
                     </p>
                     <p className="mt-1 inline-flex rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--brand-ink)]">
                       {ROLE_LABELS[account.role]}
                     </p>
                   </div>
-                  <GlassDropdownMenuSeparator />
+                  <DropdownMenuSeparator />
                   {area === 'citizen' ? (
-                    <GlassDropdownMenuItem onClick={() => router.push('/citoyen/profil')}>
+                    <DropdownMenuItem onClick={() => router.push('/citoyen/profil')}>
                       <HugeiconsIcon icon={UserIcon} />
                       Mon profil
-                    </GlassDropdownMenuItem>
+                    </DropdownMenuItem>
                   ) : null}
-                  <GlassDropdownMenuItem onClick={() => router.push('/')}>
+                  <DropdownMenuItem onClick={() => router.push('/')}>
                     <HugeiconsIcon icon={Home01Icon} />
                     Retour au site public
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuSeparator />
-                  <GlassDropdownMenuItem destructive onClick={() => void handleSignOut()}>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem destructive onClick={() => void handleSignOut()}>
                     <HugeiconsIcon icon={Logout01Icon} />
                     Se déconnecter
-                  </GlassDropdownMenuItem>
-                </GlassDropdownMenuContent>
-              </GlassDropdownMenu>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </header>
@@ -507,8 +446,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
 
         <footer className="border-t border-[var(--line)] px-4 py-4 text-[12px] text-[var(--faint)] sm:px-6 lg:px-8">
           <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-2">
-            <span>DEC Fast · {area === 'citizen' ? 'Espace citoyen' : 'Back-office'} de démonstration</span>
-            <span>Données fictives stockées dans ce navigateur</span>
+            <span>DEC Fast · {area === 'citizen' ? 'Espace citoyen' : 'Back-office'}</span>
           </div>
         </footer>
       </div>

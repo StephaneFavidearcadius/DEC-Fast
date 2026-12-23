@@ -5,8 +5,8 @@ import { CheckmarkCircle02Icon, InboxIcon, Notification01Icon } from '@hugeicons
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
-import { GlassTabs, type GlassTabOption } from '@/components/liquid-glass'
-import { toast } from '@/components/liquid-glass/glass-toast'
+import { Tabs, type TabOption } from '@/components/controls'
+import { toast } from '@/components/controls/toaster'
 import { EmptyState, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { notificationIcon } from '@/components/dashboard/NotificationsBell'
 import { useApp } from '@/components/providers/AppProvider'
@@ -34,13 +34,13 @@ export function CitizenNotificationsView() {
     return true
   })
 
-  const options: GlassTabOption<FilterId>[] = [
+  const options: TabOption<FilterId>[] = [
     {
       value: 'all',
       label: (
         <span className="inline-flex items-center gap-1.5">
           Toutes
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums dark:bg-white/10">{notifications.length}</span>
+          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">{notifications.length}</span>
         </span>
       ),
     },
@@ -49,7 +49,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Non lues
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums dark:bg-white/10">{unreadCount}</span>
+          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">{unreadCount}</span>
         </span>
       ),
     },
@@ -58,7 +58,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Liées à une demande
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums dark:bg-white/10">
+          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">
             {notifications.filter((item) => item.requestId).length}
           </span>
         </span>
@@ -92,7 +92,7 @@ export function CitizenNotificationsView() {
       <PageLead
         eyebrow="Centre de notifications"
         title="Suivez l’activité de vos demandes"
-        description="Chaque changement important de statut, demande de complément, document disponible ou observation du service vous est notifié ici. Dans cette démonstration, aucune notification n’est envoyée par SMS ou e-mail."
+        description="Chaque changement important de statut, demande de complément, document disponible ou observation du service vous est notifié ici."
       >
         {unreadCount > 0 ? (
           <button type="button" onClick={() => void markAll()} disabled={markingAll} className={secondaryButtonClass}>
@@ -104,7 +104,7 @@ export function CitizenNotificationsView() {
 
       <Panel className="p-4 sm:p-5">
         <div className="-mx-1 overflow-x-auto px-1 pb-1">
-          <GlassTabs
+          <Tabs
             className="dec-tabs"
             aria-label="Filtrer les notifications"
             options={options}

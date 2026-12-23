@@ -12,16 +12,15 @@ import {
   Refresh01Icon,
   ShieldCheckIcon,
 } from '@hugeicons/core-free-icons'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import { GlassActionButton } from '@/components/liquid-glass'
-import { GlassInput, GlassInputError } from '@/components/liquid-glass/glass-input'
-import { toast } from '@/components/liquid-glass/glass-toast'
+import { ActionButton } from '@/components/controls'
+import { TextField, TextFieldError } from '@/components/controls/text-field'
+import { toast } from '@/components/controls/toaster'
 import { useApp } from '@/components/providers/AppProvider'
 
-import { authEyebrowClass, authFooterTextClass, authHintClass, authInlineLinkClass, authLabelClass, authLeadClass, authTitleClass } from './styles'
+import { authEyebrowClass, authHintClass, authLabelClass, authLeadClass, authTitleClass } from './styles'
 import { npiSchema, otpCodeSchema } from '@/lib/decfast/validation'
 import { formatDateTime } from '@/lib/decfast/format'
 
@@ -37,23 +36,18 @@ export function CitizenAuthView() {
   const [expiresAt, setExpiresAt] = useState<string | null>(null)
   const [resending, setResending] = useState(false)
 
-  const demoOtpCode = state?.settings.demoOtpCode ?? '135790'
+  const otpCode = state?.settings.demoOtpCode ?? '135790'
   const validityMinutes = state?.settings.otpValidityMinutes ?? 10
 
   useEffect(() => {
     if (ready && session?.role === 'citizen') router.replace('/citoyen')
   }, [ready, session, router])
 
-  const npiError = useMemo(() => {
-    if (!error) return ''
-    return error
-  }, [error])
-
   const requestOtp = async () => {
     setError('')
     const parsed = npiSchema.safeParse(npi)
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? 'NPI fictif invalide.')
+      setError(parsed.error.issues[0]?.message ?? 'NPI invalide.')
       throw new Error('NPI invalide')
     }
     const result = await startCitizenOtp(parsed.data)
@@ -64,8 +58,8 @@ export function CitizenAuthView() {
     setExpiresAt(result.value.expiresAt)
     setCode('')
     setStep('otp')
-    toast('Code OTP de test préparé', {
-      description: `Aucun SMS réel n’est envoyé. Code de test : ${demoOtpCode}`,
+    toast('Code OTP préparé', {
+      description: `Votre code à usage unique : ${otpCode}`,
     })
     return result
   }
@@ -83,7 +77,7 @@ export function CitizenAuthView() {
       throw new Error(result.error)
     }
     toast.success('Connexion réussie', {
-      description: 'Bienvenue dans votre espace citoyen de démonstration.',
+      description: 'Bienvenue dans votre espace citoyen.',
     })
     router.replace('/citoyen')
     return result
@@ -99,8 +93,8 @@ export function CitizenAuthView() {
       return
     }
     setExpiresAt(result.value.expiresAt)
-    toast('Nouveau code OTP de test préparé', {
-      description: `Code de test : ${demoOtpCode}. Aucun SMS réel n’est envoyé.`,
+    toast('Nouveau code OTP préparé', {
+      description: `Votre code à usage unique : ${otpCode}`,
     })
   }
 
@@ -110,16 +104,16 @@ export function CitizenAuthView() {
         <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
         Espace citoyen · Étape {step === 'npi' ? '1' : '2'} sur 2
       </p>
-      <h1 className={authTitleClass}>{step === 'npi' ? 'Identifiez-vous avec un NPI fictif' : 'Saisissez le code OTP de test'}</h1>
+      <h1 className={authTitleClass}>{step === 'npi' ? 'Identifiez-vous avec votre NPI' : 'Saisissez le code OTP'}</h1>
       <p className={authLeadClass}>
         {step === 'npi'
-          ? 'Saisissez l’un des NPI fictifs de démonstration. Aucun numéro de téléphone n’est demandé et aucun SMS réel n’est envoyé.'
-          : `Un code OTP de test a été préparé pour le NPI ${npi}. Il expire le ${formatDateTime(expiresAt ?? undefined)}.`}
+          ? 'Saisissez votre numéro personnel d’identification pour recevoir votre code à usage unique.'
+          : `Un code OTP a été préparé pour le NPI ${npi}. Il expire le ${formatDateTime(expiresAt ?? undefined)}.`}
       </p>
 
       <ol className="mt-5 flex items-center gap-2" aria-label="Étapes de connexion">
         {[
-          { id: 'npi' as const, label: 'NPI fictif' },
+          { id: 'npi' as const, label: 'NPI' },
           { id: 'otp' as const, label: 'Code OTP' },
         ].map((item, index) => {
           const current = item.id === step
@@ -153,8 +147,8 @@ export function CitizenAuthView() {
           }}
         >
           <Field name="npi">
-            <FieldLabel className={authLabelClass}>NPI fictif (13 chiffres)</FieldLabel>
-            <GlassInput
+            <FieldLabel className={authLabelClass}>NPI (13 chiffres)</FieldLabel>
+            <TextField
               name="npi"
               type="text"
               inputMode="numeric"
@@ -163,7 +157,7 @@ export function CitizenAuthView() {
               maxLength={13}
               required
               autoFocus
-              placeholder="Ex. 9900000000001"
+              placeholder="Votre NPI"
               value={npi}
               onValueChange={(next) => {
                 setNpi(next.replace(/\D/g, '').slice(0, 13))
@@ -171,67 +165,41 @@ export function CitizenAuthView() {
               }}
               start={<HugeiconsIcon icon={IdentityCardIcon} />}
               clearLabel="Effacer le NPI"
-              aria-invalid={npiError ? true : undefined}
-              aria-describedby={npiError ? 'npi-error' : 'npi-help'}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'npi-error' : 'npi-help'}
               className="w-full"
             />
-            <GlassInputError match="valueMissing">Saisissez votre NPI fictif.</GlassInputError>
-            <GlassInputError match="patternMismatch">Le NPI fictif doit contenir exactement 13 chiffres.</GlassInputError>
+            <TextFieldError match="valueMissing">Saisissez votre NPI.</TextFieldError>
+            <TextFieldError match="patternMismatch">Le NPI doit contenir exactement 13 chiffres.</TextFieldError>
             <p id="npi-help" className="mt-2 px-1 text-[12px] leading-relaxed text-[var(--muted)]">
-              Le NPI est fictif et ne provient d’aucun registre réel. Seuls les comptes de démonstration existants peuvent
-              recevoir un code.
+              Votre NPI permet de retrouver votre compte citoyen et de préparer votre code à usage unique. Aucun numéro
+              de téléphone ne vous est demandé.
             </p>
           </Field>
 
           {error ? (
-            <p id="npi-error" role="alert" className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] font-medium text-red-800 dark:text-red-200">
+            <p id="npi-error" role="alert" className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] font-medium text-red-800">
               <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
               {error}
             </p>
           ) : null}
 
-          <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
-            <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink)]">
-              <HugeiconsIcon icon={InformationCircleIcon} className="size-4 text-[var(--brand-ink)]" />
-              NPI fictifs utilisables
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {[
-                { npi: '9900000000001', name: 'Awa KOFFI' },
-                { npi: '9900000000002', name: 'Kossi ADJOVI' },
-              ].map((demo) => (
-                <button
-                  key={demo.npi}
-                  type="button"
-                  onClick={() => {
-                    setNpi(demo.npi)
-                    setError('')
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-                >
-                  {demo.npi}
-                  <span className="font-normal text-[var(--muted)]">{demo.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <GlassActionButton
+          <ActionButton
             key="request-otp"
             type="button"
             size="lg"
             className="dec-action mt-1 !w-full"
             pendingLabel="Préparation du code"
-            successLabel="Code de test prêt"
+            successLabel="Code prêt"
             errorLabel="Vérifiez le NPI"
             resetAfter={2500}
             onAction={requestOtp}
           >
-            Recevoir le code OTP de test
-          </GlassActionButton>
+            Recevoir le code OTP
+          </ActionButton>
 
           <p className={authHintClass}>
-            Aucun SMS réel n’est envoyé. Le code OTP de test s’affiche à l’écran et reste valable {validityMinutes} minutes.
+            Le code OTP s’affiche à l’écran et reste valable {validityMinutes} minutes.
           </p>
         </form>
       ) : (
@@ -247,18 +215,18 @@ export function CitizenAuthView() {
             <p className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--brand-ink)]">
               <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0" />
               <span>
-                <span className="block font-semibold">Code OTP de test pour cette démonstration</span>
+                <span className="block font-semibold">Code OTP pour cette connexion</span>
                 <span className="mt-1 block font-mono text-[24px] leading-none font-bold tracking-[0.28em] text-[var(--ink)] select-all">
-                  {demoOtpCode}
+                  {otpCode}
                 </span>
-                <span className="mt-2 block">Aucun SMS réel n’est envoyé. Ce code est fictif et commun à tous les comptes de démonstration.</span>
+                <span className="mt-2 block">Saisissez ce code à 6 chiffres pour confirmer votre identité.</span>
               </span>
             </p>
           </div>
 
           <Field name="otp">
             <FieldLabel className={authLabelClass}>Code OTP (6 chiffres)</FieldLabel>
-            <GlassInput
+            <TextField
               name="otp"
               type="text"
               inputMode="numeric"
@@ -279,18 +247,18 @@ export function CitizenAuthView() {
               aria-describedby={error ? 'otp-error' : undefined}
               className="w-full"
             />
-            <GlassInputError match="valueMissing">Saisissez le code OTP de test.</GlassInputError>
-            <GlassInputError match="patternMismatch">Le code OTP contient 6 chiffres.</GlassInputError>
+            <TextFieldError match="valueMissing">Saisissez le code OTP.</TextFieldError>
+            <TextFieldError match="patternMismatch">Le code OTP contient 6 chiffres.</TextFieldError>
           </Field>
 
           {error ? (
-            <p id="otp-error" role="alert" className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] font-medium text-red-800 dark:text-red-200">
+            <p id="otp-error" role="alert" className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] font-medium text-red-800">
               <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
               {error}
             </p>
           ) : null}
 
-          <GlassActionButton
+          <ActionButton
             key="verify-otp"
             type="button"
             size="lg"
@@ -302,7 +270,7 @@ export function CitizenAuthView() {
             onAction={submitOtp}
           >
             Se connecter
-          </GlassActionButton>
+          </ActionButton>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button
@@ -321,7 +289,7 @@ export function CitizenAuthView() {
               type="button"
               onClick={() => void resendOtp()}
               disabled={resending}
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none disabled:opacity-50 ${authInlineLinkClass} !no-underline`}
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none disabled:opacity-50"
             >
               <HugeiconsIcon icon={Refresh01Icon} className={`size-4 ${resending ? 'animate-spin motion-reduce:animate-none' : ''}`} />
               {resending ? 'Nouveau code en cours' : 'Demander un nouveau code'}
@@ -330,27 +298,10 @@ export function CitizenAuthView() {
 
           <p className={authHintClass}>
             <HugeiconsIcon icon={ShieldCheckIcon} className="mr-1.5 inline size-4 align-[-3px] text-[var(--brand-ink)]" />
-            Après 5 codes erronés ou à l’expiration, demandez un nouveau code de test.
+            Après 5 codes erronés ou à l’expiration, demandez un nouveau code.
           </p>
         </form>
       )}
-
-      {ready && session && session.role !== 'citizen' ? (
-        <p className={`mt-4 ${authHintClass}`}>
-          Une session agent est active.{' '}
-          <Link href="/admin" className={authInlineLinkClass}>
-            Ouvrir le back-office
-          </Link>
-          .
-        </p>
-      ) : null}
-
-      <p className={authFooterTextClass}>
-        Vous êtes agent ou administrateur ?{' '}
-        <Link href="/connexion/agent" className={authInlineLinkClass}>
-          Accéder à l’espace agent
-        </Link>
-      </p>
     </section>
   )
 }

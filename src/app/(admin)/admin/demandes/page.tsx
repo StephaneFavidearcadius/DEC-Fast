@@ -6,7 +6,7 @@ import { PageLoading } from '@/components/layout/ui'
 
 export const metadata: Metadata = {
   title: 'File de traitement',
-  description: 'Demandes de démonstration à vérifier et à traiter dans le back-office DEC Fast.',
+  description: 'Demandes à vérifier et à traiter dans le back-office DEC Fast.',
 }
 
 export default function AdminRequestsPage() {

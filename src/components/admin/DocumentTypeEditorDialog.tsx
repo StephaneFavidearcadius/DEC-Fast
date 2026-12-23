@@ -5,17 +5,17 @@ import { AlertCircleIcon, Delete02Icon, PlusSignIcon } from '@hugeicons/core-fre
 import { useEffect, useState } from 'react'
 
 import {
-  GlassDialog,
-  GlassDialogClose,
-  GlassDialogContent,
-  GlassDialogDescription,
-  GlassDialogFooter,
-  GlassDialogTitle,
-} from '@/components/liquid-glass/glass-dialog'
-import { GlassActionButton } from '@/components/liquid-glass'
-import { Checkbox } from '@/components/liquid-glass/controls/Checkbox'
-import { GlassInput } from '@/components/liquid-glass/glass-input'
-import { toast } from '@/components/liquid-glass/glass-toast'
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+} from '@/components/controls/dialog'
+import { ActionButton } from '@/components/controls'
+import { Checkbox } from '@/components/controls/checkbox'
+import { TextField } from '@/components/controls/text-field'
+import { toast } from '@/components/controls/toaster'
 import { useApp } from '@/components/providers/AppProvider'
 import type {
   DocumentType,
@@ -95,15 +95,15 @@ function emptyDraft(): Draft {
     isActive: true,
     processingDays: '7',
     demoFee: '0',
-    feeNote: 'Frais fictifs de démonstration, aucun paiement réel n’est demandé.',
+    feeNote: 'Aucun paiement n’est demandé pour cette démarche.',
     allowedRetrievalMethods: ['digital'],
-    conditionsText: 'Déposer uniquement des informations et des pièces fictives.\nLe document produit porte la mention de démonstration.',
+    conditionsText: 'Déposer des informations exactes et des pièces lisibles.\nLe document produit porte la mention légale.',
     formFields: [
-      { key: 'nomDeclare', label: 'Nom déclaré (fictif)', type: 'text', required: true, placeholder: 'Ex. : KOFFI', help: '', optionsText: '' },
+      { key: 'nomDeclare', label: 'Nom déclaré', type: 'text', required: true, placeholder: 'Ex. : KOFFI', help: '', optionsText: '' },
       { key: 'anneeObtention', label: 'Année d’obtention', type: 'year', required: true, placeholder: 'Ex. : 2024', help: '', optionsText: '' },
     ],
     requiredDocuments: [
-      { code: 'piece_identite', label: 'Pièce d’identité fictive', description: 'Copie d’une pièce d’identité de démonstration.', required: true, accept: ['pdf', 'jpg', 'jpeg', 'png'] },
+      { code: 'piece_identite', label: 'Pièce d’identité', description: 'Copie lisible d’une pièce d’identité.', required: true, accept: ['pdf', 'jpg', 'jpeg', 'png'] },
     ],
   }
 }
@@ -150,7 +150,7 @@ export function DocumentTypeEditorDialog({
   editing: DocumentType | null
   onOpenChange: (open: boolean) => void
 }) {
-  const { saveDocumentType, theme } = useApp()
+  const { saveDocumentType } = useApp()
   const [draft, setDraft] = useState<Draft>(() => (editing ? draftFromType(editing) : emptyDraft()))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState('')
@@ -256,7 +256,7 @@ export function DocumentTypeEditorDialog({
   }
 
   return (
-    <GlassDialog
+    <Dialog
       open={open}
       onOpenChange={(next) => {
         if (!next) {
@@ -266,20 +266,20 @@ export function DocumentTypeEditorDialog({
         onOpenChange(next)
       }}
     >
-      <GlassDialogContent className="!w-[min(58rem,calc(100vw-2rem))] !overflow-y-auto">
-        <GlassDialogTitle>
+      <DialogContent className="!w-[min(58rem,calc(100vw-2rem))] !overflow-y-auto">
+        <DialogTitle>
           {editing ? `Modifier « ${editing.name} »` : 'Nouveau type de document'}
-        </GlassDialogTitle>
-        <GlassDialogDescription>
+        </DialogTitle>
+        <DialogDescription>
           Configurez le catalogue, le formulaire dynamique et les pièces exigées. Les modifications s’appliquent
-          immédiatement aux nouvelles demandes de démonstration.
-        </GlassDialogDescription>
+          immédiatement aux nouvelles demandes.
+        </DialogDescription>
 
         <div className="mt-3 flex flex-col gap-5">
           {formError ? (
             <p
               role="alert"
-              className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800 dark:text-red-200"
+              className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800"
             >
               <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
               {formError}
@@ -291,7 +291,7 @@ export function DocumentTypeEditorDialog({
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="dt-code" className={labelClass}>Code (3 à 25 caractères, majuscules)</label>
-                <GlassInput
+                <TextField
                   name="dt-code"
                   type="text"
                   size="sm"
@@ -301,11 +301,11 @@ export function DocumentTypeEditorDialog({
                   clearLabel="Effacer le code"
                   className="w-full"
                 />
-                {errorFor('code') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('code')}</p> : null}
+                {errorFor('code') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('code')}</p> : null}
               </div>
               <div>
                 <label htmlFor="dt-short" className={labelClass}>Nom court (menu, tableaux)</label>
-                <GlassInput
+                <TextField
                   name="dt-short"
                   type="text"
                   size="sm"
@@ -315,21 +315,21 @@ export function DocumentTypeEditorDialog({
                   clearLabel="Effacer le nom court"
                   className="w-full"
                 />
-                {errorFor('shortName') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('shortName')}</p> : null}
+                {errorFor('shortName') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('shortName')}</p> : null}
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="dt-name" className={labelClass}>Nom complet du document</label>
-                <GlassInput
+                <TextField
                   name="dt-name"
                   type="text"
                   size="sm"
                   value={draft.name}
                   onValueChange={(next) => patch('name', next.slice(0, 90))}
-                  placeholder="Ex. : Duplicata de diplôme du BEPC (démonstration)"
+                  placeholder="Ex. : Duplicata de diplôme du BEPC"
                   clearLabel="Effacer le nom"
                   className="w-full"
                 />
-                {errorFor('name') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('name')}</p> : null}
+                {errorFor('name') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('name')}</p> : null}
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="dt-description" className={labelClass}>Description publique</label>
@@ -338,10 +338,10 @@ export function DocumentTypeEditorDialog({
                   rows={3}
                   value={draft.description}
                   onChange={(event) => patch('description', event.target.value)}
-                  placeholder="Décrivez le document fictif et à quoi il sert dans la démonstration."
+                  placeholder="Décrivez le document et à quoi il sert."
                   className={areaClass}
                 />
-                {errorFor('description') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('description')}</p> : null}
+                {errorFor('description') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('description')}</p> : null}
               </div>
               <div>
                 <label htmlFor="dt-category" className={labelClass}>Catégorie</label>
@@ -380,10 +380,10 @@ export function DocumentTypeEditorDialog({
                   onChange={(event) => patch('processingDays', event.target.value)}
                   className={inputClass}
                 />
-                {errorFor('processingDays') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('processingDays')}</p> : null}
+                {errorFor('processingDays') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('processingDays')}</p> : null}
               </div>
               <div>
-                <label htmlFor="dt-fee" className={labelClass}>Frais fictifs indicatifs (FCFA)</label>
+                <label htmlFor="dt-fee" className={labelClass}>Frais indicatifs (FCFA)</label>
                 <input
                   id="dt-fee"
                   type="number"
@@ -394,21 +394,21 @@ export function DocumentTypeEditorDialog({
                   onChange={(event) => patch('demoFee', event.target.value)}
                   className={inputClass}
                 />
-                {errorFor('demoFee') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('demoFee')}</p> : null}
+                {errorFor('demoFee') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('demoFee')}</p> : null}
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="dt-fee-note" className={labelClass}>Mention sur les frais fictifs</label>
-                <GlassInput
+                <label htmlFor="dt-fee-note" className={labelClass}>Mention sur les frais</label>
+                <TextField
                   name="dt-fee-note"
                   type="text"
                   size="sm"
                   value={draft.feeNote}
                   onValueChange={(next) => patch('feeNote', next.slice(0, 200))}
-                  placeholder="Ex. : frais fictifs, aucun paiement réel n’est encaissé."
+                  placeholder="Ex. : frais de dossier, aucun paiement en ligne n’est encaissé."
                   clearLabel="Effacer la mention"
                   className="w-full"
                 />
-                {errorFor('feeNote') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('feeNote')}</p> : null}
+                {errorFor('feeNote') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('feeNote')}</p> : null}
               </div>
             </div>
           </section>
@@ -421,7 +421,6 @@ export function DocumentTypeEditorDialog({
               {RETRIEVALS.map((method) => (
                 <Checkbox
                   key={method}
-                  theme={theme}
                   color="#2563EB"
                   size="sm"
                   checked={draft.allowedRetrievalMethods.includes(method)}
@@ -435,7 +434,6 @@ export function DocumentTypeEditorDialog({
                 />
               ))}
               <Checkbox
-                theme={theme}
                 color="#2563EB"
                 size="sm"
                 checked={draft.isActive}
@@ -444,10 +442,10 @@ export function DocumentTypeEditorDialog({
               />
             </div>
             {errorFor('allowedRetrievalMethods') ? (
-              <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('allowedRetrievalMethods')}</p>
+              <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('allowedRetrievalMethods')}</p>
             ) : null}
             <div className="mt-3">
-              <label htmlFor="dt-conditions" className={labelClass}>Conditions de démonstration (une par ligne)</label>
+              <label htmlFor="dt-conditions" className={labelClass}>Conditions (une par ligne)</label>
               <textarea
                 id="dt-conditions"
                 rows={3}
@@ -455,7 +453,7 @@ export function DocumentTypeEditorDialog({
                 onChange={(event) => patch('conditionsText', event.target.value)}
                 className={areaClass}
               />
-              {errorFor('conditions') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('conditions')}</p> : null}
+              {errorFor('conditions') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('conditions')}</p> : null}
             </div>
           </section>
 
@@ -481,7 +479,7 @@ export function DocumentTypeEditorDialog({
                 Ajouter un champ
               </button>
             </div>
-            {errorFor('formFields') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('formFields')}</p> : null}
+            {errorFor('formFields') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('formFields')}</p> : null}
             <div className="mt-3 flex flex-col gap-2.5">
               {draft.formFields.map((field, index) => (
                 <div key={index} className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5">
@@ -504,7 +502,7 @@ export function DocumentTypeEditorDialog({
                         type="text"
                         value={field.label}
                         onChange={(event) => updateField(index, { label: event.target.value })}
-                        placeholder="Ex. : Nom déclaré (fictif)"
+                        placeholder="Ex. : Nom déclaré"
                         className={inputClass}
                       />
                     </div>
@@ -523,7 +521,6 @@ export function DocumentTypeEditorDialog({
                     </div>
                     <div className="flex h-10 items-center">
                       <Checkbox
-                        theme={theme}
                         color="#2563EB"
                         size="sm"
                         checked={field.required}
@@ -538,7 +535,7 @@ export function DocumentTypeEditorDialog({
                       }
                       aria-label={`Supprimer le champ ${index + 1}`}
                       title="Supprimer ce champ"
-                      className="grid size-9 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-red-500/10 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none dark:hover:text-red-300"
+                      className="grid size-9 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-red-500/10 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
                     >
                       <HugeiconsIcon icon={Delete02Icon} className="size-4" />
                     </button>
@@ -579,7 +576,7 @@ export function DocumentTypeEditorDialog({
                     ) : null}
                   </div>
                   {errorFor(`formFields.${index}.key`) || errorFor(`formFields.${index}.label`) || errorFor(`formFields.${index}.options`) ? (
-                    <p className="mt-2 text-[12px] font-medium text-red-700 dark:text-red-300">
+                    <p className="mt-2 text-[12px] font-medium text-red-700">
                       {errorFor(`formFields.${index}.key`) ?? errorFor(`formFields.${index}.label`) ?? errorFor(`formFields.${index}.options`)}
                     </p>
                   ) : null}
@@ -610,7 +607,7 @@ export function DocumentTypeEditorDialog({
                 Ajouter une pièce
               </button>
             </div>
-            {errorFor('requiredDocuments') ? <p className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">{errorFor('requiredDocuments')}</p> : null}
+            {errorFor('requiredDocuments') ? <p className="mt-1.5 text-[12px] font-medium text-red-700">{errorFor('requiredDocuments')}</p> : null}
             <div className="mt-3 flex flex-col gap-2.5">
               {draft.requiredDocuments.map((document, index) => (
                 <div key={index} className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5">
@@ -633,7 +630,7 @@ export function DocumentTypeEditorDialog({
                         type="text"
                         value={document.label}
                         onChange={(event) => updateDoc(index, { label: event.target.value })}
-                        placeholder="Ex. : Pièce d’identité fictive"
+                        placeholder="Ex. : Pièce d’identité"
                         className={inputClass}
                       />
                     </div>
@@ -644,7 +641,7 @@ export function DocumentTypeEditorDialog({
                         type="text"
                         value={document.description}
                         onChange={(event) => updateDoc(index, { description: event.target.value })}
-                        placeholder="Ex. : Copie fictive lisible."
+                        placeholder="Ex. : Copie lisible."
                         className={inputClass}
                       />
                     </div>
@@ -658,14 +655,13 @@ export function DocumentTypeEditorDialog({
                       }
                       aria-label={`Supprimer la pièce ${index + 1}`}
                       title="Supprimer cette pièce"
-                      className="grid size-9 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-red-500/10 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none dark:hover:text-red-300"
+                      className="grid size-9 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-red-500/10 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
                     >
                       <HugeiconsIcon icon={Delete02Icon} className="size-4" />
                     </button>
                   </div>
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2">
                     <Checkbox
-                      theme={theme}
                       color="#2563EB"
                       size="sm"
                       checked={document.required}
@@ -676,7 +672,6 @@ export function DocumentTypeEditorDialog({
                     {ACCEPT_CHOICES.map((extension) => (
                       <Checkbox
                         key={extension}
-                        theme={theme}
                         color="#2563EB"
                         size="sm"
                         checked={document.accept.includes(extension)}
@@ -695,7 +690,7 @@ export function DocumentTypeEditorDialog({
                   errorFor(`requiredDocuments.${index}.label`) ||
                   errorFor(`requiredDocuments.${index}.description`) ||
                   errorFor(`requiredDocuments.${index}.accept`) ? (
-                    <p className="mt-2 text-[12px] font-medium text-red-700 dark:text-red-300">
+                    <p className="mt-2 text-[12px] font-medium text-red-700">
                       {errorFor(`requiredDocuments.${index}.code`) ??
                         errorFor(`requiredDocuments.${index}.label`) ??
                         errorFor(`requiredDocuments.${index}.description`) ??
@@ -708,11 +703,11 @@ export function DocumentTypeEditorDialog({
           </section>
         </div>
 
-        <GlassDialogFooter stack={false} className="mt-5">
-          <GlassDialogClose type="button" variant="quiet">
+        <DialogFooter stack={false} className="mt-5">
+          <DialogClose type="button" variant="quiet">
             Annuler
-          </GlassDialogClose>
-          <GlassActionButton
+          </DialogClose>
+          <ActionButton
             type="button"
             size="md"
             className="dec-action"
@@ -723,9 +718,9 @@ export function DocumentTypeEditorDialog({
             onAction={save}
           >
             {editing ? 'Enregistrer les modifications' : 'Créer le type de document'}
-          </GlassActionButton>
-        </GlassDialogFooter>
-      </GlassDialogContent>
-    </GlassDialog>
+          </ActionButton>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }

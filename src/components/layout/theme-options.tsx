@@ -1,16 +1,3 @@
-'use client'
-
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Moon02Icon, Sun03Icon } from '@hugeicons/core-free-icons'
-
-import type { GlassTabOption } from '@/components/liquid-glass'
-import type { Theme } from '@/components/providers/AppProvider'
-
-export const THEME_OPTIONS: readonly GlassTabOption<Theme>[] = [
-  { value: 'light', label: 'Clair', icon: <HugeiconsIcon icon={Sun03Icon} /> },
-  { value: 'dark', label: 'Sombre', icon: <HugeiconsIcon icon={Moon02Icon} /> },
-]
-
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex min-w-0 items-center gap-2.5 ${compact ? 'justify-center' : ''}`}>

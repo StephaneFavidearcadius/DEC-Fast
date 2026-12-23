@@ -14,8 +14,8 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { GlassActionButton } from '@/components/liquid-glass'
-import { GlassInput } from '@/components/liquid-glass/glass-input'
+import { ActionButton } from '@/components/controls'
+import { TextField } from '@/components/controls/text-field'
 import { useApp } from '@/components/providers/AppProvider'
 import { EmptyState, InfoNote, PageLead, PageLoading, Panel, StatusPill, linkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { formatDateTime } from '@/lib/decfast/format'
@@ -38,7 +38,7 @@ export function VerificationSearchView() {
     await new Promise<void>((resolve) => window.setTimeout(resolve, 350))
     const issued = findIssuedDocumentByReference(state, value)
     if (!issued) {
-      setError('Aucun document de démonstration ne correspond à cette référence ou à ce jeton.')
+      setError('Aucun document ne correspond à cette référence ou à ce jeton.')
       throw new Error('Document introuvable')
     }
     setError('')
@@ -49,7 +49,7 @@ export function VerificationSearchView() {
     <div className="mx-auto flex w-full max-w-[960px] flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <PageLead
         eyebrow="Vérification publique"
-        title="Vérifier un document de démonstration"
+        title="Vérifier un document"
         description="Saisissez la référence du document ou le jeton encodé dans son QR code. La page de vérification ne révèle aucune donnée personnelle."
       />
 
@@ -67,7 +67,7 @@ export function VerificationSearchView() {
           </label>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
-              <GlassInput
+              <TextField
                 id="verification-query"
                 name="verification-query"
                 size="lg"
@@ -84,7 +84,7 @@ export function VerificationSearchView() {
                 className="w-full"
               />
             </div>
-            <GlassActionButton
+            <ActionButton
               type="submit"
               size="lg"
               className="dec-action sm:w-auto"
@@ -95,16 +95,16 @@ export function VerificationSearchView() {
               onActionError={() => setSearching(false)}
             >
               Vérifier
-            </GlassActionButton>
+            </ActionButton>
           </div>
           {error ? (
-            <p id="verification-error" role="alert" className="flex items-start gap-2 text-[13px] font-medium text-red-700 dark:text-red-300">
+            <p id="verification-error" role="alert" className="flex items-start gap-2 text-[13px] font-medium text-red-700">
               <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
               {error}
             </p>
           ) : null}
           <p className="text-[12.5px] leading-relaxed text-[var(--muted)]" aria-live="polite">
-            {searching ? 'Recherche en cours…' : 'Exemple de démonstration valide : DEC-DOC-2026-8K3M2P.'}
+            {searching ? 'Recherche en cours…' : 'Exemple : DEC-DOC-2026-8K3M2P.'}
           </p>
         </form>
       </Panel>
@@ -114,16 +114,16 @@ export function VerificationSearchView() {
           {
             icon: <HugeiconsIcon icon={ShieldCheckIcon} className="size-5" />,
             title: 'Aucune donnée personnelle',
-            text: 'La page publique affiche uniquement la référence, le type générique, la date d’émission et l’état de validité de démonstration.',
+            text: 'La page publique affiche uniquement la référence, le type générique, la date d’émission et l’état de validité.',
           },
           {
             icon: <HugeiconsIcon icon={QrCode01Icon} className="size-5" />,
             title: 'QR code indicatif',
-            text: 'Le QR code pointe vers cette vérification de démonstration. Il ne constitue ni une signature électronique ni une preuve juridique.',
+            text: 'Le QR code pointe vers cette page de vérification. Il ne constitue ni une signature électronique ni une preuve juridique.',
           },
           {
             icon: <HugeiconsIcon icon={FileValidationIcon} className="size-5" />,
-            title: 'Validité de démonstration',
+            title: 'État du document',
             text: 'Un document peut être valide, révoqué ou introuvable. Un document révoqué est signalé clairement.',
           },
         ].map((item) => (
@@ -168,8 +168,8 @@ export function VerificationResultView() {
       {outcome.status === 'not_found' ? (
         <EmptyState
           icon={<HugeiconsIcon icon={AlertCircleIcon} className="size-5" />}
-          title="Document de démonstration introuvable"
-          description="Ce jeton de vérification ne correspond à aucun document de démonstration émis. Vérifiez la référence ou le QR code, ou contactez le service de démonstration."
+          title="Document introuvable"
+          description="Ce jeton de vérification ne correspond à aucun document émis. Vérifiez la référence ou le QR code, ou contactez le service."
         >
           <Link href="/verification-document" className={primaryButtonClass}>
             Réessayer
@@ -179,12 +179,12 @@ export function VerificationResultView() {
         <Panel className="p-5 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-red-500/10 text-red-700 dark:text-red-200">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-red-500/10 text-red-700">
                 <HugeiconsIcon icon={AlertCircleIcon} className="size-6" />
               </span>
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">Vérification publique</p>
-                <h2 className="mt-1 text-[26px] leading-tight font-semibold tracking-[-0.03em]">Document de démonstration révoqué</h2>
+                <h2 className="mt-1 text-[26px] leading-tight font-semibold tracking-[-0.03em]">Document révoqué</h2>
               </div>
             </div>
             <StatusPill tone="danger">Révoqué</StatusPill>
@@ -196,7 +196,7 @@ export function VerificationResultView() {
             </div>
             <div>
               <dt className="text-[12px] text-[var(--muted)]">Type de document</dt>
-              <dd className="mt-0.5 text-[14px] font-semibold">{outcome.documentTypeName ?? 'Document de démonstration'}</dd>
+              <dd className="mt-0.5 text-[14px] font-semibold">{outcome.documentTypeName ?? 'Document'}</dd>
             </div>
             <div>
               <dt className="text-[12px] text-[var(--muted)]">Référence de la demande</dt>
@@ -213,8 +213,7 @@ export function VerificationResultView() {
           </dl>
           <div className="mt-5">
             <InfoNote tone="danger">
-              Ce document de démonstration a été révoqué par l’administration. Il ne doit plus être présenté comme
-              valide, même dans le cadre de la démonstration.
+              Ce document a été révoqué par l’administration. Il ne doit plus être présenté comme valide.
             </InfoNote>
           </div>
         </Panel>
@@ -227,10 +226,10 @@ export function VerificationResultView() {
               </span>
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">Vérification publique</p>
-                <h2 className="mt-1 text-[26px] leading-tight font-semibold tracking-[-0.03em]">Document de démonstration valide</h2>
+                <h2 className="mt-1 text-[26px] leading-tight font-semibold tracking-[-0.03em]">Document valide</h2>
               </div>
             </div>
-            <StatusPill tone="success">Valide (démonstration)</StatusPill>
+            <StatusPill tone="success">Valide</StatusPill>
           </div>
 
           <dl className="mt-6 grid gap-4 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 sm:grid-cols-2">
@@ -255,14 +254,9 @@ export function VerificationResultView() {
             </div>
           </dl>
 
-          <div className="mt-5 rounded-2xl border border-[var(--brand-soft)] bg-[var(--brand-soft)] px-4 py-3 text-[12.5px] leading-relaxed font-semibold text-[var(--brand-ink)]">
-            {outcome.demoNotice ?? state.settings.demoNotice}
-          </div>
           <div className="mt-4">
             <InfoNote>
-              Cette page confirme uniquement l’existence, dans la démonstration DEC Fast, d’un document de démonstration
-              non révoqué. Elle n’affiche aucune identité, date de naissance, NPI ou coordonnée. Elle ne constitue pas une
-              preuve de validité d’un diplôme ou d’une attestation officielle.
+              Cette page confirme uniquement l’existence, dans DEC Fast, d’un document non révoqué. Elle n’affiche aucune identité, date de naissance, NPI ou coordonnée.
             </InfoNote>
           </div>
         </Panel>

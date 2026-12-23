@@ -4,7 +4,7 @@ import { CitizenNotificationsView } from '@/components/citizen/CitizenNotificati
 
 export const metadata: Metadata = {
   title: 'Notifications',
-  description: 'Notifications de démonstration liées à vos demandes DEC Fast.',
+  description: 'Notifications liées à vos demandes DEC Fast.',
 }
 
 export default function CitizenNotificationsPage() {

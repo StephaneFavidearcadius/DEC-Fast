@@ -12,22 +12,21 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useMemo, useState, type FormEvent } from 'react'
 
-import { Switch } from '@/components/liquid-glass/controls/Switch'
+import { Switch } from '@/components/controls/switch'
 import {
-  GlassDialog,
-  GlassDialogClose,
-  GlassDialogContent,
-  GlassDialogDescription,
-  GlassDialogFooter,
-  GlassDialogTitle,
-} from '@/components/liquid-glass/glass-dialog'
-import { GlassInput } from '@/components/liquid-glass/glass-input'
-import { toast } from '@/components/liquid-glass/glass-toast'
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+} from '@/components/controls/dialog'
+import { TextField } from '@/components/controls/text-field'
+import { toast } from '@/components/controls/toaster'
 import { PageLead, PageLoading, Panel, StatusPill, primaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { formatDateTime, initialsOf } from '@/lib/decfast/format'
 import { ROLE_LABELS } from '@/lib/decfast/permissions'
-import { STAFF_DEMO_PASSWORD } from '@/lib/decfast/seed'
 import type { StaffAccount } from '@/lib/decfast/types'
 import { staffAccountInputSchema, zodFieldErrors } from '@/lib/decfast/validation'
 
@@ -54,7 +53,7 @@ function emptyCreate(): CreateDraft {
 }
 
 export function AdminAgentsView() {
-  const { state, session, theme, createStaffAccount, updateStaffAccount } = useApp()
+  const { state, session, createStaffAccount, updateStaffAccount } = useApp()
   const [createOpen, setCreateOpen] = useState(false)
   const [draft, setDraft] = useState<CreateDraft>(() => emptyCreate())
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -173,7 +172,7 @@ export function AdminAgentsView() {
       <PageLead
         eyebrow="Administration · Comptes"
         title="Comptes agents et administrateurs"
-        description="Créez des comptes de démonstration, ajustez leur rôle ou leur service et activez ou désactivez leur accès au back-office. Les mots de passe restent stockés localement dans ce navigateur, sans aucune valeur de production."
+        description="Créez des comptes agents ou administrateurs, ajustez leur rôle ou leur service et activez ou désactivez leur accès au back-office. Les mots de passe restent stockés localement dans ce navigateur."
       >
         <button type="button" onClick={openCreate} className={`${primaryButtonClass} h-11 px-5`}>
           <HugeiconsIcon icon={Add01Icon} className="size-4" />
@@ -260,7 +259,6 @@ export function AdminAgentsView() {
                   </button>
                   <div className="max-w-[290px]">
                     <Switch
-                      theme={theme}
                       color="#2563EB"
                       size="sm"
                       checked={account.isActive}
@@ -287,11 +285,7 @@ export function AdminAgentsView() {
         <p className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
           <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
           <span>
-            <span className="font-semibold text-[var(--ink)]">Comptes de démonstration fournis :</span> un agent
-            (<span className="font-mono">agent@decfast.demo</span>) et un administrateur (
-            <span className="font-mono">admin@decfast.demo</span>), mot de passe commun{' '}
-            <span className="font-mono">{STAFF_DEMO_PASSWORD}</span>. Un administrateur ne peut ni se désactiver ni retirer
-            ses propres droits : il faut passer par un autre compte administrateur.
+            Un administrateur ne peut ni se désactiver ni retirer ses propres droits : il faut passer par un autre compte administrateur.
           </span>
         </p>
         <p className="mt-2 flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
@@ -303,7 +297,7 @@ export function AdminAgentsView() {
         </p>
       </Panel>
 
-      <GlassDialog
+      <Dialog
         open={createOpen}
         onOpenChange={(open) => {
           if (!open) {
@@ -313,17 +307,17 @@ export function AdminAgentsView() {
           setCreateOpen(open)
         }}
       >
-        <GlassDialogContent className="!w-[min(36rem,calc(100vw-2rem))] !overflow-y-auto">
-          <GlassDialogTitle>Créer un compte back-office</GlassDialogTitle>
-          <GlassDialogDescription>
+        <DialogContent className="!w-[min(36rem,calc(100vw-2rem))] !overflow-y-auto">
+          <DialogTitle>Créer un compte back-office</DialogTitle>
+          <DialogDescription>
             Le compte est immédiatement actif et peut se connecter sur la page de connexion agent avec l’adresse et le mot
             de passe définis ci-dessous. Aucun e-mail réel n’est envoyé.
-          </GlassDialogDescription>
+          </DialogDescription>
           <form onSubmit={(event) => void submitCreate(event)} className="mt-3 flex flex-col gap-3.5" noValidate>
             {formError ? (
               <p
                 role="alert"
-                className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800 dark:text-red-200"
+                className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800"
               >
                 <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                 {formError}
@@ -332,7 +326,7 @@ export function AdminAgentsView() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="agent-first" className={labelClass}>Prénom</label>
-                <GlassInput
+                <TextField
                   name="agent-first"
                   type="text"
                   size="sm"
@@ -342,11 +336,11 @@ export function AdminAgentsView() {
                   clearLabel="Effacer le prénom"
                   className="w-full"
                 />
-                {errors.firstName ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">{errors.firstName}</p> : null}
+                {errors.firstName ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.firstName}</p> : null}
               </div>
               <div>
                 <label htmlFor="agent-last" className={labelClass}>Nom</label>
-                <GlassInput
+                <TextField
                   name="agent-last"
                   type="text"
                   size="sm"
@@ -356,21 +350,21 @@ export function AdminAgentsView() {
                   clearLabel="Effacer le nom"
                   className="w-full"
                 />
-                {errors.lastName ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">{errors.lastName}</p> : null}
+                {errors.lastName ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.lastName}</p> : null}
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="agent-email" className={labelClass}>Adresse e-mail professionnelle (fictive)</label>
-                <GlassInput
+                <label htmlFor="agent-email" className={labelClass}>Adresse e-mail professionnelle</label>
+                <TextField
                   name="agent-email"
                   type="email"
                   size="sm"
                   value={draft.email}
                   onValueChange={(value) => patch('email', value)}
-                  placeholder="prenom.nom@decfast.demo"
+                  placeholder="prenom.nom@decfast.bj"
                   clearLabel="Effacer l’adresse"
                   className="w-full"
                 />
-                {errors.email ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">{errors.email}</p> : null}
+                {errors.email ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.email}</p> : null}
               </div>
               <div>
                 <label htmlFor="agent-password" className={labelClass}>Mot de passe (8 caractères minimum)</label>
@@ -381,10 +375,10 @@ export function AdminAgentsView() {
                   autoComplete="new-password"
                   value={draft.password}
                   onChange={(event) => patch('password', event.target.value)}
-                  placeholder="Mot de passe de démonstration"
+                  placeholder="Mot de passe"
                   className={inputClass}
                 />
-                {errors.password ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">{errors.password}</p> : null}
+                {errors.password ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.password}</p> : null}
               </div>
               <div>
                 <label htmlFor="agent-role" className={labelClass}>Rôle</label>
@@ -400,31 +394,31 @@ export function AdminAgentsView() {
                     </option>
                   ))}
                 </select>
-                {errors.role ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">{errors.role}</p> : null}
+                {errors.role ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.role}</p> : null}
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="agent-service" className={labelClass}>Service de rattachement</label>
-                <GlassInput
+                <TextField
                   name="agent-service"
                   type="text"
                   size="sm"
                   value={draft.service}
                   onValueChange={(value) => patch('service', value)}
-                  placeholder="Ex. : Service des diplômes (démonstration)"
+                  placeholder="Ex. : Service des diplômes"
                   clearLabel="Effacer le service"
                   className="w-full"
                 />
-                {errors.service ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700 dark:text-red-300">{errors.service}</p> : null}
+                {errors.service ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.service}</p> : null}
               </div>
             </div>
             <p className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-3.5 py-2.5 text-[12px] leading-relaxed text-[var(--muted)]">
               L’administrateur accède à tout le back-office. L’agent traite les demandes, vérifie les pièces et commente,
               sans accès aux comptes, aux paramètres ni au journal d’audit.
             </p>
-            <GlassDialogFooter stack={false} className="mt-1">
-              <GlassDialogClose type="button" variant="quiet">
+            <DialogFooter stack={false} className="mt-1">
+              <DialogClose type="button" variant="quiet">
                 Annuler
-              </GlassDialogClose>
+              </DialogClose>
               <button
                 type="submit"
                 disabled={creating}
@@ -432,25 +426,25 @@ export function AdminAgentsView() {
               >
                 {creating ? 'Création' : 'Créer le compte'}
               </button>
-            </GlassDialogFooter>
+            </DialogFooter>
           </form>
-        </GlassDialogContent>
-      </GlassDialog>
+        </DialogContent>
+      </Dialog>
 
-      <GlassDialog
+      <Dialog
         open={Boolean(editing)}
         onOpenChange={(open) => {
           if (!open && !editBusy) setEditing(null)
         }}
       >
-        <GlassDialogContent className="!w-[min(32rem,calc(100vw-2rem))]">
-          <GlassDialogTitle>Modifier le compte agent</GlassDialogTitle>
-          <GlassDialogDescription>
+        <DialogContent className="!w-[min(32rem,calc(100vw-2rem))]">
+          <DialogTitle>Modifier le compte agent</DialogTitle>
+          <DialogDescription>
             {editing
               ? `${editing.firstName} ${editing.lastName} · ${editing.email}`
               : ''}
             . Le rôle détermine les permissions effectives dans le back-office.
-          </GlassDialogDescription>
+          </DialogDescription>
           <div className="mt-3 flex flex-col gap-3.5">
             <div>
               <label htmlFor="agent-edit-role" className={labelClass}>Rôle</label>
@@ -469,7 +463,7 @@ export function AdminAgentsView() {
             </div>
             <div>
               <label htmlFor="agent-edit-service" className={labelClass}>Service de rattachement</label>
-              <GlassInput
+              <TextField
                 name="agent-edit-service"
                 type="text"
                 size="sm"
@@ -491,17 +485,17 @@ export function AdminAgentsView() {
             {editError ? (
               <p
                 role="alert"
-                className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800 dark:text-red-200"
+                className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800"
               >
                 <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                 {editError}
               </p>
             ) : null}
           </div>
-          <GlassDialogFooter stack={false}>
-            <GlassDialogClose type="button" variant="quiet" disabled={editBusy} onClick={() => setEditing(null)}>
+          <DialogFooter stack={false}>
+            <DialogClose type="button" variant="quiet" disabled={editBusy} onClick={() => setEditing(null)}>
               Annuler
-            </GlassDialogClose>
+            </DialogClose>
             <button
               type="button"
               disabled={editBusy}
@@ -511,9 +505,9 @@ export function AdminAgentsView() {
               <HugeiconsIcon icon={UserGroupIcon} className="size-4" />
               {editBusy ? 'Enregistrement' : 'Enregistrer les modifications'}
             </button>
-          </GlassDialogFooter>
-        </GlassDialogContent>
-      </GlassDialog>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

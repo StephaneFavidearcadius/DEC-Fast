@@ -21,7 +21,7 @@ export function AdminGate({ permission, children }: { permission: Permission; ch
         <EmptyState
           icon={<HugeiconsIcon icon={LockPasswordIcon} className="size-5" />}
           title="Accès réservé aux administrateurs"
-          description="Votre rôle ne dispose pas de cette permission. Vous pouvez continuer à traiter les demandes de démonstration depuis la file de traitement."
+          description="Votre rôle ne dispose pas de cette permission. Vous pouvez continuer à traiter les demandes depuis la file de traitement."
         >
           <Link href="/admin/demandes" className={primaryButtonClass}>
             <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />

@@ -4,7 +4,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { CheckmarkCircle02Icon, Download04Icon, Loading03Icon } from '@hugeicons/core-free-icons'
 import { useState } from 'react'
 
-import { toast } from '@/components/liquid-glass/glass-toast'
+import { toast } from '@/components/controls/toaster'
 import { StatusPill, primaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { formatDate } from '@/lib/decfast/format'
@@ -105,7 +105,7 @@ export function DownloadPdfButton({
     setBusy(true)
     try {
       await downloadDemoDocument(state, request, issued)
-      toast.success('PDF de démonstration téléchargé', {
+      toast.success('PDF téléchargé', {
         description: pdfFilenameFor(issued.documentReference),
       })
     } catch (error) {
@@ -129,7 +129,7 @@ export function DownloadPdfButton({
       ) : (
         <HugeiconsIcon icon={Download04Icon} className="size-4" />
       )}
-      {busy ? 'Préparation du PDF' : compact ? 'PDF de démonstration' : 'Télécharger le PDF de démonstration'}
+      {busy ? 'Préparation du PDF' : compact ? 'PDF' : 'Télécharger le PDF'}
     </button>
   )
 }

@@ -5,7 +5,7 @@ import { ArrowRight01Icon, Clock01Icon, FileValidationIcon, Search01Icon } from 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
-import { GlassTabs, type GlassTabOption } from '@/components/liquid-glass'
+import { Tabs, type TabOption } from '@/components/controls'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import { EmptyState, InfoNote, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
@@ -24,7 +24,7 @@ export function CatalogView() {
 
   if (!state) return <PageLoading label="Chargement du catalogue" />
 
-  const options: GlassTabOption<CategoryFilter>[] = [
+  const options: TabOption<CategoryFilter>[] = [
     { value: 'all', label: `Tous (${activeTypes.length})` },
     ...(['Diplôme', 'Attestation', 'Relevé'] as const)
       .map((item) => ({ value: item as CategoryFilter, label: item }))
@@ -37,7 +37,7 @@ export function CatalogView() {
       <PageLead
         eyebrow="Catalogue"
         title="Les documents que vous pouvez demander"
-        description="Quatre types de documents fictifs sont proposés par défaut. Chaque fiche détaille les conditions de démonstration, les champs du formulaire et les pièces à transmettre."
+        description="Chaque fiche détaille les conditions, les champs du formulaire et les pièces à transmettre."
       >
         <Link href="/verification-document" className={secondaryButtonClass}>
           <HugeiconsIcon icon={FileValidationIcon} className="size-4" />
@@ -46,7 +46,7 @@ export function CatalogView() {
       </PageLead>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <GlassTabs
+        <Tabs
           aria-label="Filtrer les documents par catégorie"
           size="lg"
           value={category}
@@ -55,7 +55,7 @@ export function CatalogView() {
           className="dec-tabs self-start"
         />
         <p className="text-[12.5px] text-[var(--muted)]">
-          {filtered.length} document{filtered.length > 1 ? 's' : ''} affiché{filtered.length > 1 ? 's' : ''} · données fictives
+          {filtered.length} document{filtered.length > 1 ? 's' : ''} affiché{filtered.length > 1 ? 's' : ''}
         </p>
       </div>
 
@@ -110,8 +110,7 @@ export function CatalogView() {
       )}
 
       <InfoNote>
-        Les délais, conditions et frais affichés sont des hypothèses de démonstration. Aucune règle administrative
-        officielle n’est reproduite et aucun paiement n’est demandé.
+        Les délais, conditions et frais affichés sont indicatifs et peuvent varier selon le dossier.
       </InfoNote>
     </div>
   )

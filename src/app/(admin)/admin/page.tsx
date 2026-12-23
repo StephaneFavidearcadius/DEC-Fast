@@ -4,7 +4,7 @@ import { AdminDashboardView } from '@/components/admin/AdminDashboardView'
 
 export const metadata: Metadata = {
   title: 'Tableau de bord back-office',
-  description: 'Tableau de bord de traitement des demandes de démonstration DEC Fast.',
+  description: 'Tableau de bord de traitement des demandes DEC Fast.',
 }
 
 export default function AdminHomePage() {

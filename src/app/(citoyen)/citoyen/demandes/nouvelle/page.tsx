@@ -6,7 +6,7 @@ import { PageLoading } from '@/components/layout/ui'
 
 export const metadata: Metadata = {
   title: 'Nouvelle demande',
-  description: 'Déposez une nouvelle demande de document de démonstration DEC Fast en plusieurs étapes.',
+  description: 'Déposez une nouvelle demande de document DEC Fast en plusieurs étapes.',
 }
 
 export default function NewCitizenRequestPage() {

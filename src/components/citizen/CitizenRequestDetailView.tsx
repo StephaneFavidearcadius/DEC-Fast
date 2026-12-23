@@ -20,8 +20,8 @@ import {
 import Link from 'next/link'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 
-import { toast } from '@/components/liquid-glass/glass-toast'
-import { EmptyState, InfoNote, PageLoading, Panel, StatusPill, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
+import { toast } from '@/components/controls/toaster'
+import { EmptyState, PageLoading, Panel, StatusPill, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { CategoryLabel, DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import { CitizenProgress, DownloadPdfButton, RequestDataGrid, RequestStatusPill } from '@/components/shared/request-parts'
@@ -68,7 +68,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
         <EmptyState
           icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
           title="Demande introuvable"
-          description="Cette demande n’existe pas ou n’est pas rattachée à votre compte citoyen de démonstration."
+          description="Cette demande n’existe pas ou n’est pas rattachée à votre compte citoyen."
         >
           <Link href="/citoyen/demandes" className={primaryButtonClass}>
             <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
@@ -205,7 +205,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
       </Panel>
 
       {request.status === 'additional_info_required' ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900 dark:text-amber-100">
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900">
           <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Un complément est attendu pour poursuivre le traitement.</p>
@@ -219,7 +219,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
       ) : null}
 
       {request.status === 'rejected' ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-red-900 dark:text-red-100">
+        <div className="flex items-start gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-red-900">
           <HugeiconsIcon icon={Cancel01Icon} className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Cette demande a été rejetée.</p>
@@ -227,7 +227,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
               Motif communiqué : {lastCitizenReason ? lastCitizenReason.body : 'aucun motif n’a été consigné.'}
             </p>
             <p className="mt-1 text-[12px] opacity-80">
-              Le rejet est définitif dans ce scénario de démonstration. Vous pouvez déposer une nouvelle demande.
+              Le rejet est définitif. Vous pouvez déposer une nouvelle demande.
             </p>
           </div>
         </div>
@@ -250,7 +250,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
           <Panel className="p-5 sm:p-6">
             <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Informations transmises</h2>
             <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">
-              Ces informations fictives sont celles qui figurent sur le PDF de démonstration.
+              Ces informations sont celles qui figurent sur le PDF.
             </p>
             {type ? (
               <div className="mt-4">
@@ -320,7 +320,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                   {state.settings.maxFileSizeMb} Mo maximum.
                 </p>
                 {formError ? (
-                  <p role="alert" className="mt-3 rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-[12.5px] font-medium text-red-800 dark:text-red-200">
+                  <p role="alert" className="mt-3 rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-[12.5px] font-medium text-red-800">
                     {formError}
                   </p>
                 ) : null}
@@ -374,7 +374,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                                   return next
                                 })
                               }
-                              className="ml-auto inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold text-red-700 hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none dark:text-red-300"
+                              className="ml-auto inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold text-red-700 hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
                             >
                               <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
                               Annuler
@@ -382,7 +382,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                           </p>
                         ) : null}
                         {error ? (
-                          <p role="alert" className="mt-1.5 text-[12px] font-medium text-red-700 dark:text-red-300">
+                          <p role="alert" className="mt-1.5 text-[12px] font-medium text-red-700">
                             {error}
                           </p>
                         ) : null}
@@ -444,7 +444,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
               <HugeiconsIcon icon={QrCode01Icon} className="size-4 text-[var(--brand-ink)]" />
-              Document de démonstration
+              Document
             </h2>
 
             {documentReady && issued ? (
@@ -472,14 +472,14 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                 </div>
                 <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-[var(--muted)]">
                   <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
-                  Le PDF porte la mention « DOCUMENT DE DÉMONSTRATION - SANS VALEUR OFFICIELLE » et un QR code vers la page
+                  Le PDF porte une mention légale et un QR code vers la page
                   publique de vérification, sans aucune donnée personnelle.
                 </p>
               </div>
             ) : null}
 
             {issued?.revokedAt ? (
-              <div className="mt-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-[12.5px] leading-relaxed text-red-900 dark:text-red-100">
+              <div className="mt-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-[12.5px] leading-relaxed text-red-900">
                 <p className="flex items-center gap-2 font-semibold">
                   <HugeiconsIcon icon={AlertCircleIcon} className="size-4" />
                   Document révoqué
@@ -494,7 +494,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
 
             {!issued && request.status !== 'rejected' ? (
               <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--muted)]">
-                Aucun document n’est encore disponible. Un PDF de démonstration sera généré lorsque l’agent passera le
+                Aucun document n’est encore disponible. Un PDF sera généré lorsque l’agent passera le
                 dossier au statut « Disponible ».
               </p>
             ) : null}
@@ -541,11 +541,6 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
             )}
           </Panel>
 
-          <Panel className="p-5">
-            <InfoNote>
-              Cette démonstration n’envoie aucun SMS, ne traite aucun paiement réel et ne produit aucun document officiel.
-            </InfoNote>
-          </Panel>
         </aside>
       </div>
     </div>

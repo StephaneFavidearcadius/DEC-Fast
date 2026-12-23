@@ -4,15 +4,15 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { EyeIcon, EyeOffIcon, LockPasswordIcon } from '@hugeicons/core-free-icons'
 import { useState } from 'react'
 
-import { GlassInput, type GlassInputProps } from '@/components/liquid-glass/glass-input'
+import { TextField, type TextFieldProps } from '@/components/controls/text-field'
 
-type PasswordInputProps = Omit<GlassInputProps, 'type' | 'start' | 'end'>
+type PasswordInputProps = Omit<TextFieldProps, 'type' | 'start' | 'end'>
 
 export function PasswordInput({ clearLabel = 'Effacer le mot de passe', ...props }: PasswordInputProps) {
   const [visible, setVisible] = useState(false)
 
   return (
-    <GlassInput
+    <TextField
       {...props}
       type={visible ? 'text' : 'password'}
       start={<HugeiconsIcon icon={LockPasswordIcon} />}
