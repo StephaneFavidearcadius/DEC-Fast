@@ -1,57 +1,114 @@
 # DEC Fast
 
-**MVP de démonstration** d'une plateforme de demande et de suivi de diplômes et attestations scolaires, inspirée du cahier des charges `DEC_Fast_brief.md`.
+**Mémoire de reprise et documentation du projet** pour une plateforme de démonstration de demande et de suivi de diplômes et attestations scolaires, inspirée du cahier des charges `DEC_Fast_brief.md`.
+
+> **À lire en premier par tout agent IA ou développeur qui reprend ce projet.** Ce fichier est le point d'entrée unique. Il doit être mis à jour à la fin de chaque tâche ou session pour permettre une reprise immédiate sans perdre le contexte.
 
 > **Avertissement** : DEC Fast est un projet indépendant de démonstration. Il n'est pas un service officiel de la DEC, de l'ANIP ou de l'État béninois. Toutes les données (identités, NPI, demandes, pièces, documents) sont fictives. Aucun SMS réel n'est envoyé, aucun paiement n'est effectué et aucun document officiel n'est délivré. Les PDF produits portent la mention `DOCUMENT DE DÉMONSTRATION - SANS VALEUR OFFICIELLE`.
 
-## Fonctionnalités
+---
 
-- **Site public** : accueil, catalogue des types de documents (CEP, BEPC, Attestation de réussite, Relevé de notes), fiche détaillée par document (conditions, informations demandées, pièces requises), page de vérification publique.
-- **Authentification citoyen de démonstration** : NPI fictif à 13 chiffres puis code OTP de test communiqué à l'écran. Réponses neutres, limitation des tentatives et des demandes de code.
-- **Espace citoyen** : tableau de bord, création de demande en 4 étapes (type de document, formulaire adapté au type, mode de récupération et pièces fictives, récapitulatif), brouillon local, liste et détail des demandes, ajout de pièces en cas de complément, historique, observations, notifications, téléchargement du PDF de démonstration, profil.
-- **Back-office** : tableau de bord d'indicateurs calculés sur les données, file des demandes avec recherche, filtres (statut, type, période), tri et pagination, détail de dossier (informations, pièces à vérifier ou non conformes, commentaires internes ou visibles du citoyen, historique, actions de workflow, émission ou révocation du document de démonstration), gestion des types de documents, gestion des comptes agents avec rôles et permissions, journal d'audit, paramètres fonctionnels et réinitialisation de la démonstration.
-- **Workflow administratif** : statuts `submitted`, `under_review`, `additional_info_required`, `processing`, `document_preparation`, `available`, `completed`, `rejected`. Les transitions sont contrôlées par une fonction métier dédiée, chaque changement crée une entrée d'historique et un événement d'audit.
-- **Document de démonstration** : PDF généré dans le navigateur (jsPDF + QR code), référence unique `DEC-DOC-...`, jeton de vérification opaque, page publique limitée qui n'affiche aucune donnée personnelle sensible (ni nom, ni NPI, ni date de naissance, ni coordonnées).
-- **Interface** : thème clair unique (aucun mode sombre), page d'accueil blanche, barre latérale repliable, tiroir mobile, contrôles plats et natifs dans `src/components/controls` (aucun canvas, aucun `backdrop-filter`, aucun effet de verre), accent bleu `#2563EB`, police Urbanist, logo et favicon DEC Fast. Les accès de test sont rappelés dans un panneau discret « Accès test » du pied de page public.
+## 0. Reprise express
 
-## Stack réellement utilisée
+### État actuel
 
-- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
-- React Hook Form et Zod pour les formulaires et la validation
-- Contrôles plats et natifs dans `src/components/controls` (remplacement du kit `liquid-glass`, supprimé)
-- `jspdf` et `qrcode` pour le PDF de démonstration
-- Vitest, Testing Library et jsdom pour les tests
-- oxlint pour le lint
+- **Dernière mise à jour du README** : 24 décembre 2026.
+- **Dernier commit** : `84a376d` - `Harmonisation complète de l'interface DEC Fast avec le design system centralisé et correction des débordements mobiles`.
+- **État du dépôt** : arbre de travail propre au moment de la rédaction (hors mise à jour de ce README, de `AGENTS.md` et des instructions globales de l'agent).
+- **État fonctionnel** : MVP local-first complet et opérationnel en desktop, tablette et mobile. Aucun backend externe n'est branché.
+- **État visuel** : refonte en thème clair unique terminée. Toutes les vues publiques, d'authentification, citoyen et back-office utilisent les jetons CSS et classes `.dec-*` centralisés dans `src/app/globals.css`, ainsi que les constantes de `src/components/layout/ui.tsx`.
+- **Validations de référence** : `npx tsc --noEmit` OK, `npm run test` OK (7 fichiers, 72 tests), `npm run lint` OK (0 erreur, avertissements préexistants seulement), `npm run build` OK (Next.js 16.5.3).
 
-## Prérequis
-
-- Node.js 22 ou plus récent
-- npm
-
-## Installation et démarrage
+### Démarrage en 30 secondes
 
 ```bash
 npm install
 npm run dev
 ```
 
-L'application est disponible sur `http://localhost:3000`.
+Application sur `http://localhost:3000`. Vérifier d'abord si un serveur tourne déjà sur le port 3000 avant d'en lancer un second.
 
-## Scripts
+### Accès de test
+
+| Rôle | Identifiant | Code ou mot de passe |
+|---|---|---|
+| Citoyen | NPI `9900000000001` (Awa KOFFI) | OTP affiché à l'écran, par défaut `135790` |
+| Citoyen | NPI `9900000000002` (Kossi ADJOVI) | OTP affiché à l'écran, par défaut `135790` |
+| Agent administratif | `agent@decfast.demo` | `DecFast2026!` |
+| Administrateur | `admin@decfast.demo` | `DecFast2026!` |
+
+Pages utiles : `/` (accueil), `/documents` (catalogue), `/connexion` (citoyen), `/connexion/agent` (agent), `/citoyen` (espace citoyen), `/admin` (back-office), `/verification-document` (vérification publique).
+
+Pour réinitialiser les données : supprimer `decfast-state-v2` du `localStorage`, ou utiliser « Réinitialiser les données » dans `/admin/parametres`.
+
+### Reprendre une tâche interrompue
+
+1. Lire les sections 0 (règles ci-dessous), 6 (design system), 10 (journal de reprise) et 11 (fichiers clés).
+2. Lancer `git status` et `git log -3 --oneline` pour repérer d'éventuelles modifications non commitées.
+3. Consulter la dernière entrée du **Journal de reprise** : elle indique ce qui a été fait, ce qui reste et les points de vigilance.
+4. Lancer `npm run dev` puis vérifier la ou les routes concernées.
+5. Après la tâche : mettre à jour ce README (section 10 et toute section impactée), relancer les validations et fournir un message de commit français d'une ligne. Ne jamais commiter ni pousser sans demande explicite du propriétaire.
+
+### Règles impératives pour tout agent
+
+1. **Lire `README.md` et `DEC_Fast_brief.md`** avant toute modification. En cas de doute entre le brief et le code actuel, le brief fixe le cap fonctionnel et ce README décrit l'état réel.
+2. **Ne pas modifier la logique métier, les routes, les permissions ou les données sans demande explicite.** Toute évolution fonctionnelle doit rester dans `src/lib/decfast/` et être couverte par les tests existants ou de nouveaux tests.
+3. **Source unique de vérité métier** : `src/lib/decfast/` (`service.ts`, `workflow.ts`, `permissions.ts`, `validation.ts`, `seed.ts`). Les vues ne doivent pas dupliquer les règles.
+4. **MVP local-first** : persistance dans le `localStorage` sous la clé `decfast-state-v2`. Aucune écriture Supabase ni appel réseau métier n'existe aujourd'hui. Ne pas laisser croire qu'un backend est branché.
+5. **Design system centralisé** : utiliser les jetons CSS et classes `.dec-*` de `src/app/globals.css`, et les constantes de classes de `src/components/layout/ui.tsx`. Interdits dans les vues : `bg-white`, `bg-black`, palettes Tailwind brutes (`text-red-700`, `bg-slate-400`, `bg-amber-500`, etc.), ombres inline (`shadow-[0_...]`), `ring-offset-white`. Les seules exceptions acceptées sont les surfaces de marque (`bg-[var(--brand)] text-white`) et les couleurs du PDF.
+6. **Thème clair unique** : pas de mode sombre, pas de `backdrop-filter`, pas de liquid glass, pas de canvas décoratif, pas de dégradés criards. Police Urbanist, accent bleu `#2563EB`.
+7. **Composants réutilisables** : privilégier `Panel`, `PageLead`, `StatCard`, `EmptyState`, `InfoNote`, `StatusPill` et les contrôles de `src/components/controls/` avant d'écrire un style ad hoc.
+8. **Réactivité obligatoire** : toute modification visuelle doit être vérifiée au moins en desktop (1440x900), tablette (768x1024) et mobile (390x844), sans débordement horizontal. Les grilles à colonnes personnalisées doivent avoir une base `grid-cols-1` et les éléments de grille `min-w-0` si nécessaire.
+9. **Validations obligatoires avant de conclure**, à lancer séparément : `npx tsc --noEmit`, `npm run test`, `npm run lint`, `npm run build`. Signaler tout avertissement nouveau. Ne pas masquer un échec.
+10. **Mise à jour obligatoire du README** à chaque fin de tâche : ajouter une entrée datée dans le **Journal de reprise** (section 10), mettre à jour les sections concernées (architecture, design system, limites, état) et y consigner les décisions, fichiers modifiés, commandes testées et prochaine étape.
+11. **Git** : ne jamais exécuter `git commit`, `git push` ni équivalent sans demande explicite. À chaque tâche terminée, fournir un message de commit prêt à copier-coller, sur une ligne, en français (par exemple `Ajout de ...`, `Correction de ...`, `Mise à jour de ...`).
+12. **Style de communication** : pas d'emojis dans le code, les fichiers ou les réponses. Ne jamais utiliser le tiret cadratin (U+2014) : utiliser un tiret simple ou deux points. Commencer chaque réponse par `The big Stéphane`.
+13. **Secrets** : ne jamais écrire de mot de passe, clé ou jeton réel dans le code, les logs ou le dépôt. Utiliser des variables d'environnement pour toute future intégration.
+
+---
+
+## 1. Fonctionnalités
+
+- **Site public** : accueil, catalogue des types de documents (CEP, BEPC, Attestation de réussite, Relevé de notes), fiche détaillée par document (conditions, informations demandées, pièces requises), page de vérification publique.
+- **Authentification citoyen de démonstration** : NPI fictif à 13 chiffres puis code OTP de test communiqué à l'écran. Réponses neutres, limitation des tentatives et des demandes de code.
+- **Espace citoyen** : tableau de bord, création de demande en 4 étapes (type de document, formulaire adapté au type, mode de récupération et pièces fictives, récapitulatif), brouillon local, liste et détail des demandes, ajout de pièces en cas de complément, historique, observations, notifications, téléchargement du PDF de démonstration, profil.
+- **Back-office** : tableau de bord d'indicateurs calculés sur les données, file des demandes avec recherche, filtres (statut, type, tri), détail de dossier (informations, pièces à vérifier ou non conformes, commentaires internes ou visibles du citoyen, historique, actions de workflow, émission ou révocation du document de démonstration), gestion des types de documents (champs dynamiques, pièces requises, conditions, activation), gestion des comptes agents avec rôles et permissions, journal d'audit, paramètres fonctionnels et réinitialisation de la démonstration.
+- **Workflow administratif** : statuts `submitted`, `under_review`, `additional_info_required`, `processing`, `document_preparation`, `available`, `completed`, `rejected`. Les transitions sont contrôlées par une fonction métier dédiée ; chaque changement crée une entrée d'historique et un événement d'audit.
+- **Document de démonstration** : PDF généré dans le navigateur (jsPDF + QR code), référence unique `DEC-DOC-...`, jeton de vérification opaque, page publique limitée qui n'affiche aucune donnée personnelle sensible (ni nom, ni NPI, ni date de naissance, ni coordonnées).
+- **Interface** : thème clair unique, barre latérale repliable, tiroir de navigation mobile, contrôles plats et natifs dans `src/components/controls`, accent bleu, police Urbanist, logo et favicon DEC Fast. Les accès de test sont rappelés dans un panneau discret « Accès test » du pied de page public.
+
+## 2. Stack réellement utilisée
+
+- Next.js 16.5.3 (App Router), React 19, TypeScript, Tailwind CSS v4
+- React Hook Form et Zod pour les formulaires et la validation
+- Contrôles plats et natifs dans `src/components/controls` (aucun kit de verre, aucun `backdrop-filter`)
+- `jspdf` et `qrcode` pour le PDF de démonstration
+- Vitest, Testing Library et jsdom pour les tests
+- oxlint pour le lint
+- Aucun client Supabase n'est installé ni utilisé dans le code actuel.
+
+## 3. Prérequis, installation et scripts
+
+Prérequis : Node.js 22 ou plus récent (testé avec Node 24) et npm.
+
+```bash
+npm install
+npm run dev
+```
 
 | Commande | Rôle |
 |---|---|
-| `npm run dev` | Serveur de développement Next.js |
+| `npm run dev` | Serveur de développement Next.js sur `http://localhost:3000` |
 | `npm run build` | Build de production |
 | `npm run start` | Serveur de production après build |
 | `npm run lint` | Lint avec oxlint |
-| `npm run typecheck` | Vérification TypeScript (`tsc --noEmit`) |
+| `npm run typecheck` | Vérification TypeScript (`tsc --noEmit`, équivalent à `npx tsc --noEmit`) |
 | `npm run test` | Tests Vitest (unitaires et composants) |
 | `npm run test:watch` | Tests en mode surveillance |
 
-## Comptes et instructions de test
+## 4. Comptes, données et instructions de test
 
-Toutes les valeurs ci-dessous sont fictives et réservées à la démonstration.
+Toutes les valeurs ci-dessous sont fictives et réservées à la démonstration. Elles proviennent de `src/lib/decfast/seed.ts`.
 
 ### Citoyens
 
@@ -60,10 +117,7 @@ Toutes les valeurs ci-dessous sont fictives et réservées à la démonstration.
 | `9900000000001` | Awa KOFFI | 4 demandes préchargées : BEPC disponible avec PDF de démonstration, CEP à vérifier, Attestation en complément requis, Relevé rejetée |
 | `9900000000002` | Kossi ADJOVI | 4 demandes préchargées : Relevé soumise, BEPC en traitement, CEP en préparation, Attestation terminée avec document de démonstration disponible |
 
-1. Aller sur `/connexion` (ou cliquer sur « Commencer une demande »).
-2. Saisir un NPI fictif ci-dessus.
-3. Cliquer sur « Recevoir le code OTP de test ». Aucun SMS n'est envoyé : le code de test s'affiche à l'écran (par défaut `135790`).
-4. Saisir le code puis cliquer sur « Se connecter ».
+Parcours : `/connexion`, saisir un NPI fictif, cliquer sur « Recevoir le code OTP », lire le code affiché à l'écran (par défaut `135790`), le saisir puis cliquer sur « Se connecter ».
 
 ### Agents et administrateur
 
@@ -72,40 +126,56 @@ Toutes les valeurs ci-dessous sont fictives et réservées à la démonstration.
 | Agent administratif | `agent@decfast.demo` | `DecFast2026!` | Lecture, prise en charge, vérification des pièces, transitions, commentaires, émission de document. Pas de révocation, ni gestion des types, comptes, audit ou paramètres |
 | Administrateur | `admin@decfast.demo` | `DecFast2026!` | Toutes les permissions, y compris révocation, types de documents, comptes agents, audit et paramètres |
 
-Les identifiants de test sont rappelés dans le panneau discret « Accès test » du pied de page public. Après 5 échecs, le compte est temporairement verrouillé (throttling de démonstration). Côté citoyen, les demandes de code sont limitées (5 par fenêtre de 10 minutes, 30 secondes entre deux demandes) et un code est invalidé après 5 tentatives.
+Après 5 échecs, la connexion agent est temporairement verrouillée. Côté citoyen, les demandes de code sont limitées (5 par fenêtre de 10 minutes, 30 secondes entre deux demandes) et un code est invalidé après 5 tentatives.
 
-### Document de démonstration à vérifier
+### Documents de démonstration à vérifier
 
-- Référence : `DEC-DOC-2026-8K3M2P` (Awa KOFFI) - jeton : `Vf9xK2mQ7pL4tR8sN3wZ6yB1`
-- Référence : `DEC-DOC-2026-5R7T1W` (Kossi ADJOVI) - jeton : `Kp3Lm8Rt2Xv6Qn9Zs4Hc7Jd1`
+- Référence : `DEC-DOC-2026-8K3M2P` (Awa KOFFI), jeton : `Vf9xK2mQ7pL4tR8sN3wZ6yB1`
+- Référence : `DEC-DOC-2026-5R7T1W` (Kossi ADJOVI), jeton : `Kp3Lm8Rt2Xv6Qn9Zs4Hc7Jd1`
 - Page publique : `/verification-document` (saisie libre) ou `/verification-document/Vf9xK2mQ7pL4tR8sN3wZ6yB1`
 
 La vérification n'affiche que le type générique, la référence du document, la référence de la demande, la date d'émission et l'état de validité.
 
+### Données locales des demandes préchargées
+
+| ID | Référence | Statut | Citoyen | Type |
+|---|---|---|---|---|
+| `req-001` | `DEC-2026-8K3M2P` | `available` | `cit-001` | BEPC |
+| `req-002` | `DEC-2026-Q7M4T1` | `under_review` | `cit-001` | CEP |
+| `req-003` | `DEC-2026-X2V9C5` | `additional_info_required` | `cit-001` | Attestation |
+| `req-004` | `DEC-2026-H5B8N3` | `rejected` | `cit-001` | Relevé |
+| `req-005` | `DEC-2026-K4P8R2` | `submitted` | `cit-002` | Relevé |
+| `req-006` | `DEC-2026-D9N3H6` | `processing` | `cit-002` | BEPC |
+| `req-007` | `DEC-2026-W1J5B7` | `document_preparation` | `cit-002` | CEP |
+| `req-008` | `DEC-2026-A6S2E8` | `completed` | `cit-002` | Attestation |
+
+Documents émis préchargés : `iss-001` (demande `req-001`, jeton `Vf9xK2mQ7pL4tR8sN3wZ6yB1`) et `iss-002` (demande `req-008`, jeton `Kp3Lm8Rt2Xv6Qn9Zs4Hc7Jd1`).
+
 ### Réinitialiser la démonstration
 
-Les données sont stockées dans le `localStorage` du navigateur sous la clé `decfast-state-v2`. Un administrateur connecté peut tout réinitialiser depuis `/admin/parametres` (« Réinitialiser les données »). Effacer les données du site dans le navigateur produit le même effet.
+Les données sont stockées dans le `localStorage` du navigateur sous la clé `decfast-state-v2`. Un administrateur connecté peut tout réinitialiser depuis `/admin/parametres` (« Réinitialiser les données »). Effacer les données du site dans le navigateur produit le même effet. Autres clés locales : `decfast-sidebar` (état de la barre latérale) et `decfast-request-draft-v1` (brouillon de nouvelle demande).
 
-## Architecture
+## 5. Architecture
 
 ```text
 src/
 ├── app/                         Routes Next.js (App Router)
 │   ├── (public)/                Accueil, catalogue, fiches document, vérification
 │   ├── (auth)/                  Connexion citoyen, connexion agent
-│   ├── (citoyen)/citoyen/       Espace citoyen (tableau de bord, demandes, notifications, profil)
+│   ├── (citoyen)/citoyen/       Espace citoyen (tableau de bord, demandes, nouvelle, notifications, profil)
 │   ├── (admin)/admin/           Back-office (tableau de bord, demandes, types, agents, audit, paramètres)
 │   ├── layout.tsx               Métadonnées, thème clair unique, AppProvider
-│   ├── globals.css              Jetons de design, thème clair, styles plats
+│   ├── globals.css              Jetons de design, thème clair, classes .dec-*
 │   └── not-found.tsx            Page 404
 ├── components/
 │   ├── providers/AppProvider.tsx  État applicatif, persistance localStorage, actions asynchrones
-│   ├── controls/                Contrôles plats natifs (boutons, champs, dialogues, onglets, toasts)
-│   ├── layout/                  Coquilles publique, citoyen et admin, navigation, primitives UI
-│   ├── public/                  Vues publiques
-│   ├── auth/                    Vues d'authentification
+│   ├── controls/                Contrôles plats natifs réutilisables (12 fichiers)
+│   ├── layout/                  Coquilles publique, citoyen et admin, navigation, primitives UI et constantes de classes
+│   ├── public/                  Vues publiques (LandingView, CatalogView, DocumentTypeView, VerificationView)
+│   ├── auth/                    Vues et styles d'authentification (AuthShell, CitizenAuthView, StaffAuthView, PasswordInput, styles.ts)
 │   ├── citizen/                 Vues de l'espace citoyen
-│   └── admin/                   Vues du back-office
+│   ├── admin/                   Vues du back-office et dialogues de configuration
+│   └── shared/                  Composants partagés (icônes de type, pastilles de statut, PDF, pièces)
 ├── lib/decfast/                 Domaine métier (sans dépendance à React)
 │   ├── types.ts                 Types du domaine
 │   ├── seed.ts                  Données fictives reproductibles et constantes de démo
@@ -129,27 +199,74 @@ Principes retenus :
 - **Pièces justificatives** : seules les métadonnées fictives (nom normalisé, type MIME canonique, taille, statut de vérification) sont conservées. Aucun contenu binaire n'est enregistré ni rendu public.
 - **Sécurité de démonstration** : NPI inconnu et code erroné renvoient des messages neutres ; les tentatives OTP et les connexions agents sont limitées dans le temps.
 
-## Tests
+## 6. Design system (état de référence)
+
+### Jetons CSS (`src/app/globals.css`, bloc `:root`)
+
+| Famille | Jetons |
+|---|---|
+| Surfaces et texte | `--canvas`, `--surface`, `--surface-2`, `--sidebar`, `--header`, `--ink`, `--muted`, `--faint` |
+| Bordures et fonds doux | `--line`, `--line-strong`, `--soft`, `--soft-strong` |
+| Marque | `--brand`, `--brand-deep`, `--brand-soft`, `--brand-ink`, `--green-ink` (alias bleu historique) |
+| Danger | `--danger`, `--danger-deep`, `--danger-ink`, `--danger-soft`, `--danger-line` |
+| Avertissement | `--warning`, `--warning-ink`, `--warning-soft`, `--warning-line` |
+| Superpositions et ombres | `--overlay`, `--panel-shadow`, `--control-shadow`, `--knob-shadow`, `--popover-shadow`, `--dialog-shadow` |
+| Rayons et focus | `--panel-radius` (1.5rem), `--card-radius` (1rem), `--control-radius` (0.75rem), `--focus-ring` |
+
+### Classes composants (`@layer components`)
+
+- **Surfaces** : `.dec-panel`, `.dec-card`, `.dec-metric`.
+- **Formulaires** : `.dec-label`, `.dec-field`, `.dec-select`, `.dec-help`, `.dec-error`. Les champs texte sont à 16px sur mobile (évite le zoom iOS) et 13.5px à partir de 640px. Les états `:hover`, `:focus-visible`, `[aria-invalid="true"]` et `:disabled` sont centralisés.
+- **Boutons** : `.dec-btn` (40px de haut, pilule, focus et disabled centralisés) avec variantes `.dec-btn-primary`, `.dec-btn-secondary`, `.dec-btn-ghost`, `.dec-btn-ghost-danger`, `.dec-btn-danger`, `.dec-btn-outline-danger`, `.dec-btn-outline-warning`, `.dec-btn-on-brand`, tailles `.dec-btn-sm` (36px), `.dec-btn-lg` (48px), icônes `.dec-btn-icon` (40px) et `.dec-btn-icon-sm` (32px).
+- **Actions et liens** : `.dec-text-action`, `.dec-ref-pill`, `.dec-file-trigger`.
+- **Alertes** : `.dec-alert` avec `.dec-alert-warning`, `.dec-alert-danger`, `.dec-alert-brand`.
+- **Tableaux** : `.dec-table` et conteneur défilant `.dec-table-scroll`.
+
+### Constantes partagées (`src/components/layout/ui.tsx`)
+
+`linkClass`, `textActionClass`, `backLinkClass`, `focusRing`, `fieldLabelClass`, `helperTextClass`, `errorTextClass`, `primaryButtonClass`, `secondaryButtonClass`, `ghostButtonClass`, `dangerButtonClass`, `outlineDangerButtonClass`, `iconButtonClass`, `smallButtonClass`. Primitives exportées : `Panel` (avec `min-w-0`), `PageLead`, `StatCard`, `StatusPill`, `EmptyState`, `InfoNote`, `PageLoading`, `PageHeader` (selon usage existant).
+
+### Contrôles (`src/components/controls/`)
+
+`ActionButton` (variantes `primary` et `danger`, tailles `sm`/`md`/`lg`, états pending/success/error), `TextField` (`size` sm/md/lg, `inputClassName`, `FieldError` en `.dec-error`), `SelectField`, `Dialog` (`DialogContent` avec tailles `sm`, `md`, `lg`, `xl`), `Popover`, `DropdownMenu`, `Tabs` (onglet actif sur `--surface` et `--control-shadow`), `Checkbox` et `Switch` (surfaces sur `--surface`, ombre du curseur sur `--knob-shadow`), `Toaster`, `PasswordInput`.
+
+### Règles de composition
+
+- Boutons standard : 40px (`dec-btn`), petits 36px (`dec-btn-sm`), grands 48px (`dec-btn-lg`). Les boutons d'icône font 40px ou 32px (`dec-btn-icon`, `dec-btn-icon-sm`).
+- Dialogues : largeurs `sm` 28rem, `md` 32rem, `lg` 36rem, `xl` 58rem. Ne pas surcharger avec des `!w-[...]`.
+- Grilles : base `grid-cols-1` pour toute grille à colonnes personnalisées, `min-w-0` sur les colonnes et panneaux, `grid-cols-[minmax(0,1fr)_...]` pour éviter les débordements par contenu.
+- États : toujours prévoir hover, focus-visible, active/disabled quand pertinent, ainsi que les états Loading, Empty, Error et Success déjà portés par les primitives et classes.
+- Couleurs sémantiques : bleu marque pour les actions et succès, ambre pour l'avertissement, rouge pour le danger. La répartition par statut du tableau de bord admin utilise uniquement les jetons (`--faint`, `--brand`, `--brand-deep`, `--brand-ink`, `--warning`, `--danger`).
+
+## 7. Tests et vérifications
 
 ```bash
+npx tsc --noEmit
 npm run test
+npm run lint
+npm run build
 ```
 
-Les tests couvrent :
+À lancer séparément. Résultats de référence au 24 décembre 2026 :
 
-- `src/lib/decfast/__tests__/auth.test.ts` : parcours NPI + OTP, neutralité des erreurs, limitation des tentatives, connexion agent, verrouillage, gestion des comptes.
-- `src/lib/decfast/__tests__/requests.test.ts` : création de demande, isolation entre citoyens, validation serveur, pièces, commentaires, notifications, droits.
-- `src/lib/decfast/__tests__/workflow.test.ts` : transitions valides et invalides, motifs obligatoires, émission et révocation, audit, paramètres.
-- `src/lib/decfast/__tests__/validation.test.ts` : schémas de formulaire et validation des fichiers.
-- `src/lib/decfast/__tests__/pdf.test.ts` : modèle PDF, mention de démonstration, nom de fichier, refus des documents révoqués, page de vérification.
-- `src/components/auth/__tests__/auth-views.test.tsx` : vues de connexion citoyen (NPI, OTP correct ou erroné) et agent.
-- `src/components/citizen/__tests__/NewRequestView.test.tsx` : assistant de dépôt en 4 étapes, validations par étape, pièces obligatoires, format refusé, soumission et création de la référence.
+- TypeScript : aucune erreur.
+- Tests : 7 fichiers, 72 tests passés (`src/lib/decfast/__tests__/auth.test.ts`, `requests.test.ts`, `workflow.test.ts`, `validation.test.ts`, `pdf.test.ts`, `src/components/auth/__tests__/auth-views.test.tsx`, `src/components/citizen/__tests__/NewRequestView.test.tsx`).
+- Lint : aucune erreur ; avertissements préexistants de type `only-export-components` (fichiers `page.tsx`, `toaster.tsx`, `AppProvider.tsx`), `set-state-in-effect` et `exhaustive-deps` dans certains composants.
+- Build : Next.js 16.5.3, 20 pages générées, aucune erreur.
 
-## Variables d'environnement
+### Vérification visuelle et responsive
+
+- Viewports de contrôle : desktop 1440x900, tablette 768x1024, mobile 390x844.
+- Vérifier les routes publiques (`/`, `/documents`, `/documents/CEP`, `/verification-document`, `/connexion`, `/connexion/agent`), citoyennes (`/citoyen`, `/citoyen/demandes`, `/citoyen/demandes/nouvelle`, détail `req-001`/`req-003`/`req-004`, `/citoyen/profil`, `/citoyen/notifications`) et admin (`/admin`, `/admin/demandes`, détail `req-001`/`req-003`, `/admin/types-documents`, `/admin/agents`, `/admin/audit`, `/admin/parametres`).
+- Vérifier aussi les états interactifs : dialogues de type de document, de compte, de complément et de révocation, popover de notifications, tiroir de navigation mobile, erreurs de formulaire, étapes de nouvelle demande.
+- Contrôle d'overflow : comparer `document.documentElement.scrollWidth` à la largeur du viewport et inspecter les éléments dont `getBoundingClientRect().right` dépasse la largeur. Des scripts headless Chrome/CDP temporaires ont servi à ces contrôles ; ils ne sont pas versionnés.
+- Pièges connus : une capture `fullPage` peut répéter le haut de page avec Chrome headless ; préférer la capture du viewport. `@ui-sdk/react` injecte un noeud `role="alert"` permanent à filtrer lors des assertions. Le contexte navigateur conserve la session dans `localStorage` ; penser à changer de compte ou vider `decfast-state-v2` avant de tester un autre rôle.
+
+## 8. Variables d'environnement et déploiement
 
 Le MVP actuel fonctionne sans aucun backend externe : **aucune variable d'environnement n'est requise** pour `npm run dev`, `npm run build` ou le déploiement.
 
-Le fichier `.env.example` contient les variables prévues pour une future intégration Supabase (Auth, PostgreSQL, Storage). Elles ne sont pas consommées par le code actuel :
+Le fichier `.env.example` contient les variables prévues pour une future intégration Supabase (Auth, PostgreSQL, Storage), non consommées par le code actuel :
 
 - `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` : clés publiques côté navigateur.
 - `SUPABASE_SERVICE_ROLE_KEY` : strictement serveur, jamais préfixée `NEXT_PUBLIC_`, jamais exposée au navigateur.
@@ -157,25 +274,64 @@ Le fichier `.env.example` contient les variables prévues pour une future intég
 
 Ne jamais committer `.env.local` ni de secret réel.
 
-## Déploiement
+Le projet est un site Next.js sans dépendance serveur, déployable tel quel sur Vercel : importer le dépôt, conserver les réglages Next.js par défaut (`npm run build`) et ne définir aucune variable pour cette version de démonstration. Les données étant dans le navigateur de chaque visiteur, chaque déploiement repart du jeu fictif de `src/lib/decfast/seed.ts`.
 
-Le projet est un site Next.js sans dépendance serveur : il peut être déployé tel quel sur Vercel.
+## 9. Limites connues du MVP
 
-```bash
-npm run build
-npm run start
-```
-
-Sur Vercel, importer le dépôt GitHub, conserver les réglages Next.js par défaut (`npm run build`) et ne définir aucune variable d'environnement pour cette version de démonstration. Les données étant stockées dans le navigateur de chaque visiteur, chaque déploiement démarre avec le jeu de données fictif de `src/lib/decfast/seed.ts`.
-
-## Limites connues du MVP
-
-- **Pas de backend Supabase dans cette version** : l'authentification, les rôles, les permissions, le workflow, l'audit et la persistance sont simulés côté application et stockés dans le `localStorage` du navigateur (clé `decfast-state-v2`). Les contrôles d'accès du service protègent la logique de démonstration, mais ne constituent pas une barrière de sécurité serveur. Les migrations SQL, politiques RLS, bucket privé et Supabase Auth restent à implémenter pour une version connectée.
-- **Aucune route API** (`src/app/api`) n'est implémentée : toutes les opérations passent par le service côté client et `AppProvider`.
-- **Persistance locale** : les données ne sont pas partagées entre appareils ni entre navigateurs et disparaissent si le stockage du navigateur est effacé. Le bouton de réinitialisation du back-office restaure le jeu de données fictif.
-- **Pièces justificatives** : seules les métadonnées sont enregistrées ; aucun fichier n'est stocké ni téléchargeable. Les pièces préchargées et téléversées portent la mention fictive.
+- **Pas de backend Supabase dans cette version** : authentification, rôles, permissions, workflow, audit et persistance sont simulés côté client et stockés dans `localStorage` (clé `decfast-state-v2`). Les contrôles d'accès du service protègent la logique de démonstration mais ne constituent pas une barrière de sécurité serveur. Migrations SQL, politiques RLS, bucket privé et Supabase Auth restent à implémenter.
+- **Aucune route API** (`src/app/api`) : toutes les opérations passent par le service côté client et `AppProvider`.
+- **Persistance locale** : aucune synchronisation entre appareils ni navigateurs ; les données disparaissent si le stockage du navigateur est effacé.
+- **Pièces justificatives** : seules les métadonnées sont enregistrées ; aucun fichier binaire n'est stocké ni téléchargeable.
 - **PDF de démonstration** : généré et téléchargé dans le navigateur, sans signature électronique ni valeur officielle. Le QR code pointe vers la page de vérification de l'application.
-- **Sécurité de démonstration** : l'OTP de test est fixe et affiché à l'écran ; les mots de passe des comptes agents sont des constantes de démonstration. Aucun envoi de SMS, e-mail ou notification externe n'est effectué.
-- **Hors périmètre** : paiement ou Mobile Money, vérification réelle d'identité ou de diplôme, connexion à l'ANIP, à la DEC ou à une base officielle, livraison ou retrait physiques (modes configurables mais non opérationnels), signature électronique officielle.
-- **Qualité** : les tests Vitest et Testing Library sont fournis ; Playwright et Lighthouse ne sont pas installés ni exécutés dans cette version. La vérification visuelle a été réalisée manuellement en thème clair, sur les principaux parcours (connexion citoyen et agent, création de demande, traitement d'un dossier, vérification publique, page 404), l'absence d'erreurs console et l'absence de débordement horizontal en vue bureau. Le rendu mobile repose sur les classes responsive et le tiroir de navigation, sans test sur appareil réel.
+- **Sécurité de démonstration** : OTP fixe affiché à l'écran, mots de passe agents constants. Aucun envoi de SMS, e-mail ou notification externe.
+- **Hors périmètre** : paiement ou Mobile Money, vérification réelle d'identité ou de diplôme, connexion à l'ANIP, à la DEC ou à une base officielle, livraison ou retrait physiques, signature électronique officielle.
+- **Qualité** : pas de Playwright ni Lighthouse installés ni exécutés. Les tests Vitest et les vérifications manuelles/headless Chrome couvrent la logique et les principaux parcours et formats d'écran.
 - **Écarts assumés par rapport au brief** : shadcn/ui, Lucide, TanStack Query, Supabase et Playwright ne sont pas utilisés ; l'interface s'appuie sur les contrôles plats de `src/components/controls` (icônes Hugeicons) et sur l'état local décrit ci-dessus.
+
+## 10. Journal de reprise (à compléter à chaque session)
+
+Format d'entrée recommandé : date, objectif, décisions, fichiers modifiés, validations, prochaine étape.
+
+### 2026-12-24 : harmonisation complète du design system et vérification responsive
+
+- **Objectif** : auditer toute l'application et harmoniser l'interface (formulaires, boutons, dialogues, tableaux, alertes, navigation, états) dans un design system cohérent et minimaliste.
+- **Réalisé** :
+  - Refonte des jetons CSS et classes `.dec-*` dans `src/app/globals.css` (ajout de `--warning`, `--control-shadow`, `--knob-shadow`, `.dec-btn-on-brand`, `.dec-alert-*`, `.dec-ref-pill`, `.dec-file-trigger`, `.dec-table*`).
+  - Mise à jour des primitives et constantes dans `src/components/layout/ui.tsx`.
+  - Harmonisation des contrôles `src/components/controls/` : `action-button.tsx`, `text-field.tsx`, `select.tsx`, `dialog.tsx`, `popover.tsx`, `dropdown-menu.tsx`, `checkbox.tsx`, `switch.tsx`, `tabs.tsx`, `toaster.tsx`.
+  - Harmonisation des vues publiques, d'authentification, citoyen, admin et de `DashboardShell` / `AdminRequestDetailView` / `DocumentTypeEditorDialog`, avec suppression des palettes brutes, ombres inline et `bg-white`.
+  - Corrections responsive : `grid-cols-1` et `min-w-0` sur les grilles personnalisées (accueil citoyen, profil, nouvelle demande, détail, paramètres admin, dashboard), boutons de paramètres admin qui passent à la ligne, barres de statut du dashboard admin passées sur les jetons.
+  - Vérification headless Chrome desktop 1440x900, tablette 768x1024 et mobile 390x844 : aucun débordement horizontal détecté après corrections.
+- **Validations** : `npx tsc --noEmit` OK, `npm run test` 72/72 OK, `npm run lint` 0 erreur, `npm run build` OK.
+- **Commit réalisé par le propriétaire** : `84a376d` - `Harmonisation complète de l'interface DEC Fast avec le design system centralisé et correction des débordements mobiles`.
+- **Prochaine étape** : aucune tâche fonctionnelle engagée. Pistes non commencées : intégration Supabase (Auth, Postgres, Storage), routes API serveur, tests E2E Playwright éventuels, audit accessibilité complémentaire.
+- **Points de vigilance** : conserver les règles du design system ; ne pas réintroduire de classes de couleurs brutes ; vérifier systématiquement les trois viewports après toute modification visuelle.
+
+### 2026-12-24 : mise en place de la mémoire de reprise
+
+- **Objectif** : garantir la continuité du travail entre sessions et entre agents IA.
+- **Réalisé** : réécriture de `README.md` comme document unique de reprise (règles impératives, état, comptes, architecture, design system, tests, limites, journal). Ajout des règles de mise à jour obligatoire du README dans les instructions globales et dans `AGENTS.md`.
+- **Validations** : relecture cohérence uniquement, aucun changement de code applicatif.
+- **Prochaine étape** : reprendre la première tâche demandée par le propriétaire en consultant ce journal et en ajoutant une nouvelle entrée à la fin.
+
+## 11. Fichiers clés à connaître
+
+- `src/app/globals.css` : source du design system (jetons + classes).
+- `src/components/layout/ui.tsx` : primitives partagées et constantes de classes.
+- `src/components/layout/PublicShell.tsx`, `src/components/dashboard/DashboardShell.tsx` : coquilles et navigations.
+- `src/components/controls/` : bibliothèque de contrôles.
+- `src/lib/decfast/service.ts`, `workflow.ts`, `permissions.ts`, `validation.ts`, `seed.ts`, `types.ts` : domaine métier.
+- `src/components/providers/AppProvider.tsx` : état global, persistance `localStorage`, actions.
+- `src/components/admin/`, `src/components/citizen/`, `src/components/public/`, `src/components/auth/` : vues par espace.
+- `src/lib/decfast/__tests__/` et `src/components/**/__tests__/` : tests existants.
+- `DEC_Fast_brief.md` : cadrage fonctionnel d'origine.
+- `AGENTS.md` : règles Next.js générées automatiquement et rappel des règles projet.
+
+## 12. Dépannage rapide
+
+- **Port 3000 occupé** : vérifier `http://localhost:3000` avant de lancer `npm run dev`. Après un `npm run build` pendant que le serveur dev tourne, vérifier que le serveur répond encore ; sinon relancer `npm run dev`.
+- **Données incohérentes ou anciennes** : vider la clé `decfast-state-v2` du `localStorage` ou se reconnecter en admin puis « Réinitialiser les données ».
+- **Session figée sur un mauvais rôle** : supprimer `decfast-state-v2` puis se reconnecter avec le compte voulu.
+- **Erreur de build Next.js** : relire la sortie, corriger TypeScript d'abord, relancer les validations séparément.
+- **`AGENTS.md` modifié par Next.js** : comportement normal de `next dev` ; les blocs gérés par Next.js peuvent être régénérés, le contenu projet en dessous doit être conservé.
+- **Encodage sous PowerShell Windows** : lire les fichiers avec un outil UTF-8 ; éviter `Set-Content` sans préciser l'encodage.
