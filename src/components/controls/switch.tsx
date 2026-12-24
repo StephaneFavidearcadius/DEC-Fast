@@ -52,7 +52,7 @@ export function Switch({
         } ${checked ? 'border-[var(--brand)] bg-[var(--brand)]' : 'border-[var(--line-strong)] bg-[var(--soft-strong)]'}`}
       >
         <span
-          className={`block rounded-full bg-white shadow-[0_1px_3px_rgba(11,15,25,0.22)] transition-transform ${sizing.knob} ${
+          className={`block rounded-full bg-[var(--surface)] shadow-[var(--knob-shadow)] transition-transform ${sizing.knob} ${
             checked ? sizing.on : 'translate-x-0'
           }`}
         />

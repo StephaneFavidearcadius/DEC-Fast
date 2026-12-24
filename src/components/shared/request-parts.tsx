@@ -122,7 +122,7 @@ export function DownloadPdfButton({
       type="button"
       onClick={() => void handleDownload()}
       disabled={busy || Boolean(issued.revokedAt)}
-      className={`${primaryButtonClass} ${compact ? 'h-9 px-4 text-[13px]' : ''} ${className}`}
+      className={`${primaryButtonClass} ${compact ? 'dec-btn-sm' : ''} ${className}`}
     >
       {busy ? (
         <HugeiconsIcon icon={Loading03Icon} className="size-4 animate-spin motion-reduce:animate-none" />

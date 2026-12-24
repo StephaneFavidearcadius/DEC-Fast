@@ -69,7 +69,7 @@ export function DropdownMenuTrigger({ children, className = '', type = 'button',
         onClick?.(event)
         setOpen(!open)
       }}
-      className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 text-[13px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] [&_svg]:size-4 ${className}`}
+      className={`dec-btn dec-btn-secondary px-3 [&_svg]:size-4 ${className}`}
     >
       {children}
     </button>
@@ -96,7 +96,7 @@ export function DropdownMenuContent({
     <div
       role="menu"
       style={{ marginTop: sideOffset }}
-      className={`absolute top-full z-50 min-w-[12rem] rounded-2xl border border-[var(--line-strong)] bg-white p-1.5 text-[var(--ink)] shadow-[0_18px_50px_rgba(11,15,25,0.16)] ${alignment} ${className}`}
+      className={`absolute top-full z-50 min-w-[12rem] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)] ${alignment} ${className}`}
     >
       {children}
     </div>
@@ -123,9 +123,9 @@ export function DropdownMenuItem({
         onClick?.()
         setOpen(false)
       }}
-      className={`flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] [&_svg]:size-4 [&_svg]:shrink-0 ${
+      className={`flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-4 [&_svg]:shrink-0 ${
         destructive
-          ? 'text-red-700 hover:bg-red-50'
+          ? 'text-[var(--danger-ink)] hover:bg-[var(--danger-soft)]'
           : 'text-[var(--ink)] hover:bg-[var(--soft-strong)]'
       } ${className}`}
     >

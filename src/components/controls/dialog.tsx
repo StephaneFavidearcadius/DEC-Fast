@@ -42,9 +42,17 @@ export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
 export type DialogContentProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode
   className?: string
+  size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
-export function DialogContent({ children, className = '', ...rest }: DialogContentProps) {
+const WIDTHS: Record<'sm' | 'md' | 'lg' | 'xl', string> = {
+  sm: 'w-[min(28rem,calc(100vw-2rem))]',
+  md: 'w-[min(32rem,calc(100vw-2rem))]',
+  lg: 'w-[min(36rem,calc(100vw-2rem))]',
+  xl: 'w-[min(58rem,calc(100vw-2rem))]',
+}
+
+export function DialogContent({ children, className = '', size = 'sm', ...rest }: DialogContentProps) {
   const { open, onOpenChange, titleId, descriptionId } = useDialogContext()
 
   useEffect(() => {
@@ -68,7 +76,7 @@ export function DialogContent({ children, className = '', ...rest }: DialogConte
       <div
         aria-hidden
         onClick={() => onOpenChange?.(false)}
-        className="absolute inset-0 bg-[rgba(11,15,25,0.48)]"
+        className="absolute inset-0 bg-[var(--overlay)]"
       />
       <div
         {...rest}
@@ -77,7 +85,7 @@ export function DialogContent({ children, className = '', ...rest }: DialogConte
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className={`relative z-10 max-h-[calc(100dvh-2rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-[28px] border border-[var(--line-strong)] bg-white p-6 text-[var(--ink)] shadow-[0_24px_64px_rgba(11,15,25,0.2)] focus:outline-none sm:p-7 ${className}`}
+        className={`relative z-10 max-h-[calc(100dvh-2rem)] ${WIDTHS[size]} overflow-y-auto rounded-3xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 text-[var(--ink)] shadow-[var(--dialog-shadow)] focus:outline-none sm:p-7 ${className}`}
       >
         {children}
       </div>
@@ -130,12 +138,9 @@ export function DialogFooter({
 }
 
 const CLOSE_VARIANTS: Record<'quiet' | 'solid' | 'destructive', string> = {
-  quiet:
- 'border border-[var(--line-strong)] bg-white text-[var(--ink)] hover:bg-[var(--soft-strong)]',
-  solid:
- 'border border-[#1d4ed8] bg-[#2563eb] text-white hover:bg-[#1d4ed8]',
-  destructive:
- 'border border-red-500/20 bg-red-50 text-red-700 hover:bg-red-100',
+  quiet: 'dec-btn dec-btn-secondary',
+  solid: 'dec-btn dec-btn-primary',
+  destructive: 'dec-btn dec-btn-outline-danger',
 }
 
 export type DialogCloseProps = {
@@ -166,7 +171,7 @@ export function DialogClose({
         onClick?.(event)
         onOpenChange?.(false)
       }}
-      className={`inline-flex h-10 cursor-pointer shrink-0 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50 ${CLOSE_VARIANTS[variant]} ${className}`}
+      className={`${CLOSE_VARIANTS[variant]} ${className}`}
     >
       {children}
     </button>

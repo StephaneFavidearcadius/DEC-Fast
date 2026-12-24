@@ -39,13 +39,13 @@ export function CitizenProfileView() {
         title="Mon profil"
         description="Ces informations sont déclaratives et stockées uniquement dans ce navigateur."
       >
-        <Link href="/citoyen/demandes/nouvelle" className={`${primaryButtonClass} h-11 px-5`}>
+        <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
           Nouvelle demande
           <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
         </Link>
       </PageLead>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <Panel className="p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <span
@@ -101,7 +101,7 @@ export function CitizenProfileView() {
           </dl>
 
           <div className="mt-5">
-            <Link href="/citoyen/demandes" className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}>
+            <Link href="/citoyen/demandes" className={`${secondaryButtonClass} dec-btn-sm`}>
               Voir mes {requests.length} demande{requests.length > 1 ? 's' : ''}
             </Link>
           </div>

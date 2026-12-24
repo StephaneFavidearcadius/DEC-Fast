@@ -35,19 +35,19 @@ export function PublicShell({ children }: { children: ReactNode }) {
     : 'Espace citoyen'
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[var(--ink)]">
+    <div className="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)]">
       <a
         href="#contenu"
         className="sr-only z-50 rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Aller au contenu
       </a>
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white">
+      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--header)]">
         <div className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="DEC Fast, accueil"
-            className="rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none"
+            className="rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
           >
             <Brand />
           </Link>
@@ -88,7 +88,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         </div>
 
         {menuOpen ? (
-          <div id="menu-public-mobile" className="border-t border-[var(--line)] bg-white px-4 py-4 lg:hidden">
+          <div id="menu-public-mobile" className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-4 lg:hidden">
             <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
               {PUBLIC_NAV.map((item) => (
                 <Link
@@ -114,11 +114,11 @@ export function PublicShell({ children }: { children: ReactNode }) {
         ) : null}
       </header>
 
-      <main id="contenu" className="flex-1 bg-white">
+      <main id="contenu" className="flex-1 bg-[var(--surface)]">
         {children}
       </main>
 
-      <footer className="border-t border-[var(--line)] bg-white">
+      <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
         <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
           <div className="min-w-0 max-w-md">
             <Brand />
@@ -129,18 +129,40 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2 className="text-[12px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">Découvrir</h2>
-            <ul className="mt-3 flex flex-col gap-2 text-[13.5px]">
-              <li><Link href="/" className="text-[var(--ink)] hover:text-[var(--brand-ink)]">Accueil</Link></li>
-              <li><Link href="/documents" className="text-[var(--ink)] hover:text-[var(--brand-ink)]">Catalogue des documents</Link></li>
-              <li><Link href="/verification-document" className="text-[var(--ink)] hover:text-[var(--brand-ink)]">Vérifier un document</Link></li>
+            <ul className="mt-3 flex flex-col text-[13.5px]">
+              {[
+                { href: '/', label: 'Accueil' },
+                { href: '/documents', label: 'Catalogue des documents' },
+                { href: '/verification-document', label: 'Vérifier un document' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex rounded-md py-1 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>
             <h2 className="text-[12px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">Espaces</h2>
-            <ul className="mt-3 flex flex-col gap-2 text-[13.5px]">
-              <li><Link href="/connexion" className="text-[var(--ink)] hover:text-[var(--brand-ink)]">Espace citoyen</Link></li>
-              <li><Link href="/connexion/agent" className="text-[var(--ink)] hover:text-[var(--brand-ink)]">Espace agent</Link></li>
-              <li><Link href="/admin" className="text-[var(--ink)] hover:text-[var(--brand-ink)]">Back-office</Link></li>
+            <ul className="mt-3 flex flex-col text-[13.5px]">
+              {[
+                { href: '/connexion', label: 'Espace citoyen' },
+                { href: '/connexion/agent', label: 'Espace agent' },
+                { href: '/admin', label: 'Back-office' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex rounded-md py-1 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -151,7 +173,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               <summary className="cursor-pointer list-none rounded-full px-2 py-1 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                 Accès test
               </summary>
-              <div className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-[var(--line-strong)] bg-white p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[0_18px_50px_rgba(11,15,25,0.16)]">
+              <div className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[var(--popover-shadow)]">
                 <p className="font-semibold text-[var(--ink)]">Accès test</p>
                 <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
                   <dt>Citoyen</dt>

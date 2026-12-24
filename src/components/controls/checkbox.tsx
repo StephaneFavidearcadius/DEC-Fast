@@ -59,7 +59,7 @@ export function Checkbox({
         style={activeStyle}
         className={`mt-px grid shrink-0 place-items-center border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--brand)] peer-focus-visible:ring-offset-2 ${BOX[size]} ${
           shape === 'circle' ? 'rounded-full' : 'rounded-[5px]'
-        } ${checked ? 'border-[var(--brand)] bg-[var(--brand)] text-white' : 'border-[var(--line-strong)] bg-white text-transparent'}`}
+        } ${checked ? 'border-[var(--brand)] bg-[var(--brand)] text-white' : 'border-[var(--line-strong)] bg-[var(--surface)] text-transparent'}`}
       >
         <CheckMark />
       </span>

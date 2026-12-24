@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import { ActionButton } from '@/components/controls'
 import { TextField, TextFieldError } from '@/components/controls/text-field'
 import { toast } from '@/components/controls/toaster'
+import { errorTextClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 
 import { PasswordInput } from './PasswordInput'
@@ -51,7 +52,7 @@ export function StaffAuthView() {
   }
 
   return (
-    <section className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--panel-shadow)] sm:p-8">
+    <section className="dec-panel p-6 sm:p-8">
       <p className={authEyebrowClass}>
         <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
         Espace agent et administration
@@ -88,7 +89,7 @@ export function StaffAuthView() {
           />
           <TextFieldError match="valueMissing">Indiquez votre adresse e-mail.</TextFieldError>
           <TextFieldError match="typeMismatch">Cette adresse e-mail n’est pas valide.</TextFieldError>
-          {fieldErrors.email ? <p className="mt-2 px-1 text-[12px] font-medium text-red-700">{fieldErrors.email}</p> : null}
+          {fieldErrors.email ? <p className={errorTextClass}>{fieldErrors.email}</p> : null}
         </Field>
 
         <Field name="password">
@@ -106,11 +107,11 @@ export function StaffAuthView() {
             className="w-full"
           />
           <TextFieldError match="valueMissing">Saisissez votre mot de passe.</TextFieldError>
-          {fieldErrors.password ? <p className="mt-2 px-1 text-[12px] font-medium text-red-700">{fieldErrors.password}</p> : null}
+          {fieldErrors.password ? <p className={errorTextClass}>{fieldErrors.password}</p> : null}
         </Field>
 
         {error ? (
-          <p role="alert" className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] leading-relaxed font-medium text-red-800">
+          <p role="alert" className="dec-alert dec-alert-danger font-medium">
             <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
             {error}
           </p>
@@ -119,7 +120,7 @@ export function StaffAuthView() {
         <ActionButton
           type="button"
           size="lg"
-          className="dec-action mt-1 !w-full"
+          className="mt-1 w-full"
           pendingLabel="Connexion en cours"
           successLabel="Connexion réussie"
           errorLabel="Connexion refusée"
@@ -130,7 +131,7 @@ export function StaffAuthView() {
         </ActionButton>
       </form>
 
-      <div className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-4">
+      <div className="dec-metric mt-6 px-4 py-4">
         <p className="flex items-start gap-1.5 text-[12px] leading-relaxed text-[var(--muted)]">
           <HugeiconsIcon icon={ShieldCheckIcon} className="mt-0.5 size-3.5 shrink-0 text-[var(--brand-ink)]" />
           Après 5 tentatives échouées, la connexion à un compte est bloquée pendant 5 minutes.

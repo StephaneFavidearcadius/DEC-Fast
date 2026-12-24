@@ -15,7 +15,7 @@ import { useParams, useRouter } from 'next/navigation'
 
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
-import { EmptyState, InfoNote, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
+import { EmptyState, InfoNote, PageLead, PageLoading, Panel, backLinkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { INTENDED_TYPE_KEY } from '@/lib/decfast/navigation'
 import { RETRIEVAL_DESCRIPTIONS, RETRIEVAL_LABELS } from '@/lib/decfast/workflow'
 
@@ -62,7 +62,7 @@ export function DocumentTypeView() {
     <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <Link
         href="/documents"
-        className="inline-flex w-fit items-center gap-2 rounded-full px-2 py-1 text-[13px] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+        className={backLinkClass}
       >
         <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
         Catalogue des documents
@@ -73,7 +73,7 @@ export function DocumentTypeView() {
         title={type.name}
         description={type.description}
       >
-        <button type="button" onClick={startRequest} className={`${primaryButtonClass} h-12 px-6 text-[15px]`}>
+        <button type="button" onClick={startRequest} className={`${primaryButtonClass} dec-btn-lg`}>
           {session?.role === 'citizen' ? 'Déposer une demande' : 'Commencer une demande'}
           <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
         </button>
@@ -84,7 +84,7 @@ export function DocumentTypeView() {
         </p>
       </PageLead>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
         <div className="flex flex-col gap-5">
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">

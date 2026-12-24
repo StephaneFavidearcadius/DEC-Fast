@@ -62,7 +62,7 @@ export function Tabs<T extends string>({
             onClick={() => onValueChange?.(option.value)}
             className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${SIZES[size]} ${
               selected
-                ? 'bg-white text-[var(--ink)] shadow-[0_1px_2px_rgba(11,15,25,0.08)]'
+                ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--control-shadow)]'
                 : 'text-[var(--muted)] hover:text-[var(--ink)]'
             }`}
           >

@@ -69,7 +69,7 @@ export function PopoverTrigger({ children, className = '', type = 'button', onCl
         onClick?.(event)
         setOpen(!open)
       }}
-      className={`inline-flex h-10 w-10 cursor-pointer shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] [&_svg]:size-[18px] ${className}`}
+      className={`dec-btn dec-btn-secondary dec-btn-icon [&_svg]:size-[18px] ${className}`}
     >
       {children}
     </button>
@@ -100,7 +100,7 @@ export function PopoverContent({
     <div
       role="dialog"
       style={side === 'top' ? { marginBottom: sideOffset } : { marginTop: sideOffset }}
-      className={`absolute z-50 rounded-2xl border border-[var(--line-strong)] bg-white p-4 text-[var(--ink)] shadow-[0_18px_50px_rgba(11,15,25,0.16)] ${vertical} ${alignment} ${className}`}
+      className={`absolute z-50 rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-[var(--ink)] shadow-[var(--popover-shadow)] ${vertical} ${alignment} ${className}`}
     >
       {children}
     </div>
@@ -142,11 +142,7 @@ export function PopoverClose({
         onClick?.(event)
         setOpen(false)
       }}
-      className={`inline-flex h-9 cursor-pointer shrink-0 items-center justify-center rounded-full px-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-50 ${
-        variant === 'solid'
-          ? 'border border-[#1d4ed8] bg-[#2563eb] text-white hover:bg-[#1d4ed8]'
-          : 'text-[var(--brand-ink)] hover:bg-[var(--brand-soft)]'
-      } ${className}`}
+      className={`dec-btn dec-btn-sm ${variant === 'solid' ? 'dec-btn-primary' : 'dec-btn-ghost'} ${className}`}
     >
       {children}
     </button>

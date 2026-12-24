@@ -20,8 +20,18 @@ import {
   DialogFooter,
   DialogTitle,
 } from '@/components/controls/dialog'
+import { TextField } from '@/components/controls/text-field'
 import { toast } from '@/components/controls/toaster'
-import { PageLead, PageLoading, Panel, primaryButtonClass } from '@/components/layout/ui'
+import {
+  InfoNote,
+  PageLead,
+  PageLoading,
+  Panel,
+  dangerButtonClass,
+  outlineDangerButtonClass,
+  primaryButtonClass,
+  secondaryButtonClass,
+} from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { DEMO_OTP_CODE } from '@/lib/decfast/seed'
 import type { AppSettings } from '@/lib/decfast/types'
@@ -33,12 +43,6 @@ const EXTENSION_LABELS: Record<(typeof ALLOWED_EXTENSIONS)[number], string> = {
   jpeg: 'Image JPEG (.jpeg)',
   png: 'Image PNG (.png)',
 }
-
-const labelClass = 'mb-1.5 block px-1 text-[12px] font-semibold text-[var(--ink)]'
-const inputClass =
-  'h-10 w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
-const areaClass =
-  'w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 text-[13px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
 
 type SettingsDraft = {
   demoOtpCode: string
@@ -139,11 +143,7 @@ export function AdminSettingsView() {
         title="Paramètres du service"
         description="Réglez le code OTP, la durée de validité, les formats et la taille des pièces acceptées, le préfixe des références et la mention légale. Ces réglages sont stockés uniquement dans ce navigateur."
       >
-        <button
-          type="button"
-          onClick={() => setResetOpen(true)}
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-red-600 bg-[var(--surface)] px-5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
-        >
+        <button type="button" onClick={() => setResetOpen(true)} className={outlineDangerButtonClass}>
           <HugeiconsIcon icon={Refresh01Icon} className="size-4" />
           Réinitialiser les données
         </button>
@@ -151,16 +151,17 @@ export function AdminSettingsView() {
 
       <form onSubmit={(event) => void submit(event)} className="flex flex-col gap-5" noValidate>
         {formError ? (
-          <p
-            role="alert"
-            className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[13px] leading-relaxed font-medium text-red-800"
-          >
-            <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
-            {formError}
-          </p>
+          <div role="alert">
+            <InfoNote tone="danger">
+              <span className="flex items-start gap-2 font-medium">
+                <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+                {formError}
+              </span>
+            </InfoNote>
+          </div>
         ) : null}
 
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <div className="flex min-w-0 flex-col gap-5">
             <Panel className="p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
@@ -170,42 +171,49 @@ export function AdminSettingsView() {
               <p className="mt-0.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
                 Le code affiché sur la page de connexion citoyen est celui défini ici.
               </p>
-              <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="set-otp" className={labelClass}>Code OTP (6 chiffres)</label>
-                  <input
+                  <label htmlFor="set-otp" className="dec-label">Code OTP (6 chiffres)</label>
+                  <TextField
                     id="set-otp"
+                    name="set-otp"
                     type="text"
                     inputMode="numeric"
                     autoComplete="off"
+                    size="sm"
                     value={draft.demoOtpCode}
-                    onChange={(event) => patch('demoOtpCode', event.target.value.replace(/\D/g, '').slice(0, 6))}
+                    onValueChange={(value) => patch('demoOtpCode', value.replace(/\D/g, '').slice(0, 6))}
                     placeholder={DEMO_OTP_CODE}
                     aria-invalid={errors.demoOtpCode ? true : undefined}
-                    className={`${inputClass} font-mono tracking-[0.2em]`}
+                    clearLabel="Effacer le code OTP"
+                    inputClassName="font-mono tracking-[0.2em]"
+                    className="w-full"
                   />
                   {errors.demoOtpCode ? (
-                    <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.demoOtpCode}</p>
+                    <p className="dec-error">{errors.demoOtpCode}</p>
                   ) : (
-                    <p className="mt-1.5 px-1 text-[11.5px] text-[var(--muted)]">Valeur d’origine : {DEMO_OTP_CODE}</p>
+                    <p className="dec-help">Valeur d’origine : {DEMO_OTP_CODE}</p>
                   )}
                 </div>
                 <div>
-                  <label htmlFor="set-validity" className={labelClass}>Durée de validité du code (minutes)</label>
-                  <input
+                  <label htmlFor="set-validity" className="dec-label">Durée de validité du code (minutes)</label>
+                  <TextField
                     id="set-validity"
+                    name="set-validity"
                     type="number"
                     min={1}
                     max={30}
+                    size="sm"
                     value={draft.otpValidityMinutes}
-                    onChange={(event) => patch('otpValidityMinutes', event.target.value)}
+                    onValueChange={(value) => patch('otpValidityMinutes', value)}
                     aria-invalid={errors.otpValidityMinutes ? true : undefined}
-                    className={inputClass}
+                    clearable={false}
+                    className="w-full"
                   />
                   {errors.otpValidityMinutes ? (
-                    <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.otpValidityMinutes}</p>
+                    <p className="dec-error">{errors.otpValidityMinutes}</p>
                   ) : (
-                    <p className="mt-1.5 px-1 text-[11.5px] text-[var(--muted)]">Entre 1 et 30 minutes. Au-delà, le code expire.</p>
+                    <p className="dec-help">Entre 1 et 30 minutes. Au-delà, le code expire.</p>
                   )}
                 </div>
               </div>
@@ -217,51 +225,57 @@ export function AdminSettingsView() {
                 Ces règles s’appliquent aux nouvelles demandes et aux pièces ajoutées ou remplacées ensuite. Les pièces déjà
                 déposées restent consultables.
               </p>
-              <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="set-size" className={labelClass}>Taille maximale par fichier (Mo)</label>
-                  <input
+                  <label htmlFor="set-size" className="dec-label">Taille maximale par fichier (Mo)</label>
+                  <TextField
                     id="set-size"
+                    name="set-size"
                     type="number"
                     min={1}
                     max={20}
+                    size="sm"
                     value={draft.maxFileSizeMb}
-                    onChange={(event) => patch('maxFileSizeMb', event.target.value)}
+                    onValueChange={(value) => patch('maxFileSizeMb', value)}
                     aria-invalid={errors.maxFileSizeMb ? true : undefined}
-                    className={inputClass}
+                    clearable={false}
+                    className="w-full"
                   />
                   {errors.maxFileSizeMb ? (
-                    <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.maxFileSizeMb}</p>
+                    <p className="dec-error">{errors.maxFileSizeMb}</p>
                   ) : (
-                    <p className="mt-1.5 px-1 text-[11.5px] text-[var(--muted)]">Entre 1 et 20 Mo.</p>
+                    <p className="dec-help">Entre 1 et 20 Mo.</p>
                   )}
                 </div>
                 <div>
-                  <label htmlFor="set-prefix" className={labelClass}>Préfixe des références de demande</label>
-                  <input
+                  <label htmlFor="set-prefix" className="dec-label">Préfixe des références de demande</label>
+                  <TextField
                     id="set-prefix"
+                    name="set-prefix"
                     type="text"
+                    size="sm"
                     value={draft.referencePrefix}
-                    onChange={(event) => patch('referencePrefix', event.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6))}
+                    onValueChange={(value) => patch('referencePrefix', value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6))}
                     placeholder="DEC"
                     aria-invalid={errors.referencePrefix ? true : undefined}
-                    className={`${inputClass} font-mono tracking-[0.08em]`}
+                    clearLabel="Effacer le préfixe"
+                    inputClassName="font-mono tracking-[0.08em]"
+                    className="w-full"
                   />
                   {errors.referencePrefix ? (
-                    <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.referencePrefix}</p>
+                    <p className="dec-error">{errors.referencePrefix}</p>
                   ) : (
-                    <p className="mt-1.5 px-1 text-[11.5px] text-[var(--muted)]">
+                    <p className="dec-help">
                       2 à 6 lettres majuscules. Exemple : {draft.referencePrefix || 'DEC'}-2026-000042.
                     </p>
                   )}
                 </div>
                 <div className="sm:col-span-2">
-                  <p className={labelClass}>Extensions acceptées</p>
+                  <p className="dec-label">Extensions acceptées</p>
                   <div className="flex flex-wrap gap-x-6 gap-y-2.5 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
                     {ALLOWED_EXTENSIONS.map((extension) => (
                       <Checkbox
                         key={extension}
-                        color="#2563EB"
                         size="sm"
                         checked={draft.allowedExtensions.includes(extension)}
                         onChange={(checked) =>
@@ -276,27 +290,24 @@ export function AdminSettingsView() {
                       />
                     ))}
                   </div>
-                  {errors.allowedExtensions ? (
-                    <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.allowedExtensions}</p>
-                  ) : null}
+                  {errors.allowedExtensions ? <p className="dec-error">{errors.allowedExtensions}</p> : null}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="set-notice" className={labelClass}>Mention légale (PDF)</label>
+                  <label htmlFor="set-notice" className="dec-label">Mention légale (PDF)</label>
                   <textarea
                     id="set-notice"
+                    name="set-notice"
                     rows={2}
                     value={draft.demoNotice}
                     onChange={(event) => patch('demoNotice', event.target.value)}
                     placeholder="DOCUMENT DE DÉMONSTRATION - SANS VALEUR OFFICIELLE"
                     aria-invalid={errors.demoNotice ? true : undefined}
-                    className={areaClass}
+                    className="dec-field min-h-[5.5rem] resize-y leading-relaxed"
                   />
                   {errors.demoNotice ? (
-                    <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.demoNotice}</p>
+                    <p className="dec-error">{errors.demoNotice}</p>
                   ) : (
-                    <p className="mt-1.5 px-1 text-[11.5px] leading-relaxed text-[var(--muted)]">
-                      10 à 160 caractères. Cette mention figure sur les PDF générés.
-                    </p>
+                    <p className="dec-help">10 à 160 caractères. Cette mention figure sur les PDF générés.</p>
                   )}
                 </div>
               </div>
@@ -306,7 +317,7 @@ export function AdminSettingsView() {
               <p className="text-[12px] text-[var(--muted)]">
                 {dirty ? 'Des modifications ne sont pas encore enregistrées.' : 'Tous les paramètres affichés sont enregistrés.'}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={!dirty || saving}
@@ -315,7 +326,7 @@ export function AdminSettingsView() {
                     setErrors({})
                     setFormError('')
                   }}
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className={secondaryButtonClass}
                 >
                   Annuler les modifications
                 </button>
@@ -330,7 +341,7 @@ export function AdminSettingsView() {
           <aside className="flex min-w-0 flex-col gap-5">
             <Panel className="p-5 sm:p-6">
               <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Données locales</h2>
-              <dl className="mt-3 flex flex-col gap-2.5 text-[12.5px]">
+              <dl className="mt-4 flex flex-col gap-2.5 text-[12.5px]">
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-[var(--muted)]">Demandes enregistrées</dt>
                   <dd className="font-semibold tabular-nums">{state.requests.length}</dd>
@@ -349,7 +360,7 @@ export function AdminSettingsView() {
                 </div>
               </dl>
               {me ? (
-                <p className="mt-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
+                <p className="mt-4 text-[11.5px] leading-relaxed text-[var(--muted)]">
                   Session en cours : {me.firstName} {me.lastName}. La réinitialisation vous déconnectera.
                 </p>
               ) : null}
@@ -371,8 +382,8 @@ export function AdminSettingsView() {
           if (!open) setResetOpen(false)
         }}
       >
-        <DialogContent className="!w-[min(32rem,calc(100vw-2rem))]">
-          <span className="grid size-12 place-items-center rounded-2xl bg-red-500/15 text-red-600">
+        <DialogContent size="md">
+          <span className="grid size-12 place-items-center rounded-2xl bg-[var(--danger-soft)] text-[var(--danger-ink)]">
             <HugeiconsIcon icon={Delete02Icon} className="size-5" />
           </span>
           <DialogTitle>Réinitialiser toutes les données ?</DialogTitle>
@@ -385,11 +396,7 @@ export function AdminSettingsView() {
             <DialogClose type="button" variant="quiet" onClick={() => setResetOpen(false)}>
               Annuler
             </DialogClose>
-            <button
-              type="button"
-              onClick={confirmReset}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-red-700 bg-red-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:outline-none"
-            >
+            <button type="button" onClick={confirmReset} className={dangerButtonClass}>
               <HugeiconsIcon icon={Refresh01Icon} className="size-4" />
               Réinitialiser et me déconnecter
             </button>

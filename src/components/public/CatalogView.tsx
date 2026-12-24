@@ -8,7 +8,7 @@ import { useMemo, useState } from 'react'
 import { Tabs, type TabOption } from '@/components/controls'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
-import { EmptyState, InfoNote, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
+import { EmptyState, InfoNote, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass, textActionClass } from '@/components/layout/ui'
 import type { DocumentType } from '@/lib/decfast/types'
 
 type CategoryFilter = 'all' | DocumentType['category']
@@ -48,11 +48,10 @@ export function CatalogView() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Tabs
           aria-label="Filtrer les documents par catégorie"
-          size="lg"
           value={category}
           onValueChange={setCategory}
           options={options}
-          className="dec-tabs self-start"
+          size="lg"
         />
         <p className="text-[12.5px] text-[var(--muted)]">
           {filtered.length} document{filtered.length > 1 ? 's' : ''} affiché{filtered.length > 1 ? 's' : ''}
@@ -100,7 +99,7 @@ export function CatalogView() {
                   Voir les conditions
                   <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
                 </Link>
-                <Link href={`/documents/${type.code}`} className="rounded-full px-3 py-2 text-[13px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none">
+                <Link href={`/documents/${type.code}`} className={textActionClass}>
                   Détail du document
                 </Link>
               </div>

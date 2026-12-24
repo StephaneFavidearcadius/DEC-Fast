@@ -10,9 +10,21 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useMemo, useState } from 'react'
 
+import { Tabs, type TabOption } from '@/components/controls'
 import { Switch } from '@/components/controls/switch'
 import { toast } from '@/components/controls/toaster'
-import { PageLead, PageLoading, Panel, StatusPill, primaryButtonClass } from '@/components/layout/ui'
+import {
+  EmptyState,
+  InfoNote,
+  PageLead,
+  PageLoading,
+  Panel,
+  StatCard,
+  StatusPill,
+  primaryButtonClass,
+  secondaryButtonClass,
+  textActionClass,
+} from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { CategoryLabel, DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import type { DocumentType } from '@/lib/decfast/types'
@@ -73,55 +85,42 @@ export function AdminDocumentTypesView() {
         title="Types de documents"
         description="Activez ou désactivez un document, ajustez ses conditions, ses champs de formulaire et les pièces justificatives attendues. Les demandes déjà déposées conservent la configuration de leur dossier."
       >
-        <button type="button" onClick={openCreate} className={`${primaryButtonClass} h-11 px-5`}>
+        <button type="button" onClick={openCreate} className={primaryButtonClass}>
           <HugeiconsIcon icon={Add01Icon} className="size-4" />
           Nouveau type de document
         </button>
       </PageLead>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Panel className="p-4">
-          <p className="text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Types configurés</p>
-          <p className="mt-1 text-[26px] leading-none font-semibold tabular-nums">{state.documentTypes.length}</p>
-        </Panel>
-        <Panel className="p-4">
-          <p className="text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Actifs (visibles du public)</p>
-          <p className="mt-1 text-[26px] leading-none font-semibold tabular-nums text-[var(--brand-ink)]">{activeCount}</p>
-        </Panel>
-        <Panel className="p-4">
-          <p className="text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Inactifs (masqués)</p>
-          <p className="mt-1 text-[26px] leading-none font-semibold tabular-nums">{state.documentTypes.length - activeCount}</p>
-        </Panel>
+        <StatCard label="Types configurés" value={String(state.documentTypes.length)} />
+        <StatCard label="Actifs (visibles du public)" value={String(activeCount)} hint="Proposés dans le catalogue" />
+        <StatCard label="Inactifs (masqués)" value={String(state.documentTypes.length - activeCount)} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {(
-          [
-            { id: 'all', label: 'Tous' },
-            { id: 'active', label: 'Actifs' },
-            { id: 'inactive', label: 'Inactifs' },
-          ] as const
-        ).map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setFilter(item.id)}
-            aria-pressed={filter === item.id}
-            className={`inline-flex h-9 items-center rounded-full border px-4 text-[12.5px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
-              filter === item.id
-                ? 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand-ink)]'
-                : 'border-[var(--line-strong)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)]'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className="-mx-1 overflow-x-auto px-1 pb-1">
+        <Tabs
+          aria-label="Filtrer les types de documents"
+          options={
+            [
+              { value: 'all', label: 'Tous' },
+              { value: 'active', label: 'Actifs' },
+              { value: 'inactive', label: 'Inactifs' },
+            ] as const satisfies readonly TabOption<'all' | 'active' | 'inactive'>[]
+          }
+          value={filter}
+          onValueChange={(value) => setFilter(value ?? 'all')}
+        />
       </div>
 
       {types.length === 0 ? (
-        <Panel className="p-6">
-          <p className="text-center text-[13px] text-[var(--muted)]">Aucun type de document ne correspond à ce filtre.</p>
-        </Panel>
+        <EmptyState
+          title="Aucun type de document ne correspond à ce filtre"
+          description="Changez de filtre pour afficher les autres types de documents configurés."
+        >
+          <button type="button" onClick={() => setFilter('all')} className={secondaryButtonClass}>
+            Afficher tous les types
+          </button>
+        </EmptyState>
       ) : (
         <div className="grid gap-4 xl:grid-cols-2">
           {types.map((type) => {
@@ -151,11 +150,7 @@ export function AdminDocumentTypesView() {
                       </div>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openEdit(type)}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 text-[12.5px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-                  >
+                  <button type="button" onClick={() => openEdit(type)} className={`${secondaryButtonClass} dec-btn-sm`}>
                     <HugeiconsIcon icon={Edit02Icon} className="size-3.5" />
                     Modifier
                   </button>
@@ -164,21 +159,21 @@ export function AdminDocumentTypesView() {
                 <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--muted)]">{type.description}</p>
 
                 <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  <div className="rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-2.5">
+                  <div className="dec-metric">
                     <dt className="text-[10.5px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">Délai</dt>
                     <dd className="mt-0.5 text-[13px] font-semibold tabular-nums">{type.processingDays} jours</dd>
                   </div>
-                  <div className="rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-2.5">
+                  <div className="dec-metric">
                     <dt className="text-[10.5px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">Frais indicatifs</dt>
                     <dd className="mt-0.5 text-[13px] font-semibold tabular-nums">
                       {type.demoFee > 0 ? `${type.demoFee.toLocaleString('fr-FR')} FCFA` : 'Gratuits'}
                     </dd>
                   </div>
-                  <div className="rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-2.5">
+                  <div className="dec-metric">
                     <dt className="text-[10.5px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">Formulaire</dt>
                     <dd className="mt-0.5 text-[13px] font-semibold tabular-nums">{type.formFields.length} champs</dd>
                   </div>
-                  <div className="rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-2.5">
+                  <div className="dec-metric">
                     <dt className="text-[10.5px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">Pièces</dt>
                     <dd className="mt-0.5 text-[13px] font-semibold tabular-nums">
                       {requiredDocs} obligatoire{requiredDocs > 1 ? 's' : ''} / {type.requiredDocuments.length}
@@ -206,7 +201,6 @@ export function AdminDocumentTypesView() {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-3.5">
                   <div className="min-w-0">
                     <Switch
-                      color="#2563EB"
                       size="sm"
                       checked={type.isActive}
                       disabled={togglingId === type.id}
@@ -219,11 +213,7 @@ export function AdminDocumentTypesView() {
                       }
                     />
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openEdit(type)}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-                  >
+                  <button type="button" onClick={() => openEdit(type)} className={textActionClass}>
                     <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                     Configuration complète
                   </button>
@@ -234,16 +224,18 @@ export function AdminDocumentTypesView() {
         </div>
       )}
 
-      <Panel className="p-4 sm:p-5">
-        <p className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
-          <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
-          <span>
-            <span className="font-semibold text-[var(--ink)]">Effet de la désactivation :</span> un type inactif disparaît du
-            catalogue public et ne peut plus être choisi pour une nouvelle demande. Les demandes déjà déposées restent
-            traitées normalement avec le formulaire enregistré dans chaque dossier.
+      <Panel className="flex flex-col gap-3 p-4 sm:p-5">
+        <InfoNote>
+          <span className="flex items-start gap-2.5">
+            <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
+            <span>
+              <span className="font-semibold text-[var(--ink)]">Effet de la désactivation :</span> un type inactif disparaît du
+              catalogue public et ne peut plus être choisi pour une nouvelle demande. Les demandes déjà déposées restent
+              traitées normalement avec le formulaire enregistré dans chaque dossier.
+            </span>
           </span>
-        </p>
-        <p className="mt-2 flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
+        </InfoNote>
+        <p className="flex items-start gap-2.5 px-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
           <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
           <span>
             Chaque création, modification, activation ou désactivation est tracée dans le journal d’audit avec l’auteur et

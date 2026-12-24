@@ -22,17 +22,14 @@ import {
   DialogTitle,
 } from '@/components/controls/dialog'
 import { TextField } from '@/components/controls/text-field'
+import { SelectField } from '@/components/controls/select'
 import { toast } from '@/components/controls/toaster'
-import { PageLead, PageLoading, Panel, StatusPill, primaryButtonClass } from '@/components/layout/ui'
+import { InfoNote, PageLead, PageLoading, Panel, StatCard, StatusPill, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { formatDateTime, initialsOf } from '@/lib/decfast/format'
 import { ROLE_LABELS } from '@/lib/decfast/permissions'
 import type { StaffAccount } from '@/lib/decfast/types'
 import { staffAccountInputSchema, zodFieldErrors } from '@/lib/decfast/validation'
-
-const labelClass = 'mb-1.5 block px-1 text-[12px] font-semibold text-[var(--ink)]'
-const inputClass =
-  'h-10 w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
 
 const ROLE_OPTIONS = [
   { value: 'agent', label: 'Agent de traitement' },
@@ -174,25 +171,16 @@ export function AdminAgentsView() {
         title="Comptes agents et administrateurs"
         description="Créez des comptes agents ou administrateurs, ajustez leur rôle ou leur service et activez ou désactivez leur accès au back-office. Les mots de passe restent stockés localement dans ce navigateur."
       >
-        <button type="button" onClick={openCreate} className={`${primaryButtonClass} h-11 px-5`}>
+        <button type="button" onClick={openCreate} className={primaryButtonClass}>
           <HugeiconsIcon icon={Add01Icon} className="size-4" />
           Nouveau compte
         </button>
       </PageLead>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Panel className="p-4">
-          <p className="text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Comptes back-office</p>
-          <p className="mt-1 text-[26px] leading-none font-semibold tabular-nums">{staff.length}</p>
-        </Panel>
-        <Panel className="p-4">
-          <p className="text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Comptes actifs</p>
-          <p className="mt-1 text-[26px] leading-none font-semibold tabular-nums text-[var(--brand-ink)]">{activeCount}</p>
-        </Panel>
-        <Panel className="p-4">
-          <p className="text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Administrateurs</p>
-          <p className="mt-1 text-[26px] leading-none font-semibold tabular-nums">{adminCount}</p>
-        </Panel>
+        <StatCard label="Comptes back-office" value={String(staff.length)} />
+        <StatCard label="Comptes actifs" value={String(activeCount)} />
+        <StatCard label="Administrateurs" value={String(adminCount)} />
       </div>
 
       <div className="flex flex-col gap-3.5">
@@ -252,14 +240,13 @@ export function AdminAgentsView() {
                   <button
                     type="button"
                     onClick={() => openEdit(account)}
-                    className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 text-[12.5px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                    className={`${secondaryButtonClass} dec-btn-sm`}
                   >
                     <HugeiconsIcon icon={Edit02Icon} className="size-3.5" />
                     Modifier rôle et service
                   </button>
                   <div className="max-w-[290px]">
                     <Switch
-                      color="#2563EB"
                       size="sm"
                       checked={account.isActive}
                       disabled={isSelf || togglingId === account.id}
@@ -281,21 +268,24 @@ export function AdminAgentsView() {
         })}
       </div>
 
-      <Panel className="p-4 sm:p-5">
-        <p className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
-          <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
-          <span>
-            Un administrateur ne peut ni se désactiver ni retirer ses propres droits : il faut passer par un autre compte administrateur.
-          </span>
-        </p>
-        <p className="mt-2 flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
-          <HugeiconsIcon icon={Tick02Icon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
-          <span>
-            Toute création, modification de rôle, de service ou d’activation est tracée dans le journal d’audit avec
-            l’auteur et l’horodatage.
-          </span>
-        </p>
-      </Panel>
+        <Panel className="p-4 sm:p-5">
+          <InfoNote>
+            <span className="flex items-start gap-2.5">
+              <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
+              <span>
+                Un administrateur ne peut ni se désactiver ni retirer ses propres droits : il faut passer par un autre compte
+                administrateur.
+              </span>
+            </span>
+          </InfoNote>
+          <p className="mt-3 flex items-start gap-2.5 px-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
+            <HugeiconsIcon icon={Tick02Icon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
+            <span>
+              Toute création, modification de rôle, de service ou d’activation est tracée dans le journal d’audit avec
+              l’auteur et l’horodatage.
+            </span>
+          </p>
+        </Panel>
 
       <Dialog
         open={createOpen}
@@ -307,26 +297,24 @@ export function AdminAgentsView() {
           setCreateOpen(open)
         }}
       >
-        <DialogContent className="!w-[min(36rem,calc(100vw-2rem))] !overflow-y-auto">
+        <DialogContent size="lg">
           <DialogTitle>Créer un compte back-office</DialogTitle>
           <DialogDescription>
             Le compte est immédiatement actif et peut se connecter sur la page de connexion agent avec l’adresse et le mot
             de passe définis ci-dessous. Aucun e-mail réel n’est envoyé.
           </DialogDescription>
-          <form onSubmit={(event) => void submitCreate(event)} className="mt-3 flex flex-col gap-3.5" noValidate>
+          <form onSubmit={(event) => void submitCreate(event)} className="mt-4 flex flex-col gap-3.5" noValidate>
             {formError ? (
-              <p
-                role="alert"
-                className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800"
-              >
+              <p role="alert" className="flex items-start gap-2 rounded-2xl border border-[var(--danger-line)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-[var(--danger-ink)]">
                 <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                 {formError}
               </p>
             ) : null}
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="agent-first" className={labelClass}>Prénom</label>
+                <label htmlFor="agent-first" className="dec-label">Prénom</label>
                 <TextField
+                  id="agent-first"
                   name="agent-first"
                   type="text"
                   size="sm"
@@ -336,11 +324,12 @@ export function AdminAgentsView() {
                   clearLabel="Effacer le prénom"
                   className="w-full"
                 />
-                {errors.firstName ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.firstName}</p> : null}
+                {errors.firstName ? <p className="dec-error">{errors.firstName}</p> : null}
               </div>
               <div>
-                <label htmlFor="agent-last" className={labelClass}>Nom</label>
+                <label htmlFor="agent-last" className="dec-label">Nom</label>
                 <TextField
+                  id="agent-last"
                   name="agent-last"
                   type="text"
                   size="sm"
@@ -350,11 +339,12 @@ export function AdminAgentsView() {
                   clearLabel="Effacer le nom"
                   className="w-full"
                 />
-                {errors.lastName ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.lastName}</p> : null}
+                {errors.lastName ? <p className="dec-error">{errors.lastName}</p> : null}
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="agent-email" className={labelClass}>Adresse e-mail professionnelle</label>
+                <label htmlFor="agent-email" className="dec-label">Adresse e-mail professionnelle</label>
                 <TextField
+                  id="agent-email"
                   name="agent-email"
                   type="email"
                   size="sm"
@@ -364,41 +354,38 @@ export function AdminAgentsView() {
                   clearLabel="Effacer l’adresse"
                   className="w-full"
                 />
-                {errors.email ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.email}</p> : null}
+                {errors.email ? <p className="dec-error">{errors.email}</p> : null}
               </div>
               <div>
-                <label htmlFor="agent-password" className={labelClass}>Mot de passe (8 caractères minimum)</label>
-                <input
+                <label htmlFor="agent-password" className="dec-label">Mot de passe (8 caractères minimum)</label>
+                <TextField
                   id="agent-password"
                   name="agent-password"
                   type="text"
                   autoComplete="new-password"
+                  size="sm"
                   value={draft.password}
-                  onChange={(event) => patch('password', event.target.value)}
+                  onValueChange={(value) => patch('password', value)}
                   placeholder="Mot de passe"
-                  className={inputClass}
+                  clearLabel="Effacer le mot de passe"
+                  className="w-full"
                 />
-                {errors.password ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.password}</p> : null}
+                {errors.password ? <p className="dec-error">{errors.password}</p> : null}
               </div>
               <div>
-                <label htmlFor="agent-role" className={labelClass}>Rôle</label>
-                <select
-                  id="agent-role"
+                <SelectField
+                  label="Rôle"
+                  options={ROLE_OPTIONS}
                   value={draft.role}
-                  onChange={(event) => patch('role', event.target.value as 'agent' | 'admin')}
-                  className={inputClass}
-                >
-                  {ROLE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                {errors.role ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.role}</p> : null}
+                  onValueChange={(value) => patch('role', (value ?? 'agent') as 'agent' | 'admin')}
+                  className="w-full"
+                />
+                {errors.role ? <p className="dec-error">{errors.role}</p> : null}
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="agent-service" className={labelClass}>Service de rattachement</label>
+                <label htmlFor="agent-service" className="dec-label">Service de rattachement</label>
                 <TextField
+                  id="agent-service"
                   name="agent-service"
                   type="text"
                   size="sm"
@@ -408,22 +395,18 @@ export function AdminAgentsView() {
                   clearLabel="Effacer le service"
                   className="w-full"
                 />
-                {errors.service ? <p className="mt-1.5 px-1 text-[12px] font-medium text-red-700">{errors.service}</p> : null}
+                {errors.service ? <p className="dec-error">{errors.service}</p> : null}
               </div>
             </div>
-            <p className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-3.5 py-2.5 text-[12px] leading-relaxed text-[var(--muted)]">
+            <InfoNote>
               L’administrateur accède à tout le back-office. L’agent traite les demandes, vérifie les pièces et commente,
               sans accès aux comptes, aux paramètres ni au journal d’audit.
-            </p>
+            </InfoNote>
             <DialogFooter stack={false} className="mt-1">
               <DialogClose type="button" variant="quiet">
                 Annuler
               </DialogClose>
-              <button
-                type="submit"
-                disabled={creating}
-                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--brand)] bg-[var(--brand)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-deep)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-              >
+              <button type="submit" disabled={creating} className={primaryButtonClass}>
                 {creating ? 'Création' : 'Créer le compte'}
               </button>
             </DialogFooter>
@@ -437,7 +420,7 @@ export function AdminAgentsView() {
           if (!open && !editBusy) setEditing(null)
         }}
       >
-        <DialogContent className="!w-[min(32rem,calc(100vw-2rem))]">
+        <DialogContent size="md">
           <DialogTitle>Modifier le compte agent</DialogTitle>
           <DialogDescription>
             {editing
@@ -445,25 +428,18 @@ export function AdminAgentsView() {
               : ''}
             . Le rôle détermine les permissions effectives dans le back-office.
           </DialogDescription>
-          <div className="mt-3 flex flex-col gap-3.5">
+          <div className="mt-4 flex flex-col gap-3.5">
+            <SelectField
+              label="Rôle"
+              options={ROLE_OPTIONS}
+              value={editRole}
+              onValueChange={(value) => setEditRole((value ?? 'agent') as 'agent' | 'admin')}
+              className="w-full"
+            />
             <div>
-              <label htmlFor="agent-edit-role" className={labelClass}>Rôle</label>
-              <select
-                id="agent-edit-role"
-                value={editRole}
-                onChange={(event) => setEditRole(event.target.value as 'agent' | 'admin')}
-                className={inputClass}
-              >
-                {ROLE_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="agent-edit-service" className={labelClass}>Service de rattachement</label>
+              <label htmlFor="agent-edit-service" className="dec-label">Service de rattachement</label>
               <TextField
+                id="agent-edit-service"
                 name="agent-edit-service"
                 type="text"
                 size="sm"
@@ -478,15 +454,12 @@ export function AdminAgentsView() {
               />
             </div>
             {editing?.id === session.userId ? (
-              <p className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-3.5 py-2.5 text-[12px] leading-relaxed text-[var(--muted)]">
+              <InfoNote>
                 Vous modifiez votre propre compte : le rôle administrateur ne peut pas être retiré.
-              </p>
+              </InfoNote>
             ) : null}
             {editError ? (
-              <p
-                role="alert"
-                className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800"
-              >
+              <p role="alert" className="flex items-start gap-2 rounded-2xl border border-[var(--danger-line)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-[var(--danger-ink)]">
                 <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                 {editError}
               </p>
@@ -500,7 +473,7 @@ export function AdminAgentsView() {
               type="button"
               disabled={editBusy}
               onClick={() => void submitEdit()}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--brand)] bg-[var(--brand)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-deep)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              className={primaryButtonClass}
             >
               <HugeiconsIcon icon={UserGroupIcon} className="size-4" />
               {editBusy ? 'Enregistrement' : 'Enregistrer les modifications'}

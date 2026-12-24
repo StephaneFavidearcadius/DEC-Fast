@@ -64,13 +64,13 @@ export const toast: ToastFn = Object.assign(
 export type ToasterProps = {
   side?: 'top' | 'bottom'
   align?: 'start' | 'center' | 'end'
- 'aria-label'?: string
+  'aria-label'?: string
 }
 
 const TONE_BAR: Record<ToastTone, string> = {
-  default: 'bg-[#2563eb]',
-  success: 'bg-[#2563eb]',
-  error: 'bg-red-600',
+  default: 'bg-[var(--brand)]',
+  success: 'bg-[var(--brand)]',
+  error: 'bg-[var(--danger)]',
 }
 
 export function Toaster({ side = 'bottom', align = 'end', 'aria-label': ariaLabel = 'Notifications' }: ToasterProps) {
@@ -99,7 +99,7 @@ export function Toaster({ side = 'bottom', align = 'end', 'aria-label': ariaLabe
         <div
           key={item.id}
           role="status"
-          className="pointer-events-auto flex w-[min(22rem,calc(100vw-2rem))] items-start gap-3 overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-white p-3.5 text-[var(--ink)] shadow-[0_16px_40px_rgba(11,15,25,0.14)]"
+          className="pointer-events-auto flex w-[min(22rem,calc(100vw-2rem))] items-start gap-3 overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-3.5 text-[var(--ink)] shadow-[var(--popover-shadow)]"
         >
           <span aria-hidden className={`mt-0.5 h-8 w-1 shrink-0 rounded-full ${TONE_BAR[item.tone]}`} />
           <div className="min-w-0 flex-1">
@@ -110,7 +110,7 @@ export function Toaster({ side = 'bottom', align = 'end', 'aria-label': ariaLabe
             type="button"
             onClick={() => dismiss(item.id)}
             aria-label="Fermer la notification"
-            className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+            className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
           >
             <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" aria-hidden>
               <path d="M7 7l10 10M17 7 7 17" />

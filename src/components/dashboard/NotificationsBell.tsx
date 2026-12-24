@@ -160,7 +160,7 @@ export function NotificationsBell() {
           {isCitizen ? (
             <PopoverClose
               onClick={() => router.push('/citoyen/notifications')}
-              className="!text-[12.5px] !font-semibold !text-[var(--brand-ink)]"
+              className="dec-btn-sm"
             >
               Tout voir
             </PopoverClose>
@@ -172,7 +172,7 @@ export function NotificationsBell() {
               variant="solid"
               disabled={markingAll}
               onClick={() => void markAll()}
-              className="!bg-[#2563eb] !text-[12.5px] !text-white hover:!bg-[#1d4ed8]"
+              className="dec-btn-sm"
             >
               {markingAll ? 'Mise à jour…' : 'Tout marquer comme lu'}
             </PopoverClose>

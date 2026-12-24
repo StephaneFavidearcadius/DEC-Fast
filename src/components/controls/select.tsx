@@ -32,7 +32,7 @@ export function SelectField({
 
   return (
     <div className={`min-w-0 ${className}`}>
-      <label htmlFor={id} className="mb-1.5 block px-1 text-[12px] font-semibold text-[var(--ink)]">
+      <label htmlFor={id} className="dec-label">
         {label}
       </label>
       <select
@@ -45,9 +45,7 @@ export function SelectField({
           const next = event.target.value
           onValueChange?.(next === '' && placeholder ? null : next)
         }}
-        className={`h-10 w-full rounded-xl border border-[var(--line-strong)] bg-white px-3 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[color-mix(in_srgb,var(--ink)_28%,transparent)] focus-visible:border-[#2563eb] focus-visible:ring-2 focus-visible:ring-[#2563eb]/20 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-55 ${
-          current === '' && placeholder ? 'text-[var(--faint)]' : ''
-        }`}
+        className={`dec-field dec-select font-medium ${current === '' && placeholder ? 'text-[var(--faint)]' : ''}`}
       >
         {placeholder ? (
           <option value="" disabled>

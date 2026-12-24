@@ -35,8 +35,14 @@ import {
 import { ActionButton } from '@/components/controls'
 import { toast } from '@/components/controls/toaster'
 import {
+  backLinkClass,
+  dangerButtonClass,
   EmptyState,
+  errorTextClass,
+  fieldLabelClass,
+  helperTextClass,
   InfoNote,
+  outlineDangerButtonClass,
   PageLoading,
   Panel,
   StatusPill,
@@ -69,28 +75,24 @@ import {
 const ACTION_BUTTON: Record<WorkflowActionDef['tone'], string> = {
   primary: primaryButtonClass,
   neutral: secondaryButtonClass,
-  danger:
-    'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-red-600 bg-[var(--surface)] px-5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50',
+  danger: outlineDangerButtonClass,
 }
 
 const DOCUMENT_REVIEW_ACTIONS: { status: RequestDocumentStatus; label: string; className: string }[] = [
   {
     status: 'verified',
     label: 'Marquer vérifiée',
-    className:
-      'border border-[var(--brand)] bg-[var(--brand)] text-white hover:bg-[var(--brand-deep)] focus-visible:ring-[var(--brand)]',
+    className: 'dec-btn-primary',
   },
   {
     status: 'to_replace',
     label: 'À remplacer',
-    className:
-      'border border-amber-500/50 bg-[var(--surface)] text-amber-800 hover:bg-amber-500/10 focus-visible:ring-amber-500',
+    className: 'dec-btn-outline-warning',
   },
   {
     status: 'non_compliant',
     label: 'Non conforme',
-    className:
-      'border border-red-500/50 bg-[var(--surface)] text-red-700 hover:bg-red-500/10 focus-visible:ring-red-500',
+    className: 'dec-btn-outline-danger',
   },
 ]
 
@@ -283,10 +285,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/admin/demandes"
-          className="inline-flex items-center gap-1.5 rounded-full text-[13px] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-        >
+        <Link href="/admin/demandes" className={backLinkClass}>
           <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
           File de traitement
         </Link>
@@ -312,7 +311,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 <button
                   type="button"
                   onClick={() => void copyReference(request.reference, 'Référence de demande')}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                  className="dec-ref-pill"
                   title="Copier la référence de demande"
                 >
                   <span className="font-mono tabular-nums">{request.reference}</span>
@@ -339,7 +338,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
       </Panel>
 
       {request.status === 'additional_info_required' ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900">
+        <div className="dec-alert dec-alert-warning">
           <HugeiconsIcon icon={Clock01Icon} className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Complément demandé au citoyen : le dossier est suspendu en attente de sa réponse.</p>
@@ -351,7 +350,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
       ) : null}
 
       {flaggedDocuments.length > 0 && request.status !== 'rejected' && request.status !== 'completed' ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3.5 text-[13px] leading-relaxed text-amber-900">
+        <div className="dec-alert dec-alert-warning">
           <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">
@@ -365,7 +364,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
         </div>
       ) : null}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.75fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.75fr)]">
         <div className="flex min-w-0 flex-col gap-5">
           <Panel className="p-5 sm:p-6">
             <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Informations transmises par le citoyen</h2>
@@ -427,7 +426,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
                     {canVerifyDocs ? (
                       <div className="mt-3">
-                        <label htmlFor={`review-note-${document.id}`} className="mb-1.5 block text-[12px] font-semibold text-[var(--ink)]">
+                        <label htmlFor={`review-note-${document.id}`} className={fieldLabelClass}>
                           Observation sur cette pièce (facultative)
                         </label>
                         <textarea
@@ -436,7 +435,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                           value={noteValue}
                           onChange={(event) => setDocNotes((current) => ({ ...current, [document.id]: event.target.value }))}
                           placeholder="Ex. : document lisible et cohérent avec la demande."
-                          className="w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                          className="dec-field min-h-[4rem] resize-y leading-relaxed"
                         />
                         <div className="mt-2 flex flex-wrap gap-2">
                           {DOCUMENT_REVIEW_ACTIONS.map((item) => {
@@ -448,7 +447,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                                 type="button"
                                 disabled={docBusy !== null || current}
                                 onClick={() => void reviewDocument(document, item.status)}
-                                className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--soft)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-55 ${item.className}`}
+                                className={`dec-btn dec-btn-sm ${item.className}`}
                               >
                                 {busy ? 'Enregistrement…' : current ? `${item.label} (actuel)` : item.label}
                               </button>
@@ -511,7 +510,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
             {canComment ? (
               <form onSubmit={(event) => void submitComment(event)} className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
-                <label htmlFor="staff-comment" className="mb-2 block text-[12.5px] font-semibold text-[var(--ink)]">
+                <label htmlFor="staff-comment" className={fieldLabelClass}>
                   Ajouter un commentaire
                 </label>
                 <textarea
@@ -523,10 +522,10 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     if (commentError) setCommentError('')
                   }}
                   placeholder="Observation, demande de précision ou note de suivi interne."
-                  className="w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                  className="dec-field min-h-[5.5rem] resize-y leading-relaxed"
                 />
                 {commentError ? (
-                  <p role="alert" className="mt-2 text-[12px] font-medium text-red-700">
+                  <p role="alert" className={errorTextClass}>
                     {commentError}
                   </p>
                 ) : null}
@@ -535,7 +534,6 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     <p className="mb-1.5 text-[11px] font-semibold tracking-[0.1em] text-[var(--muted)] uppercase">Visibilité</p>
                     <div className="overflow-x-auto pb-1">
                       <Tabs
-                        className="dec-tabs"
                         size="sm"
                         aria-label="Visibilité du commentaire"
                         options={visibilityOptions}
@@ -661,7 +659,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                         onClick={() => void copyReference(issued.verificationToken, 'Jeton de vérification')}
                         aria-label="Copier le jeton de vérification"
                         title="Copier le jeton"
-                        className="grid size-8 shrink-0 place-items-center rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                        className="dec-btn dec-btn-secondary dec-btn-icon dec-btn-icon-sm"
                       >
                         <HugeiconsIcon icon={Copy01Icon} className="size-3.5" />
                       </button>
@@ -670,13 +668,15 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 </div>
 
                 {issued.revokedAt ? (
-                  <div className="mt-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-[12.5px] leading-relaxed text-red-900">
-                    <p className="flex items-center gap-2 font-semibold">
-                      <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
-                      Document révoqué le {formatDateTime(issued.revokedAt)}
-                    </p>
-                    <p className="mt-1.5">Motif : {issued.revocationReason ?? 'non précisé'}.</p>
-                    <p className="mt-1.5 opacity-80">Le téléchargement est désactivé et la vérification publique indique « révoqué ».</p>
+                  <div className="dec-alert dec-alert-danger mt-3">
+                    <div>
+                      <p className="flex items-center gap-2 font-semibold">
+                        <HugeiconsIcon icon={Cancel01Icon} className="size-4 shrink-0" />
+                        Document révoqué le {formatDateTime(issued.revokedAt)}
+                      </p>
+                      <p className="mt-1.5">Motif : {issued.revocationReason ?? 'non précisé'}.</p>
+                      <p className="mt-1.5 opacity-80">Le téléchargement est désactivé et la vérification publique indique « révoqué ».</p>
+                    </div>
                   </div>
                 ) : (
                   <div className="mt-3 flex flex-col gap-2">
@@ -779,7 +779,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
         <DialogContent>
           {actionDef ? (
             <>
-              <DialogIcon className={actionDef.tone === 'danger' ? 'bg-red-500/15 text-red-600' : 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'}>
+              <DialogIcon className={actionDef.tone === 'danger' ? 'bg-[var(--danger-soft)] text-[var(--danger-ink)]' : 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'}>
                 <HugeiconsIcon icon={actionDef.tone === 'danger' ? AlertCircleIcon : ShieldCheckIcon} />
               </DialogIcon>
               <DialogTitle>{actionDef.label}</DialogTitle>
@@ -788,7 +788,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
               </DialogDescription>
               <div className="mt-2 flex flex-col gap-3">
                 <div>
-                  <label htmlFor="action-comment" className="mb-1.5 block px-1 text-[12.5px] font-semibold text-[var(--ink)]">
+                  <label htmlFor="action-comment" className={fieldLabelClass}>
                     {actionDef.commentLabel ?? 'Commentaire'}
                     {actionDef.requiresComment ? (
                       <span className="ml-1 text-[var(--brand-ink)]">*</span>
@@ -807,9 +807,9 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     }}
                     placeholder={actionDef.commentPlaceholder}
                     aria-invalid={actionError ? true : undefined}
-                    className="w-full rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                    className="dec-field min-h-[6rem] resize-y leading-relaxed"
                   />
-                  <p className="mt-1.5 px-1 text-[11.5px] leading-relaxed text-[var(--muted)]">
+                  <p className={helperTextClass}>
                     {actionDef.requiresComment
                       ? 'Ce motif est obligatoire : il est transmis au citoyen dans le dossier et sa notification.'
                       : actionComment.trim()
@@ -825,7 +825,6 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     </p>
                     <div className="overflow-x-auto pb-1">
                       <Tabs
-                        className="dec-tabs"
                         size="sm"
                         aria-label="Visibilité du commentaire de transition"
                         options={visibilityOptions}
@@ -837,10 +836,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 ) : null}
 
                 {actionError ? (
-                  <p
-                    role="alert"
-                    className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-red-800"
-                  >
+                  <p role="alert" className="dec-alert dec-alert-danger font-medium">
                     <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                     {actionError}
                   </p>
@@ -853,7 +849,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 <ActionButton
                   type="button"
                   size="md"
-                  className={`dec-action ${actionDef.tone === 'danger' ? '!bg-red-600 !border-red-700 hover:!bg-red-700' : ''}`}
+                  variant={actionDef.tone === 'danger' ? 'danger' : 'primary'}
                   pendingLabel="Enregistrement"
                   successLabel="Action enregistrée"
                   errorLabel="Action refusée"
@@ -875,7 +871,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
         }}
       >
         <DialogContent>
-          <DialogIcon className="bg-red-500/15 text-red-600">
+          <DialogIcon className="bg-[var(--danger-soft)] text-[var(--danger-ink)]">
             <HugeiconsIcon icon={SecurityCheckIcon} />
           </DialogIcon>
           <DialogTitle>Révoquer le document</DialogTitle>
@@ -884,7 +880,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             indiquera « révoqué ». Le dossier et son historique restent conservés.
           </DialogDescription>
           <div className="mt-2">
-            <label htmlFor="revoke-reason" className="mb-1.5 block px-1 text-[12.5px] font-semibold text-[var(--ink)]">
+            <label htmlFor="revoke-reason" className={fieldLabelClass}>
               Motif de la révocation <span className="text-[var(--brand-ink)]">*</span>
             </label>
             <textarea
@@ -896,10 +892,11 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 if (revokeError) setRevokeError('')
               }}
               placeholder="Ex. : erreur constatée dans les informations du document."
-              className="w-full rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--ink)] placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              aria-invalid={revokeError ? true : undefined}
+              className="dec-field min-h-[5.5rem] resize-y leading-relaxed"
             />
             {revokeError ? (
-              <p role="alert" className="mt-2 text-[12px] font-medium text-red-700">
+              <p role="alert" className={errorTextClass}>
                 {revokeError}
               </p>
             ) : null}
@@ -919,7 +916,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
               type="button"
               onClick={() => void confirmRevoke()}
               disabled={revokeBusy || revokeReason.trim().length < 4}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-red-700 bg-red-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              className={dangerButtonClass}
             >
               {revokeBusy ? 'Révocation en cours' : 'Confirmer la révocation'}
             </button>

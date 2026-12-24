@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import { TextField } from '@/components/controls/text-field'
 import { SelectField, type SelectFieldOption } from '@/components/controls/select'
-import { EmptyState, PageLead, PageLoading, Panel, StatusPill, secondaryButtonClass } from '@/components/layout/ui'
+import { EmptyState, PageLead, PageLoading, Panel, StatusPill, linkClass, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { formatDateTime, timeAgo } from '@/lib/decfast/format'
 import { ROLE_LABELS } from '@/lib/decfast/permissions'
@@ -142,17 +142,23 @@ export function AdminAuditView() {
 
       <Panel className="p-4 sm:p-5">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_260px_260px] lg:items-end">
-          <TextField
-            name="search-audit"
-            type="search"
-            size="sm"
-            placeholder="Acteur, action, ressource ou détail"
-            value={query}
-            onValueChange={setQuery}
-            start={<HugeiconsIcon icon={Search01Icon} />}
-            clearLabel="Effacer la recherche"
-            className="w-full"
-          />
+          <div className="min-w-0">
+            <label htmlFor="search-audit" className="dec-label">
+              Recherche
+            </label>
+            <TextField
+              id="search-audit"
+              name="search-audit"
+              type="search"
+              size="sm"
+              placeholder="Acteur, action, ressource ou détail"
+              value={query}
+              onValueChange={setQuery}
+              start={<HugeiconsIcon icon={Search01Icon} />}
+              clearLabel="Effacer la recherche"
+              className="w-full"
+            />
+          </div>
           <SelectField
             label="Type de ressource"
             options={resourceOptions}
@@ -177,7 +183,7 @@ export function AdminAuditView() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-[12.5px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              className={linkClass}
             >
               Réinitialiser les filtres
             </button>
@@ -209,7 +215,7 @@ export function AdminAuditView() {
         <>
           <Panel className="min-w-0 overflow-hidden">
             <div className="dec-table-scroll">
-              <table className="w-full min-w-[940px] border-collapse text-left">
+              <table className="dec-table min-w-[940px]">
                 <thead className="bg-[var(--soft)] text-[11px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                   <tr>
                     <th className="px-5 py-3">Horodatage</th>
@@ -265,7 +271,7 @@ export function AdminAuditView() {
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((current) => Math.max(1, current - 1))}
-                  className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}
+                  className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Précédent
                 </button>
@@ -273,7 +279,7 @@ export function AdminAuditView() {
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
-                  className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}
+                  className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Suivant
                 </button>

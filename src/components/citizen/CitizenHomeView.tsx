@@ -39,7 +39,7 @@ export function CitizenHomeView() {
         title={`Bonjour ${account?.firstName ?? ''}, où en sont vos démarches ?`}
         description="Retrouvez vos demandes de documents, les compléments éventuels à fournir et les PDF disponibles au téléchargement."
       >
-        <Link href="/citoyen/demandes/nouvelle" className={`${primaryButtonClass} h-11 px-5`}>
+        <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
           <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
           Nouvelle demande
         </Link>
@@ -76,14 +76,14 @@ export function CitizenHomeView() {
         />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
         <Panel className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-[19px] font-semibold tracking-[-0.02em]">Demandes récentes</h2>
               <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">Les trois dossiers les plus récemment mis à jour.</p>
             </div>
-            <Link href="/citoyen/demandes" className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}>
+            <Link href="/citoyen/demandes" className={`${secondaryButtonClass} dec-btn-sm`}>
               Tout voir
             </Link>
           </div>

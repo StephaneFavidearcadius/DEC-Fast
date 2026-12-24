@@ -40,7 +40,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Toutes
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">{notifications.length}</span>
+          <span className="rounded-full bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">{notifications.length}</span>
         </span>
       ),
     },
@@ -49,7 +49,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Non lues
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">{unreadCount}</span>
+          <span className="rounded-full bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">{unreadCount}</span>
         </span>
       ),
     },
@@ -58,7 +58,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Liées à une demande
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">
+          <span className="rounded-full bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">
             {notifications.filter((item) => item.requestId).length}
           </span>
         </span>
@@ -105,7 +105,6 @@ export function CitizenNotificationsView() {
       <Panel className="p-4 sm:p-5">
         <div className="-mx-1 overflow-x-auto px-1 pb-1">
           <Tabs
-            className="dec-tabs"
             aria-label="Filtrer les notifications"
             options={options}
             value={filter}
@@ -172,7 +171,7 @@ export function CitizenNotificationsView() {
                         type="button"
                         disabled={busyId === notification.id}
                         onClick={() => void openNotification(notification)}
-                        className={`${primaryButtonClass} h-9 px-4 text-[13px]`}
+                        className={`${primaryButtonClass} dec-btn-sm`}
                       >
                         Ouvrir le dossier
                       </button>
@@ -185,7 +184,7 @@ export function CitizenNotificationsView() {
                           setBusyId(notification.id)
                           void markNotificationRead(notification.id).then(() => setBusyId(null))
                         }}
-                        className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}
+                        className={`${secondaryButtonClass} dec-btn-sm`}
                       >
                         <HugeiconsIcon icon={Notification01Icon} className="size-3.5" />
                         Marquer comme lue

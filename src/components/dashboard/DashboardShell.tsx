@@ -355,7 +355,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
             type="button"
             aria-label="Fermer la navigation"
             onClick={closeMobile}
-            className="absolute inset-0 cursor-default bg-black/45"
+            className="absolute inset-0 cursor-default bg-[var(--overlay)]"
           />
           <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-[var(--line)] bg-[var(--sidebar)] p-4 py-5 text-[var(--ink)] shadow-2xl">
             <SidebarBody

@@ -11,8 +11,9 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
 import { TextField } from '@/components/controls/text-field'
+import { SelectField } from '@/components/controls/select'
 import { Tabs, type TabOption } from '@/components/controls'
-import { EmptyState, PageLead, PageLoading, Panel, primaryButtonClass } from '@/components/layout/ui'
+import { EmptyState, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import { RequestStatusPill } from '@/components/shared/request-parts'
@@ -68,7 +69,7 @@ export function CitizenRequestsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           {FILTERS[id].label}
-          <span className="rounded-full bg-black/5 px-1.5 text-[11px] font-semibold tabular-nums">{count}</span>
+          <span className="rounded-full bg-[var(--soft-strong)] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">{count}</span>
         </span>
       ),
     }
@@ -81,7 +82,7 @@ export function CitizenRequestsView() {
         title="Mes demandes de documents"
         description="Chaque demande dispose de sa référence, de son historique et des pièces transmises. Filtrez par statut ou recherchez par référence ou type de document."
       >
-        <Link href="/citoyen/demandes/nouvelle" className={`${primaryButtonClass} h-11 px-5`}>
+        <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
           <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
           Nouvelle demande
         </Link>
@@ -91,7 +92,6 @@ export function CitizenRequestsView() {
         <div className="flex flex-col gap-3">
           <div className="-mx-1 overflow-x-auto px-1 pb-1">
             <Tabs
-              className="dec-tabs"
               aria-label="Filtrer les demandes par statut"
               options={options}
               value={filter}
@@ -112,20 +112,18 @@ export function CitizenRequestsView() {
                 className="w-full"
               />
             </div>
-            <div className="flex items-center gap-2">
-              <label htmlFor="sort-requests" className="text-[12px] font-semibold text-[var(--muted)]">
-                Trier par
-              </label>
-              <select
-                id="sort-requests"
+            <div className="w-full sm:w-[220px]">
+              <SelectField
+                label="Trier par"
+                options={[
+                  { value: 'recent', label: 'Mise à jour récente' },
+                  { value: 'oldest', label: 'Plus ancienne' },
+                  { value: 'status', label: 'Statut' },
+                ]}
                 value={sort}
-                onChange={(event) => setSort(event.target.value as typeof sort)}
-                className="h-10 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-              >
-                <option value="recent">Mise à jour récente</option>
-                <option value="oldest">Plus ancienne</option>
-                <option value="status">Statut</option>
-              </select>
+                onValueChange={(value) => setSort((value ?? 'recent') as typeof sort)}
+                className="w-full"
+              />
             </div>
           </div>
         </div>
@@ -157,7 +155,7 @@ export function CitizenRequestsView() {
                 setFilter('all')
                 setQuery('')
               }}
-              className="inline-flex h-10 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              className={secondaryButtonClass}
             >
               Réinitialiser les filtres
             </button>
@@ -186,7 +184,7 @@ export function CitizenRequestsView() {
                       {request.documents.length} pièce{request.documents.length > 1 ? 's' : ''} · mise à jour {timeAgo(request.updatedAt)}
                     </span>
                     {request.status === 'additional_info_required' ? (
-                      <span className="mt-1.5 block text-[12px] font-medium text-amber-800">
+                      <span className="mt-1.5 block text-[12px] font-medium text-[var(--warning-ink)]">
                         Un complément est attendu : ouvrez le dossier pour transmettre une pièce ou consulter le motif.
                       </span>
                     ) : null}

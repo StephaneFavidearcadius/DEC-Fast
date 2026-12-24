@@ -10,7 +10,7 @@ export type TextFieldErrorProps = {
 
 export function TextFieldError({ match, children }: TextFieldErrorProps) {
   return (
-    <FieldError match={match} className="mt-2 px-1 text-[12px] font-medium text-red-700">
+    <FieldError match={match} className="dec-error">
       {children}
     </FieldError>
   )
@@ -32,9 +32,9 @@ export type TextFieldProps = {
 } & Omit<ComponentProps<'input'>, 'className' | 'size' | 'value' | 'defaultValue'>
 
 const HEIGHTS: Record<TextFieldSize, string> = {
-  sm: 'h-8 px-3 text-[16px] sm:text-[13px] [&_svg]:size-3.5',
-  md: 'h-10 px-4 text-[16px] sm:text-sm [&_svg]:size-4',
-  lg: 'h-12 px-[18px] text-[16px] [&_svg]:size-[18px]',
+  sm: 'h-10 px-3 text-[16px] sm:text-[13px] [&_svg]:size-4',
+  md: 'h-10 px-3.5 text-[16px] sm:text-[13.5px] [&_svg]:size-4',
+  lg: 'h-12 px-4 text-[16px] sm:text-[15px] [&_svg]:size-[18px]',
 }
 
 const Cross = () => (
@@ -81,11 +81,13 @@ export function TextField({
 
   return (
     <div
-      className={`group relative inline-flex min-w-0 items-center gap-2 rounded-full border bg-white text-[var(--ink)] shadow-[0_1px_2px_rgba(11,15,25,0.04)] transition-colors focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/20 ${
-        invalid ? 'border-red-500/60' : 'border-[var(--line-strong)] hover:border-[color-mix(in_srgb,var(--ink)_28%,transparent)]'
+      className={`group relative inline-flex min-w-0 items-center gap-2 rounded-xl border bg-[var(--surface)] text-[var(--ink)] transition-colors focus-within:border-[var(--brand)] focus-within:ring-[3px] focus-within:ring-[var(--brand-soft)] ${
+        invalid
+          ? 'border-[var(--danger)]'
+          : 'border-[var(--line-strong)] hover:border-[color-mix(in_srgb,var(--ink)_28%,transparent)]'
       } ${HEIGHTS[size]} ${className}`}
     >
-      {start ? <span className="flex shrink-0 items-center opacity-60 select-none">{start}</span> : null}
+      {start ? <span className="flex shrink-0 items-center text-[var(--muted)] select-none">{start}</span> : null}
       <input
         {...rest}
         ref={inputRef}
@@ -96,13 +98,13 @@ export function TextField({
         onChange={handleChange}
         className={`h-full min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:font-normal placeholder:text-[var(--faint)] disabled:cursor-not-allowed ${inputClassName}`}
       />
-      {end ? <span className="flex shrink-0 items-center opacity-70 select-none">{end}</span> : null}
+      {end ? <span className="flex shrink-0 items-center text-[var(--muted)] select-none">{end}</span> : null}
       {showClear ? (
         <button
           type="button"
           onClick={clear}
           aria-label={clearLabel}
-          className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] [&_svg]:size-3.5"
+          className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-3.5"
         >
           <Cross />
         </button>

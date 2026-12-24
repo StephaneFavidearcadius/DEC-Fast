@@ -106,18 +106,24 @@ export function AdminRequestsView() {
       />
 
       <Panel className="p-4 sm:p-5">
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_240px_240px_170px] xl:items-end">
-          <TextField
-            name="search-admin-requests"
-            type="search"
-            size="sm"
-            placeholder="Référence, citoyen, NPI ou document"
-            value={query}
-            onValueChange={setQuery}
-            start={<HugeiconsIcon icon={Search01Icon} />}
-            clearLabel="Effacer la recherche"
-            className="w-full"
-          />
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_240px_240px_180px] xl:items-end">
+          <div className="min-w-0">
+            <label htmlFor="search-admin-requests" className="dec-label">
+              Recherche
+            </label>
+            <TextField
+              id="search-admin-requests"
+              name="search-admin-requests"
+              type="search"
+              size="sm"
+              placeholder="Référence, citoyen, NPI ou document"
+              value={query}
+              onValueChange={setQuery}
+              start={<HugeiconsIcon icon={Search01Icon} />}
+              clearLabel="Effacer la recherche"
+              className="w-full"
+            />
+          </div>
           <SelectField
             label="Statut"
             options={statusOptions}
@@ -132,21 +138,17 @@ export function AdminRequestsView() {
             onValueChange={(value) => setTypeId(value ?? 'all')}
             className="w-full"
           />
-          <div>
-            <label htmlFor="sort-admin-requests" className="mb-2 block px-1 text-[10.5px] font-semibold tracking-[0.12em] text-[var(--muted)] uppercase">
-              Trier par
-            </label>
-            <select
-              id="sort-admin-requests"
-              value={sort}
-              onChange={(event) => setSort(event.target.value as typeof sort)}
-              className="h-10 w-full rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-            >
-              <option value="recent">Mise à jour récente</option>
-              <option value="oldest">Plus ancienne</option>
-              <option value="status">Statut</option>
-            </select>
-          </div>
+          <SelectField
+            label="Tri"
+            options={[
+              { value: 'recent', label: 'Mise à jour récente' },
+              { value: 'oldest', label: 'Plus ancienne' },
+              { value: 'status', label: 'Statut' },
+            ]}
+            value={sort}
+            onValueChange={(value) => setSort((value ?? 'recent') as typeof sort)}
+            className="w-full"
+          />
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-[12px] text-[var(--muted)]">
@@ -161,7 +163,7 @@ export function AdminRequestsView() {
                 setTypeId('all')
                 setQuery('')
               }}
-              className="text-[12.5px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              className={linkClass}
             >
               Réinitialiser les filtres
             </button>
@@ -199,7 +201,7 @@ export function AdminRequestsView() {
         <>
           <Panel className="min-w-0 overflow-hidden">
             <div className="dec-table-scroll">
-              <table className="w-full min-w-[960px] border-collapse text-left">
+              <table className="dec-table min-w-[960px]">
                 <thead className="bg-[var(--soft)] text-[11px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                   <tr>
                     <th className="px-5 py-3">Référence</th>
@@ -242,7 +244,7 @@ export function AdminRequestsView() {
                         <td className="px-4 py-3.5">
                           <p className="text-[13px] font-medium tabular-nums">{request.documents.length} jointe{request.documents.length > 1 ? 's' : ''}</p>
                           {toCheck > 0 ? (
-                            <p className="mt-0.5 text-[11.5px] font-medium text-amber-800">{toCheck} à revoir</p>
+                            <p className="mt-0.5 text-[11.5px] font-medium text-[var(--warning-ink)]">{toCheck} à revoir</p>
                           ) : (
                             <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">Aucune pièce signalée</p>
                           )}
@@ -274,7 +276,7 @@ export function AdminRequestsView() {
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((current) => Math.max(1, current - 1))}
-                  className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}
+                  className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Précédent
                 </button>
@@ -282,7 +284,7 @@ export function AdminRequestsView() {
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
-                  className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}
+                  className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Suivant
                 </button>

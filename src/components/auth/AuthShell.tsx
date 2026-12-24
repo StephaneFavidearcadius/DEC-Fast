@@ -12,6 +12,7 @@ import {
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
+import { backLinkClass } from '@/components/layout/ui'
 import { Brand } from '@/components/layout/theme-options'
 
 const HIGHLIGHTS = [
@@ -93,7 +94,7 @@ export function AuthShell({ children, mode = 'citizen' }: { children: ReactNode;
           </Link>
           <Link
             href="/"
-            className="hidden items-center gap-2 rounded-full px-3 py-2 text-[13px] font-semibold text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none lg:inline-flex"
+            className={`${backLinkClass} hidden lg:inline-flex`}
           >
             <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
             Retour à l’accueil

@@ -17,7 +17,7 @@ import { useState } from 'react'
 import { ActionButton } from '@/components/controls'
 import { TextField } from '@/components/controls/text-field'
 import { useApp } from '@/components/providers/AppProvider'
-import { EmptyState, InfoNote, PageLead, PageLoading, Panel, StatusPill, linkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
+import { EmptyState, InfoNote, PageLead, PageLoading, Panel, StatusPill, backLinkClass, errorTextClass, fieldLabelClass, linkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { formatDateTime } from '@/lib/decfast/format'
 import { buildVerificationOutcome, findIssuedDocumentByReference } from '@/lib/decfast/service'
 
@@ -62,7 +62,7 @@ export function VerificationSearchView() {
             setSearching(false)
           }}
         >
-          <label htmlFor="verification-query" className="text-sm font-medium text-[var(--ink)]">
+          <label htmlFor="verification-query" className={fieldLabelClass}>
             Référence du document ou jeton de vérification
           </label>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -87,7 +87,6 @@ export function VerificationSearchView() {
             <ActionButton
               type="submit"
               size="lg"
-              className="dec-action sm:w-auto"
               pendingLabel="Vérification"
               successLabel="Document trouvé"
               errorLabel="Vérifiez la saisie"
@@ -98,7 +97,7 @@ export function VerificationSearchView() {
             </ActionButton>
           </div>
           {error ? (
-            <p id="verification-error" role="alert" className="flex items-start gap-2 text-[13px] font-medium text-red-700">
+            <p id="verification-error" role="alert" className={`${errorTextClass} flex items-start gap-2`}>
               <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
               {error}
             </p>
@@ -159,7 +158,7 @@ export function VerificationResultView() {
     <div className="mx-auto flex w-full max-w-[900px] flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <Link
         href="/verification-document"
-        className="inline-flex w-fit items-center gap-2 rounded-full px-2 py-1 text-[13px] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+        className={backLinkClass}
       >
         <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
         Nouvelle vérification
@@ -179,7 +178,7 @@ export function VerificationResultView() {
         <Panel className="p-5 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-red-500/10 text-red-700">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--danger-soft)] text-[var(--danger-ink)]">
                 <HugeiconsIcon icon={AlertCircleIcon} className="size-6" />
               </span>
               <div>

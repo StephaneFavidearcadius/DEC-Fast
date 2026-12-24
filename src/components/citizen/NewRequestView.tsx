@@ -21,7 +21,18 @@ import { ActionButton } from '@/components/controls'
 import { SelectField, type SelectFieldOption } from '@/components/controls/select'
 import { TextField } from '@/components/controls/text-field'
 import { toast } from '@/components/controls/toaster'
-import { InfoNote, PageLead, PageLoading, Panel, linkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
+import {
+  errorTextClass,
+  fieldLabelClass,
+  helperTextClass,
+  InfoNote,
+  PageLead,
+  PageLoading,
+  Panel,
+  primaryButtonClass,
+  secondaryButtonClass,
+  textActionClass,
+} from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { CategoryLabel, DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import { RequestDataGrid } from '@/components/shared/request-parts'
@@ -321,7 +332,7 @@ export function NewRequestView() {
       </PageLead>
 
       {draftRestored ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--brand-soft)] bg-[var(--brand-soft)] px-4 py-3 text-[12.5px] text-[var(--brand-ink)]">
+        <div className="dec-alert dec-alert-brand flex-wrap items-center justify-between">
           <span className="flex items-start gap-2">
             <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0" />
             <span>
@@ -332,7 +343,7 @@ export function NewRequestView() {
           <button
             type="button"
             onClick={clearDraft}
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-[12px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+            className={`${secondaryButtonClass} dec-btn-sm`}
           >
             <HugeiconsIcon icon={Delete02Icon} className="size-3.5" />
             Recommencer
@@ -387,13 +398,10 @@ export function NewRequestView() {
         })}
       </ol>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Panel className="min-w-0 p-5 sm:p-6">
           {formError ? (
-            <div
-              role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] leading-relaxed font-medium text-red-800"
-            >
+            <div role="alert" className="dec-alert dec-alert-danger mb-5 font-medium">
               <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
               {formError}
             </div>
@@ -509,7 +517,7 @@ export function NewRequestView() {
                           checked={checked}
                           disabled={!operational}
                           onChange={() => setRetrieval(method)}
-                          className="mt-1 size-4 accent-[#2563eb]"
+                          className="mt-1 size-4 accent-[var(--brand)]"
                         />
                         <span className="min-w-0">
                           <span className="block text-[13.5px] font-semibold text-[var(--ink)]">
@@ -543,8 +551,8 @@ export function NewRequestView() {
                     return (
                       <div
                         key={requirement.code}
-                        className={`rounded-2xl border px-4 py-3.5 ${
-                          error ? 'border-red-500/40 bg-red-500/5' : 'border-[var(--line)] bg-[var(--soft)]'
+                        className={`dec-card border px-4 py-3.5 ${
+                          error ? 'border-[var(--danger-line)] bg-[var(--danger-soft)]' : 'bg-[var(--soft)]'
                         }`}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -580,7 +588,7 @@ export function NewRequestView() {
                             <button
                               type="button"
                               onClick={() => removeFile(requirement.code)}
-                              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold text-red-700 transition-colors hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                              className="dec-btn dec-btn-ghost-danger dec-btn-sm"
                             >
                               <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
                               Retirer
@@ -589,7 +597,7 @@ export function NewRequestView() {
                         ) : null}
 
                         <div className="mt-3 flex flex-wrap items-center gap-2">
-                          <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-4 text-[12.5px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] focus-within:ring-2 focus-within:ring-[var(--brand)] focus-within:outline-none">
+                          <label className="dec-btn dec-btn-secondary dec-btn-sm dec-file-trigger">
                             <HugeiconsIcon icon={picked ? Upload04Icon : FileUploadIcon} className="size-4" />
                             {picked ? 'Remplacer le fichier' : 'Choisir un fichier'}
                             <input
@@ -607,7 +615,7 @@ export function NewRequestView() {
                         </div>
 
                         {error ? (
-                          <p role="alert" className="mt-2 text-[12px] font-medium text-red-700">
+                          <p role="alert" className={errorTextClass}>
                             {error}
                           </p>
                         ) : null}
@@ -654,7 +662,7 @@ export function NewRequestView() {
                     setFormError('')
                     setStep(2)
                   }}
-                  className={`${linkClass} mt-2 text-[12.5px]`}
+                  className={`${textActionClass} mt-2`}
                 >
                   Modifier les informations
                 </button>
@@ -695,7 +703,7 @@ export function NewRequestView() {
                     setFormError('')
                     setStep(3)
                   }}
-                  className={`${linkClass} mt-2 text-[12.5px]`}
+                  className={`${textActionClass} mt-2`}
                 >
                   Modifier les pièces
                 </button>
@@ -728,7 +736,6 @@ export function NewRequestView() {
               <ActionButton
                 type="button"
                 size="md"
-                className="dec-action"
                 pendingLabel="Soumission de la demande"
                 successLabel="Demande soumise"
                 errorLabel="Vérifiez le formulaire"
@@ -851,9 +858,9 @@ function DynamicField({
           placeholder="Choisissez une option"
           className="w-full"
         />
-        {field.help ? <p className="mt-1.5 px-1 text-[12px] text-[var(--muted)]">{field.help}</p> : null}
+        {field.help ? <p className={helperTextClass}>{field.help}</p> : null}
         {error ? (
-          <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700">
+          <p role="alert" className={errorTextClass}>
             {error}
           </p>
         ) : null}
@@ -865,7 +872,7 @@ function DynamicField({
     const id = `field-${field.key}`
     return (
       <div>
-        <label htmlFor={id} className="mb-2 block px-1 text-[12.5px] font-semibold text-[var(--ink)]">
+        <label htmlFor={id} className={fieldLabelClass}>
           {label}
         </label>
         <textarea
@@ -876,13 +883,11 @@ function DynamicField({
           placeholder={field.placeholder}
           onChange={(event) => onChange(event.target.value)}
           aria-invalid={error ? true : undefined}
-          className={`w-full rounded-2xl border bg-[var(--surface)] px-4 py-3 text-[14px] leading-relaxed text-[var(--ink)] transition-colors placeholder:text-[var(--faint)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
-            error ? 'border-red-500/60' : 'border-[var(--line-strong)]'
-          }`}
+          className="dec-field min-h-[6rem] resize-y leading-relaxed"
         />
-        {field.help ? <p className="mt-1.5 px-1 text-[12px] text-[var(--muted)]">{field.help}</p> : null}
+        {field.help ? <p className={helperTextClass}>{field.help}</p> : null}
         {error ? (
-          <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700">
+          <p role="alert" className={errorTextClass}>
             {error}
           </p>
         ) : null}
@@ -892,7 +897,7 @@ function DynamicField({
 
   return (
     <div>
-      <label htmlFor={`field-${field.key}`} className="mb-2 block px-1 text-[12.5px] font-semibold text-[var(--ink)]">
+      <label htmlFor={`field-${field.key}`} className={fieldLabelClass}>
         {label}
       </label>
       <TextField
@@ -908,9 +913,9 @@ function DynamicField({
         aria-invalid={error ? true : undefined}
         className="w-full"
       />
-      {field.help ? <p className="mt-1.5 px-1 text-[12px] text-[var(--muted)]">{field.help}</p> : null}
+      {field.help ? <p className={helperTextClass}>{field.help}</p> : null}
       {error ? (
-        <p role="alert" className="mt-1.5 px-1 text-[12px] font-medium text-red-700">
+        <p role="alert" className={errorTextClass}>
           {error}
         </p>
       ) : null}

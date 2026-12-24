@@ -75,7 +75,7 @@ function DocumentsPreview() {
         {[0, 1, 2, 3].map((index) => (
           <div
             key={index}
-            className="h-[230px] animate-pulse rounded-3xl border border-[var(--line)] bg-white motion-reduce:animate-none"
+            className="h-[230px] animate-pulse rounded-3xl border border-[var(--line)] bg-[var(--surface)] motion-reduce:animate-none"
           />
         ))}
       </div>
@@ -88,7 +88,7 @@ function DocumentsPreview() {
         <Link
           key={type.id}
           href={`/documents/${type.code}`}
-          className="group flex flex-col rounded-3xl border border-[var(--line)] bg-white p-5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none"
+          className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
         >
           <span className="grid size-11 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
             <DocumentTypeIcon icon={type.icon} />
@@ -113,9 +113,9 @@ export function LandingView() {
   const activeCount = state ? state.documentTypes.filter((type) => type.isActive).length : 4
 
   return (
-    <div className="bg-white">
+    <div className="bg-[var(--surface)]">
       <section className="mx-auto w-full max-w-[1240px] px-4 pt-12 pb-14 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">
               <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
@@ -129,11 +129,11 @@ export function LandingView() {
               étape jusqu’au téléchargement de votre document.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/connexion" className={`${primaryButtonClass} h-12 px-6 text-[15px]`}>
+              <Link href="/connexion" className={`${primaryButtonClass} dec-btn-lg`}>
                 Espace citoyen
                 <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
               </Link>
-              <Link href="/documents" className={`${secondaryButtonClass} h-12 px-6 text-[15px]`}>
+              <Link href="/documents" className={`${secondaryButtonClass} dec-btn-lg`}>
                 Voir les documents
               </Link>
             </div>
@@ -148,8 +148,8 @@ export function LandingView() {
           </div>
 
           <div className="relative min-w-0">
-            <div className="rounded-[28px] border border-[var(--line)] bg-white p-4 shadow-[0_18px_50px_rgba(11,15,25,0.06)] sm:p-5">
-              <div className="rounded-3xl border border-[var(--line)] bg-white p-5">
+            <div className="rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--popover-shadow)] sm:p-5">
+              <div className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
@@ -185,7 +185,7 @@ export function LandingView() {
                 <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--brand-soft)] bg-[var(--brand-soft)] px-3.5 py-3 text-[12.5px] font-semibold text-[var(--brand-ink)]">
                   <HugeiconsIcon icon={Download04Icon} className="size-4" />
                   PDF prêt à télécharger
-                  <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px]">
+                  <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-2.5 py-1 text-[11px]">
                     <HugeiconsIcon icon={QrCode01Icon} className="size-3.5" />
                     Vérifiable par QR
                   </span>
@@ -197,7 +197,7 @@ export function LandingView() {
                   { label: 'Étapes de suivi', value: '6' },
                   { label: 'Vérification', value: 'QR' },
                 ].map((stat) => (
-                  <div key={stat.label} className="rounded-2xl border border-[var(--line)] bg-white px-3 py-3 text-center">
+                  <div key={stat.label} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-3 py-3 text-center">
                     <p className="text-[22px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{stat.value}</p>
                     <p className="mt-1.5 text-[11.5px] leading-tight text-[var(--muted)]">{stat.label}</p>
                   </div>
@@ -216,7 +216,7 @@ export function LandingView() {
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step) => (
-            <Panel key={step.number} className="flex flex-col bg-white p-5">
+            <Panel key={step.number} className="flex flex-col bg-[var(--surface)] p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="grid size-11 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   {step.icon}
@@ -248,7 +248,7 @@ export function LandingView() {
       </section>
 
       <section className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-6 rounded-[28px] border border-[var(--brand-soft)] bg-white p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
+        <div className="grid gap-6 rounded-[28px] border border-[var(--brand-soft)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
           <div>
             <SectionHeading
               eyebrow="Vérification"
@@ -256,7 +256,7 @@ export function LandingView() {
               description="Saisissez la référence ou le jeton présent dans le QR code pour contrôler l’authenticité d’un document, sans afficher de donnée personnelle."
             />
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href="/verification-document" className={`${primaryButtonClass} h-12 px-6 text-[15px]`}>
+              <Link href="/verification-document" className={`${primaryButtonClass} dec-btn-lg`}>
                 <HugeiconsIcon icon={Search01Icon} className="size-4" />
                 Vérifier un document
               </Link>
@@ -275,7 +275,7 @@ export function LandingView() {
                 text: 'La page publique confirme uniquement la validité et le type de document.',
               },
             ].map((item) => (
-              <li key={item.title} className="flex items-start gap-3.5 rounded-2xl border border-[var(--line)] bg-white p-4">
+              <li key={item.title} className="flex items-start gap-3.5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   <HugeiconsIcon icon={item.icon} className="size-[18px]" />
                 </span>
@@ -303,7 +303,7 @@ export function LandingView() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/connexion"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[var(--brand-ink)] transition-colors hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand)] focus-visible:outline-none"
+              className="dec-btn dec-btn-on-brand dec-btn-lg"
             >
               Espace citoyen
               <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />

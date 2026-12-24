@@ -24,15 +24,23 @@ import { hasPermission, ROLE_LABELS } from '@/lib/decfast/permissions'
 import { statsForRequests, visibleRequests } from '@/lib/decfast/service'
 import { STATUS_META, STATUS_ORDER } from '@/lib/decfast/workflow'
 
+const QUICK_LINK_CLASS =
+  'group rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
+
+const QUICK_ICON_CLASS =
+  'grid size-9 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]'
+
+const QUICK_ARROW_CLASS = 'size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5'
+
 const STATUS_BAR_COLOR: Record<string, string> = {
-  submitted: 'bg-slate-400',
-  under_review: 'bg-sky-500',
-  additional_info_required: 'bg-amber-500',
-  processing: 'bg-[var(--brand)]',
-  document_preparation: 'bg-indigo-500',
-  available: 'bg-emerald-500',
-  completed: 'bg-emerald-600',
-  rejected: 'bg-red-500',
+  submitted: 'bg-[var(--faint)]',
+  under_review: 'bg-[var(--brand)]',
+  additional_info_required: 'bg-[var(--warning)]',
+  processing: 'bg-[var(--brand-deep)]',
+  document_preparation: 'bg-[var(--brand-ink)]',
+  available: 'bg-[var(--brand-deep)]',
+  completed: 'bg-[var(--brand-ink)]',
+  rejected: 'bg-[var(--danger)]',
 }
 
 export function AdminDashboardView() {
@@ -60,7 +68,7 @@ export function AdminDashboardView() {
         title="Tableau de bord du traitement"
         description="Vue d’ensemble de la file de demandes : dossiers à prendre en charge, compléments attendus, documents à rendre disponibles et activité récente."
       >
-        <Link href="/admin/demandes?statut=submitted" className={`${primaryButtonClass} h-11 px-5`}>
+        <Link href="/admin/demandes?statut=submitted" className={primaryButtonClass}>
           <HugeiconsIcon icon={File01Icon} className="size-4" />
           Traiter les demandes
         </Link>
@@ -99,7 +107,7 @@ export function AdminDashboardView() {
         />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <Panel className="min-w-0 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -146,39 +154,39 @@ export function AdminDashboardView() {
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
             <Link
               href="/admin/demandes?statut=submitted"
-              className="group rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              className={QUICK_LINK_CLASS}
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="grid size-9 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                <span className={QUICK_ICON_CLASS}>
                   <HugeiconsIcon icon={File01Icon} className="size-4" />
                 </span>
-                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
+                <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
               </span>
               <span className="mt-2.5 block text-[13px] font-semibold">Prendre en charge</span>
               <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Demandes soumises en attente de vérification</span>
             </Link>
             <Link
               href="/admin/demandes?statut=additional_info_required"
-              className="group rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              className={QUICK_LINK_CLASS}
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="grid size-9 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                <span className={QUICK_ICON_CLASS}>
                   <HugeiconsIcon icon={AlertCircleIcon} className="size-4" />
                 </span>
-                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
+                <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
               </span>
               <span className="mt-2.5 block text-[13px] font-semibold">Suivre les compléments</span>
               <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Dossiers en attente de réponse citoyenne</span>
             </Link>
             <Link
               href="/admin/demandes?statut=document_preparation"
-              className="group rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              className={QUICK_LINK_CLASS}
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="grid size-9 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                <span className={QUICK_ICON_CLASS}>
                   <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
                 </span>
-                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
+                <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
               </span>
               <span className="mt-2.5 block text-[13px] font-semibold">Rendre disponibles</span>
               <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Générer les documents</span>
@@ -186,13 +194,13 @@ export function AdminDashboardView() {
             {hasPermission(role, 'agents.manage') ? (
               <Link
                 href="/admin/agents"
-                className="group rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                className={QUICK_LINK_CLASS}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="grid size-9 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                  <span className={QUICK_ICON_CLASS}>
                     <HugeiconsIcon icon={UserGroupIcon} className="size-4" />
                   </span>
-                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
+                  <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Comptes agents</span>
                 <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Créer ou désactiver un compte</span>
@@ -201,13 +209,13 @@ export function AdminDashboardView() {
             {hasPermission(role, 'document_types.manage') ? (
               <Link
                 href="/admin/types-documents"
-                className="group rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                className={QUICK_LINK_CLASS}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="grid size-9 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                  <span className={QUICK_ICON_CLASS}>
                     <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
                   </span>
-                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
+                  <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Types de documents</span>
                 <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Catalogue, champs et pièces requises</span>
@@ -216,13 +224,13 @@ export function AdminDashboardView() {
             {hasPermission(role, 'settings.manage') ? (
               <Link
                 href="/admin/parametres"
-                className="group rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                className={QUICK_LINK_CLASS}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="grid size-9 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                  <span className={QUICK_ICON_CLASS}>
                     <HugeiconsIcon icon={Settings02Icon} className="size-4" />
                   </span>
-                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
+                  <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Paramètres</span>
                 <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Code OTP, fichiers et réinitialisation</span>
@@ -238,7 +246,7 @@ export function AdminDashboardView() {
             <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Demandes récentes</h2>
             <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">Les six dossiers les plus récemment mis à jour.</p>
           </div>
-          <Link href="/admin/demandes" className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}>
+          <Link href="/admin/demandes" className={`${secondaryButtonClass} dec-btn-sm`}>
             Toute la file
           </Link>
         </div>
@@ -304,7 +312,7 @@ export function AdminDashboardView() {
               <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Dernières actions tracées</h2>
               <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">Extrait du journal d’audit, du plus récent au plus ancien.</p>
             </div>
-            <Link href="/admin/audit" className={`${secondaryButtonClass} h-9 px-4 text-[13px]`}>
+            <Link href="/admin/audit" className={`${secondaryButtonClass} dec-btn-sm`}>
               Journal complet
             </Link>
           </div>

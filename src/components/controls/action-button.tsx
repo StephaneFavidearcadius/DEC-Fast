@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 
 export type ActionButtonProps = {
@@ -12,15 +10,16 @@ export type ActionButtonProps = {
   resetAfter?: number
   resetKey?: unknown
   size?: 'sm' | 'md' | 'lg'
+  variant?: 'primary' | 'danger'
   className?: string
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className' | 'onClick'>
 
 type ActionState = 'idle' | 'pending' | 'success' | 'error'
 
 const SIZES: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'h-8 px-4 text-[13px]',
-  md: 'h-10 px-5 text-sm',
-  lg: 'h-12 px-6 text-[15px]',
+  sm: 'dec-btn-sm',
+  md: '',
+  lg: 'dec-btn-lg',
 }
 
 export function ActionButton({
@@ -33,6 +32,7 @@ export function ActionButton({
   resetAfter = 0,
   resetKey,
   size = 'md',
+  variant = 'primary',
   className = '',
   disabled,
   type = 'button',
@@ -91,7 +91,7 @@ export function ActionButton({
       disabled={disabled || state === 'pending'}
       aria-busy={state === 'pending' || undefined}
       onClick={(event) => void run(event)}
-      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#1d4ed8] bg-[#2563eb] font-semibold text-white shadow-[0_1px_2px_rgba(37,99,235,0.28)] transition-colors hover:bg-[#1d4ed8] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50 ${SIZES[size]} ${className}`}
+      className={`dec-btn ${variant === 'danger' ? 'dec-btn-danger' : 'dec-btn-primary'} ${SIZES[size]} ${className}`}
     >
       {state === 'pending' ? (
         <span

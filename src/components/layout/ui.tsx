@@ -3,11 +3,7 @@ import type { ReactNode } from 'react'
 import type { StatusTone } from '@/lib/decfast/workflow'
 
 export function Panel({ className = '', children }: { className?: string; children: ReactNode }) {
-  return (
-    <section className={`rounded-3xl border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] ${className}`}>
-      {children}
-    </section>
-  )
+  return <section className={`dec-panel min-w-0 ${className}`}>{children}</section>
 }
 
 type PageLeadProps = {
@@ -20,8 +16,8 @@ type PageLeadProps = {
 /** Ouverture de page : contexte à gauche, actions à droite. */
 export function PageLead({ eyebrow, title, description, children }: PageLeadProps) {
   return (
-    <section className="flex flex-col gap-6 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 text-[var(--ink)] sm:p-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:p-8">
-      <div className="min-w-0 max-w-3xl">
+    <section className="dec-panel flex flex-col gap-6 p-5 text-[var(--ink)] sm:p-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:p-8">
+      <div className="max-w-3xl min-w-0">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">
           <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
           {eyebrow}
@@ -31,7 +27,9 @@ export function PageLead({ eyebrow, title, description, children }: PageLeadProp
         </h2>
         <p className="mt-3 text-[14px] leading-relaxed text-[var(--muted)]">{description}</p>
       </div>
-      {children ? <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row lg:w-auto lg:flex-col lg:items-end">{children}</div> : null}
+      {children ? (
+        <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row lg:w-auto lg:flex-col lg:items-end">{children}</div>
+      ) : null}
     </section>
   )
 }
@@ -47,10 +45,12 @@ type StatCardProps = {
 
 export function StatCard({ label, value, unit, caption, hint, icon }: StatCardProps) {
   return (
-    <article className="flex min-w-0 flex-col justify-between gap-4 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 text-[var(--ink)]">
+    <article className="dec-panel flex min-w-0 flex-col justify-between gap-4 p-5 text-[var(--ink)]">
       <h3 className="flex items-center gap-2.5 text-[13px] font-medium text-[var(--muted)]">
         {icon ? (
-          <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-[var(--brand-soft)] text-[var(--brand-ink)]">{icon}</span>
+          <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+            {icon}
+          </span>
         ) : null}
         {label}
       </h3>
@@ -77,8 +77,8 @@ const TONE_CLASS: Record<StatusTone, string> = {
   info: 'bg-[var(--soft)] text-[var(--ink)]',
   accent: 'bg-[var(--brand-soft)] text-[var(--brand-ink)]',
   success: 'bg-[var(--brand-soft)] text-[var(--brand-ink)]',
-  warning: 'bg-amber-500/15 text-amber-800',
-  danger: 'bg-red-500/10 text-red-700',
+  warning: 'bg-[var(--warning-soft)] text-[var(--warning-ink)]',
+  danger: 'bg-[var(--danger-soft)] text-[var(--danger-ink)]',
 }
 
 type StatusPillProps = {
@@ -99,22 +99,42 @@ export function StatusPill({ children, tone = 'neutral', dot = true }: StatusPil
 }
 
 export const linkClass =
-  'rounded-sm font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]'
+  'rounded-sm font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
+
+export const textActionClass = 'dec-text-action'
+
+export const backLinkClass =
+  'inline-flex w-fit items-center gap-2 rounded-full px-2 py-1 text-[13px] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
 
 export const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]'
+  'focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
 
-export const primaryButtonClass =
-  'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--brand-deep)] bg-[var(--brand)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-deep)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50'
+export const fieldLabelClass = 'dec-label'
+export const helperTextClass = 'dec-help'
+export const errorTextClass = 'dec-error'
 
-export const secondaryButtonClass =
-  'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-50'
+export const primaryButtonClass = 'dec-btn dec-btn-primary'
+
+export const secondaryButtonClass = 'dec-btn dec-btn-secondary'
+
+export const ghostButtonClass = 'dec-btn dec-btn-ghost'
+
+export const dangerButtonClass = 'dec-btn dec-btn-danger'
+
+export const outlineDangerButtonClass = 'dec-btn dec-btn-outline-danger'
+
+export const iconButtonClass = 'dec-btn dec-btn-secondary dec-btn-icon'
+
+export const smallButtonClass = 'dec-btn-sm'
 
 export function PageLoading({ label = 'Chargement' }: { label?: string }) {
   return (
     <div role="status" aria-live="polite" className="grid min-h-[60vh] place-items-center px-4">
       <div className="flex flex-col items-center gap-3 text-center">
-        <span aria-hidden className="size-9 animate-spin rounded-full border-[3px] border-[var(--line-strong)] border-t-[var(--brand)] motion-reduce:animate-none" />
+        <span
+          aria-hidden
+          className="size-9 animate-spin rounded-full border-[3px] border-[var(--line-strong)] border-t-[var(--brand)] motion-reduce:animate-none"
+        />
         <p className="text-sm font-medium text-[var(--muted)]">{label}</p>
       </div>
     </div>
@@ -130,7 +150,7 @@ type EmptyStateProps = {
 
 export function EmptyState({ icon, title, description, children }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-6 py-12 text-center">
+    <div className="dec-panel flex flex-col items-center justify-center gap-3 border-dashed px-6 py-12 text-center">
       {icon ? (
         <span className="grid size-12 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">{icon}</span>
       ) : null}
@@ -146,9 +166,9 @@ export function InfoNote({ children, tone = 'neutral' }: { children: ReactNode; 
     tone === 'brand'
       ? 'border-[var(--brand-soft)] bg-[var(--brand-soft)] text-[var(--brand-ink)]'
       : tone === 'warning'
-        ? 'border-amber-500/30 bg-amber-500/10 text-amber-900'
+        ? 'border-[var(--warning-line)] bg-[var(--warning-soft)] text-[var(--warning-ink)]'
         : tone === 'danger'
-          ? 'border-red-500/25 bg-red-500/10 text-red-800'
+          ? 'border-[var(--danger-line)] bg-[var(--danger-soft)] text-[var(--danger-ink)]'
           : 'border-[var(--line)] bg-[var(--soft)] text-[var(--muted)]'
   return <div className={`rounded-2xl border px-4 py-3 text-[12.5px] leading-relaxed ${classes}`}>{children}</div>
 }

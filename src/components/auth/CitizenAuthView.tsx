@@ -3,7 +3,6 @@
 import { Field, FieldLabel } from '@ui-sdk/react/field'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  AlertCircleIcon,
   ArrowLeft01Icon,
   CheckmarkCircle02Icon,
   IdentityCardIcon,
@@ -18,6 +17,7 @@ import { useEffect, useState } from 'react'
 import { ActionButton } from '@/components/controls'
 import { TextField, TextFieldError } from '@/components/controls/text-field'
 import { toast } from '@/components/controls/toaster'
+import { backLinkClass, errorTextClass, helperTextClass, textActionClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 
 import { authEyebrowClass, authHintClass, authLabelClass, authLeadClass, authTitleClass } from './styles'
@@ -99,7 +99,7 @@ export function CitizenAuthView() {
   }
 
   return (
-    <section className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--panel-shadow)] sm:p-8">
+    <section className="dec-panel p-6 sm:p-8">
       <p className={authEyebrowClass}>
         <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
         Espace citoyen · Étape {step === 'npi' ? '1' : '2'} sur 2
@@ -171,15 +171,14 @@ export function CitizenAuthView() {
             />
             <TextFieldError match="valueMissing">Saisissez votre NPI.</TextFieldError>
             <TextFieldError match="patternMismatch">Le NPI doit contenir exactement 13 chiffres.</TextFieldError>
-            <p id="npi-help" className="mt-2 px-1 text-[12px] leading-relaxed text-[var(--muted)]">
+            <p id="npi-help" className={helperTextClass}>
               Votre NPI permet de retrouver votre compte citoyen et de préparer votre code à usage unique. Aucun numéro
               de téléphone ne vous est demandé.
             </p>
           </Field>
 
           {error ? (
-            <p id="npi-error" role="alert" className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] font-medium text-red-800">
-              <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+            <p id="npi-error" role="alert" className={errorTextClass}>
               {error}
             </p>
           ) : null}
@@ -188,7 +187,7 @@ export function CitizenAuthView() {
             key="request-otp"
             type="button"
             size="lg"
-            className="dec-action mt-1 !w-full"
+            className="mt-1 w-full"
             pendingLabel="Préparation du code"
             successLabel="Code prêt"
             errorLabel="Vérifiez le NPI"
@@ -211,17 +210,15 @@ export function CitizenAuthView() {
             void submitOtp().catch(() => undefined)
           }}
         >
-          <div className="rounded-2xl border border-[var(--brand-soft)] bg-[var(--brand-soft)] px-4 py-4">
-            <p className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[var(--brand-ink)]">
-              <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0" />
-              <span>
-                <span className="block font-semibold">Code OTP pour cette connexion</span>
-                <span className="mt-1 block font-mono text-[24px] leading-none font-bold tracking-[0.28em] text-[var(--ink)] select-all">
-                  {otpCode}
-                </span>
-                <span className="mt-2 block">Saisissez ce code à 6 chiffres pour confirmer votre identité.</span>
-              </span>
-            </p>
+          <div className="dec-alert dec-alert-brand">
+            <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0" />
+            <div className="min-w-0">
+              <p className="font-semibold">Code OTP pour cette connexion</p>
+              <p className="mt-1 font-mono text-[24px] leading-none font-bold tracking-[0.28em] text-[var(--ink)] select-all">
+                {otpCode}
+              </p>
+              <p className="mt-2">Saisissez ce code à 6 chiffres pour confirmer votre identité.</p>
+            </div>
           </div>
 
           <Field name="otp">
@@ -252,8 +249,7 @@ export function CitizenAuthView() {
           </Field>
 
           {error ? (
-            <p id="otp-error" role="alert" className="flex items-start gap-2 rounded-2xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-[12.5px] font-medium text-red-800">
-              <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+            <p id="otp-error" role="alert" className={errorTextClass}>
               {error}
             </p>
           ) : null}
@@ -262,7 +258,7 @@ export function CitizenAuthView() {
             key="verify-otp"
             type="button"
             size="lg"
-            className="dec-action mt-1 !w-full"
+            className="mt-1 w-full"
             pendingLabel="Vérification du code"
             successLabel="Connexion réussie"
             errorLabel="Code refusé"
@@ -280,7 +276,7 @@ export function CitizenAuthView() {
                 setCode('')
                 setError('')
               }}
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              className={backLinkClass}
             >
               <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
               Modifier le NPI
@@ -289,7 +285,7 @@ export function CitizenAuthView() {
               type="button"
               onClick={() => void resendOtp()}
               disabled={resending}
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none disabled:opacity-50"
+              className={`${textActionClass} disabled:opacity-50`}
             >
               <HugeiconsIcon icon={Refresh01Icon} className={`size-4 ${resending ? 'animate-spin motion-reduce:animate-none' : ''}`} />
               {resending ? 'Nouveau code en cours' : 'Demander un nouveau code'}
