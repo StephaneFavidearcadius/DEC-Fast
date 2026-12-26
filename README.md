@@ -12,11 +12,11 @@
 
 ### État actuel
 
-- **Dernière mise à jour du README** : 24 décembre 2026.
-- **Dernier commit** : `84a376d` - `Harmonisation complète de l'interface DEC Fast avec le design system centralisé et correction des débordements mobiles`.
-- **État du dépôt** : arbre de travail propre au moment de la rédaction (hors mise à jour de ce README, de `AGENTS.md` et des instructions globales de l'agent).
+- **Dernière mise à jour du README** : 26 décembre 2026.
+- **Dernier commit** : `0978cde` - `Mise à jour du README en mémoire de reprise complète et ajout de la règle de mise à jour obligatoire pour les agents`.
+- **État du dépôt** : modifications non commitées de la migration des contrôles vers `@ui-sdk/react` (voir section 10, entrée du 26 décembre 2026) et mise à jour de ce README.
 - **État fonctionnel** : MVP local-first complet et opérationnel en desktop, tablette et mobile. Aucun backend externe n'est branché.
-- **État visuel** : refonte en thème clair unique terminée. Toutes les vues publiques, d'authentification, citoyen et back-office utilisent les jetons CSS et classes `.dec-*` centralisés dans `src/app/globals.css`, ainsi que les constantes de `src/components/layout/ui.tsx`.
+- **État visuel** : refonte en thème clair unique terminée. Toutes les vues publiques, d'authentification, citoyen et back-office utilisent les jetons CSS et classes `.dec-*` centralisés dans `src/app/globals.css`, les constantes de `src/components/layout/ui.tsx` et les composants de `src/components/controls/` fondés sur `@ui-sdk/react` beta.26. Plus aucun élément HTML natif (bouton, textarea, select, input, radio, fichier, details/summary) n'est écrit directement dans les vues.
 - **Validations de référence** : `npx tsc --noEmit` OK, `npm run test` OK (7 fichiers, 72 tests), `npm run lint` OK (0 erreur, avertissements préexistants seulement), `npm run build` OK (Next.js 16.5.3).
 
 ### Démarrage en 30 secondes
@@ -75,13 +75,14 @@ Pour réinitialiser les données : supprimer `decfast-state-v2` du `localStorage
 - **Back-office** : tableau de bord d'indicateurs calculés sur les données, file des demandes avec recherche, filtres (statut, type, tri), détail de dossier (informations, pièces à vérifier ou non conformes, commentaires internes ou visibles du citoyen, historique, actions de workflow, émission ou révocation du document de démonstration), gestion des types de documents (champs dynamiques, pièces requises, conditions, activation), gestion des comptes agents avec rôles et permissions, journal d'audit, paramètres fonctionnels et réinitialisation de la démonstration.
 - **Workflow administratif** : statuts `submitted`, `under_review`, `additional_info_required`, `processing`, `document_preparation`, `available`, `completed`, `rejected`. Les transitions sont contrôlées par une fonction métier dédiée ; chaque changement crée une entrée d'historique et un événement d'audit.
 - **Document de démonstration** : PDF généré dans le navigateur (jsPDF + QR code), référence unique `DEC-DOC-...`, jeton de vérification opaque, page publique limitée qui n'affiche aucune donnée personnelle sensible (ni nom, ni NPI, ni date de naissance, ni coordonnées).
-- **Interface** : thème clair unique, barre latérale repliable, tiroir de navigation mobile, contrôles plats et natifs dans `src/components/controls`, accent bleu, police Urbanist, logo et favicon DEC Fast. Les accès de test sont rappelés dans un panneau discret « Accès test » du pied de page public.
+- **Interface** : thème clair unique, barre latérale repliable, tiroir de navigation mobile, contrôles accessibles fondés sur `@ui-sdk/react` et habillés par les classes `.dec-*` dans `src/components/controls`, accent bleu, police Urbanist, logo et favicon DEC Fast. Les accès de test sont rappelés dans un panneau discret « Accès test » du pied de page public.
 
 ## 2. Stack réellement utilisée
 
 - Next.js 16.5.3 (App Router), React 19, TypeScript, Tailwind CSS v4
 - React Hook Form et Zod pour les formulaires et la validation
-- Contrôles plats et natifs dans `src/components/controls` (aucun kit de verre, aucun `backdrop-filter`)
+- `@ui-sdk/react` et `@ui-sdk/core` beta.26 pour les primitives accessibles sans style (boutons, champs, textarea, select, radio, fichier, collapsible, dialog, popover, menus, onglets, cases, interrupteurs, toasts), importées par entrée (`@ui-sdk/react/button`, etc.) et habillées dans `src/components/controls` ; `@import "@ui-sdk/core/layer.css";` est placé avant `@import "tailwindcss";` dans `src/app/globals.css`, `web.css` n'est pas importé.
+- Aucun kit de verre, aucun `backdrop-filter` : les popups ui-sdk sont rendus par `renderPopup` dans le top layer et reçoivent les classes DEC Fast.
 - `jspdf` et `qrcode` pour le PDF de démonstration
 - Vitest, Testing Library et jsdom pour les tests
 - oxlint pour le lint
@@ -169,7 +170,7 @@ src/
 │   └── not-found.tsx            Page 404
 ├── components/
 │   ├── providers/AppProvider.tsx  État applicatif, persistance localStorage, actions asynchrones
-│   ├── controls/                Contrôles plats natifs réutilisables (12 fichiers)
+│   ├── controls/                Contrôles réutilisables fondés sur @ui-sdk/react (15 composants + index.ts)
 │   ├── layout/                  Coquilles publique, citoyen et admin, navigation, primitives UI et constantes de classes
 │   ├── public/                  Vues publiques (LandingView, CatalogView, DocumentTypeView, VerificationView)
 │   ├── auth/                    Vues et styles d'authentification (AuthShell, CitizenAuthView, StaffAuthView, PasswordInput, styles.ts)
@@ -228,11 +229,18 @@ Principes retenus :
 
 ### Contrôles (`src/components/controls/`)
 
-`ActionButton` (variantes `primary` et `danger`, tailles `sm`/`md`/`lg`, états pending/success/error), `TextField` (`size` sm/md/lg, `inputClassName`, `FieldError` en `.dec-error`), `SelectField`, `Dialog` (`DialogContent` avec tailles `sm`, `md`, `lg`, `xl`), `Popover`, `DropdownMenu`, `Tabs` (onglet actif sur `--surface` et `--control-shadow`), `Checkbox` et `Switch` (surfaces sur `--surface`, ombre du curseur sur `--knob-shadow`), `Toaster`, `PasswordInput`.
+Tous les contrôles partagés enveloppent les composants `@ui-sdk/react` par entrée et conservent les classes et constantes DEC Fast :
+
+- `Button` (bouton ui-sdk, `type="button"` par défaut, `pendingAnnouncement` en français, états pending/disabled), `ActionButton` (variantes `primary` et `danger`, tailles `sm`/`md`/`lg`, états idle/pending/success/error délégués à `Button`).
+- `TextField` (`size` sm/md/lg, `inputClassName`, `TextFieldError` en `.dec-error`), `Textarea` (ajoute `.dec-field`, `autoResize` et raccourci d'envoi disponibles), `SelectField` (label associé par `Field`, options texte).
+- `Radio`, `RadioGroup`, `RadioIndicator` (groupe contrôlé ou non, cartes cliquables via `label`, indicateur toujours monté si besoin), `Checkbox`, `Switch`.
+- `FileInput` et ses sous-composants `FileInputTrigger`, `FileInputList`, `FileInputItem`, `FileInputItemRemove`, avec `inputLabel` pour nommer l'input interne et conservation des rejets ; `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`.
+- `Dialog` (`DialogContent` avec tailles `sm`, `md`, `lg`, `xl`, fermeture par `DialogClose`, Échap ou appui extérieur), `Popover`, `DropdownMenu`, `Tabs` (onglet actif sur `--surface` et `--control-shadow`), `Toaster`, `PasswordInput`.
 
 ### Règles de composition
 
-- Boutons standard : 40px (`dec-btn`), petits 36px (`dec-btn-sm`), grands 48px (`dec-btn-lg`). Les boutons d'icône font 40px ou 32px (`dec-btn-icon`, `dec-btn-icon-sm`).
+- Boutons standard : 40px (`dec-btn`), petits 36px (`dec-btn-sm`), grands 48px (`dec-btn-lg`). Les boutons d'icône font 40px ou 32px (`dec-btn-icon`, `dec-btn-icon-sm`). Les vues utilisent le wrapper `Button` ou `ActionButton`, jamais un `<button>` natif.
+- Formulaires : toute saisie passe par `TextField`, `Textarea`, `SelectField`, `RadioGroup`/`Radio`, `FileInput`, `Checkbox` ou `Switch`. Les input fichier internes restent nommés par `inputLabel` et les libellés de test existants sont conservés.
 - Dialogues : largeurs `sm` 28rem, `md` 32rem, `lg` 36rem, `xl` 58rem. Ne pas surcharger avec des `!w-[...]`.
 - Grilles : base `grid-cols-1` pour toute grille à colonnes personnalisées, `min-w-0` sur les colonnes et panneaux, `grid-cols-[minmax(0,1fr)_...]` pour éviter les débordements par contenu.
 - États : toujours prévoir hover, focus-visible, active/disabled quand pertinent, ainsi que les états Loading, Empty, Error et Success déjà portés par les primitives et classes.
@@ -247,12 +255,13 @@ npm run lint
 npm run build
 ```
 
-À lancer séparément. Résultats de référence au 24 décembre 2026 :
+À lancer séparément. Résultats de référence au 26 décembre 2026 :
 
 - TypeScript : aucune erreur.
 - Tests : 7 fichiers, 72 tests passés (`src/lib/decfast/__tests__/auth.test.ts`, `requests.test.ts`, `workflow.test.ts`, `validation.test.ts`, `pdf.test.ts`, `src/components/auth/__tests__/auth-views.test.tsx`, `src/components/citizen/__tests__/NewRequestView.test.tsx`).
-- Lint : aucune erreur ; avertissements préexistants de type `only-export-components` (fichiers `page.tsx`, `toaster.tsx`, `AppProvider.tsx`), `set-state-in-effect` et `exhaustive-deps` dans certains composants.
+- Lint : aucune erreur ; avertissements préexistants de type `only-export-components` (fichiers `page.tsx`, `toaster.tsx`, `AppProvider.tsx`, `NotificationsBell.tsx`), `set-state-in-effect` et `exhaustive-deps` dans certains composants.
 - Build : Next.js 16.5.3, 20 pages générées, aucune erreur.
+- Vérification visuelle du 26 décembre 2026 : aucun débordement horizontal ni erreur console en desktop 1440x900, tablette 768x1024 et mobile 390x844 sur les routes publiques, citoyennes et admin ; dialogues de type de document, de compte et de révocation, panneau « Accès test » (`Collapsible`), étape 3 de nouvelle demande (`Radio`, `FileInput`) et boutons de pagination vérifiés.
 
 ### Vérification visuelle et responsive
 
@@ -286,11 +295,28 @@ Le projet est un site Next.js sans dépendance serveur, déployable tel quel sur
 - **Sécurité de démonstration** : OTP fixe affiché à l'écran, mots de passe agents constants. Aucun envoi de SMS, e-mail ou notification externe.
 - **Hors périmètre** : paiement ou Mobile Money, vérification réelle d'identité ou de diplôme, connexion à l'ANIP, à la DEC ou à une base officielle, livraison ou retrait physiques, signature électronique officielle.
 - **Qualité** : pas de Playwright ni Lighthouse installés ni exécutés. Les tests Vitest et les vérifications manuelles/headless Chrome couvrent la logique et les principaux parcours et formats d'écran.
-- **Écarts assumés par rapport au brief** : shadcn/ui, Lucide, TanStack Query, Supabase et Playwright ne sont pas utilisés ; l'interface s'appuie sur les contrôles plats de `src/components/controls` (icônes Hugeicons) et sur l'état local décrit ci-dessus.
+- **Écarts assumés par rapport au brief** : shadcn/ui, Lucide, TanStack Query, Supabase et Playwright ne sont pas utilisés ; l'interface s'appuie sur les primitives accessibles `@ui-sdk/react` beta.26 habillées par le design system DEC Fast (icônes Hugeicons) et sur l'état local décrit ci-dessus.
 
 ## 10. Journal de reprise (à compléter à chaque session)
 
 Format d'entrée recommandé : date, objectif, décisions, fichiers modifiés, validations, prochaine étape.
+
+### 2026-12-26 : remplacement des éléments HTML natifs par les composants `@ui-sdk/react`
+
+- **Objectif** : éliminer tous les éléments HTML natifs restants dans les vues (boutons, textarea, radios, file inputs, selects, inputs, details/summary) au profit des composants `@ui-sdk/react` existants ou de nouveaux wrappers partagés, sans refaire l'interface ni modifier la logique métier.
+- **Décisions** :
+  - `@ui-sdk/core/layer.css` importé avant Tailwind dans `src/app/globals.css`, `web.css` non importé ; popups ui-sdk rendus dans le top layer et stylés par les classes `.dec-*`.
+  - Nouveaux wrappers partagés : `button.tsx` (`Button` avec `type="button"` par défaut, `pendingAnnouncement="Chargement"`), `textarea.tsx` (`Textarea` préfixant `.dec-field`), `radio.tsx` (`RadioGroup`, `Radio`, `RadioIndicator` avec indicateur sur `--surface`), `file-input.tsx` (`FileInput` exposant `inputLabel`, mutation DOM de l'input interne pour `aria-label` et `pointer-events:auto`, ré-export des sous-composants), `collapsible.tsx`.
+  - Wrappers existants refondus sur ui-sdk en conservant leurs APIs et libellés : `TextField` (`InputGroup`/`Input`), `SelectField` (prop `id` ajoutée), `Checkbox`, `Switch`, `Tabs`, `Dialog`, `Popover`, `DropdownMenu`, `Toaster`, `ActionButton` (délègue le rendu à `Button` en conservant idle/pending/success/error).
+  - Aucun changement dans `src/lib/decfast/`, les routes, permissions, textes de test ou comportements ; `FileInput` conserve la validation métier via `onValueChange`/`onReject`, les libellés `Fichier pour ...` / `Nouveau fichier pour ...` et les messages d'erreur existants.
+- **Réalisé** :
+  - Création de `button.tsx`, `textarea.tsx`, `radio.tsx`, `file-input.tsx`, `collapsible.tsx` et mise à jour de `src/components/controls/index.ts`.
+  - Migration des contrôles existants dans `src/components/controls/` et des vues : `NewRequestView`, `CitizenRequestDetailView`, `CitizenNotificationsView`, `CitizenRequestsView`, `DocumentTypeEditorDialog`, `AdminSettingsView`, `AdminRequestDetailView`, `AdminDocumentTypesView`, `AdminRequestsView`, `AdminAuditView`, `AdminAgentsView`, `CatalogView`, `DocumentTypeView`, `PublicShell`, `DashboardShell`, `NotificationsBell`, `CitizenAuthView`, `PasswordInput`, `request-parts`.
+  - Vérification par recherche : plus aucun `<button`, `<textarea`, `<select`, `<input`, `<details` ni `<summary>` dans `src/**/*.tsx`, plus de `bg-white`/`bg-black`/`shadow-[0_`/`ring-offset-white`/`backdrop-filter` dans `src`.
+- **Fichiers modifiés** : `src/app/globals.css`, `src/components/controls/*` (15 composants + `index.ts`), les vues listées ci-dessus et `README.md`. Fichiers ajoutés : `button.tsx`, `collapsible.tsx`, `file-input.tsx`, `radio.tsx`, `textarea.tsx`.
+- **Validations** : `npx tsc --noEmit` OK, `npm run test` 72/72 (7 fichiers) OK, `npm run lint` 0 erreur (avertissements préexistants uniquement, aucun nouveau), `npm run build` OK (20 pages). Contrôles CDP desktop 1440x900, tablette 768x1024 et mobile 390x844 sans débordement ni erreur console ; vérifications interactives des dialogues, du `Collapsible` « Accès test », de l'étape 3 de nouvelle demande (`Radio`, `FileInput`, input lié par `aria-label`) et de l'input fichier (`pointer-events: auto`).
+- **Prochaine étape** : commiter la migration après validation du propriétaire, puis éventuellement étendre les tests d'intégration aux nouveaux contrôles.
+- **Points de vigilance** : conserver les libellés et rôles attendus par les tests (`Fichier pour ...`, `Nouveau fichier pour ...`, boutons) ; ne pas réintroduire d'éléments HTML natifs dans les vues ; le wrapper `FileInput` s'appuie sur une ref et un `useLayoutEffect` pour exposer l'input interne, à conserver tant que ui-sdk ne fournit pas d'attribut d'accessibilité dédié ; le bouton de suppression `FileInputItemRemove` a pour nom accessible par défaut `Remove ${file.name}`.
 
 ### 2026-12-24 : harmonisation complète du design system et vérification responsive
 
@@ -319,7 +345,7 @@ Format d'entrée recommandé : date, objectif, décisions, fichiers modifiés, v
 - `src/app/globals.css` : source du design system (jetons + classes).
 - `src/components/layout/ui.tsx` : primitives partagées et constantes de classes.
 - `src/components/layout/PublicShell.tsx`, `src/components/dashboard/DashboardShell.tsx` : coquilles et navigations.
-- `src/components/controls/` : bibliothèque de contrôles.
+- `src/components/controls/` : bibliothèque de contrôles fondés sur `@ui-sdk/react` (wrapper `FileInput` avec `inputLabel`, `Radio`, `Button`, etc.).
 - `src/lib/decfast/service.ts`, `workflow.ts`, `permissions.ts`, `validation.ts`, `seed.ts`, `types.ts` : domaine métier.
 - `src/components/providers/AppProvider.tsx` : état global, persistance `localStorage`, actions.
 - `src/components/admin/`, `src/components/citizen/`, `src/components/public/`, `src/components/auth/` : vues par espace.

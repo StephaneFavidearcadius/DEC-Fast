@@ -4,6 +4,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Audit01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { useEffect, useMemo, useState } from 'react'
 
+import { Button } from '@/components/controls'
 import { TextField } from '@/components/controls/text-field'
 import { SelectField, type SelectFieldOption } from '@/components/controls/select'
 import { EmptyState, PageLead, PageLoading, Panel, StatusPill, linkClass, secondaryButtonClass } from '@/components/layout/ui'
@@ -180,13 +181,12 @@ export function AdminAuditView() {
             Les entrées les plus récentes apparaissent en premier.
           </p>
           {hasFilters ? (
-            <button
-              type="button"
+            <Button
               onClick={resetFilters}
               className={linkClass}
             >
               Réinitialiser les filtres
-            </button>
+            </Button>
           ) : null}
         </div>
       </Panel>
@@ -206,9 +206,9 @@ export function AdminAuditView() {
             title="Aucune entrée ne correspond à ces critères"
             description="Modifiez la ressource, l’action ou la recherche pour élargir les résultats."
           >
-            <button type="button" onClick={resetFilters} className={secondaryButtonClass}>
+            <Button onClick={resetFilters} className={secondaryButtonClass}>
               Réinitialiser les filtres
-            </button>
+            </Button>
           </EmptyState>
         </Panel>
       ) : (
@@ -267,22 +267,20 @@ export function AdminAuditView() {
                 Page {safePage} sur {totalPages} · {filtered.length} entrées
               </p>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
+                <Button
                   disabled={safePage <= 1}
                   onClick={() => setPage((current) => Math.max(1, current - 1))}
                   className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Précédent
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
                   className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Suivant
-                </button>
+                </Button>
               </div>
             </div>
           ) : null}

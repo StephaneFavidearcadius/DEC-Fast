@@ -12,7 +12,7 @@ import { useMemo, useState } from 'react'
 
 import { TextField } from '@/components/controls/text-field'
 import { SelectField } from '@/components/controls/select'
-import { Tabs, type TabOption } from '@/components/controls'
+import { Button, Tabs, type TabOption } from '@/components/controls'
 import { EmptyState, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
@@ -149,8 +149,7 @@ export function CitizenRequestsView() {
             title="Aucune demande ne correspond à ces critères"
             description="Modifiez le filtre de statut ou effacez la recherche pour retrouver l’ensemble de vos demandes."
           >
-            <button
-              type="button"
+            <Button
               onClick={() => {
                 setFilter('all')
                 setQuery('')
@@ -158,7 +157,7 @@ export function CitizenRequestsView() {
               className={secondaryButtonClass}
             >
               Réinitialiser les filtres
-            </button>
+            </Button>
           </EmptyState>
         </Panel>
       ) : (

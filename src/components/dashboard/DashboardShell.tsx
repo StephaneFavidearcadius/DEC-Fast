@@ -14,6 +14,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 
+import { Button } from '@/components/controls'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -99,17 +100,15 @@ function SidebarBody({
           <Brand compact={collapsed} />
         </Link>
         {showClose ? (
-          <button
-            type="button"
+          <Button
             onClick={onCloseMobile}
             aria-label="Fermer la navigation"
             className={`grid size-8 shrink-0 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
             <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
-          </button>
+          </Button>
         ) : (
-          <button
-            type="button"
+          <Button
             onClick={onToggleCollapsed}
             aria-label={collapsed ? 'Déployer la barre latérale' : 'Réduire la barre latérale'}
             aria-expanded={!collapsed}
@@ -117,7 +116,7 @@ function SidebarBody({
             className={`grid size-8 shrink-0 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
             <HugeiconsIcon icon={collapsed ? ArrowRight01Icon : ArrowLeft01Icon} className="size-4" />
-          </button>
+          </Button>
         )}
       </div>
 
@@ -203,15 +202,14 @@ function SidebarBody({
           ) : (
             <div className={`flex min-w-0 flex-1 items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>{identity}</div>
           )}
-          <button
-            type="button"
+          <Button
             onClick={onSignOut}
             aria-label="Se déconnecter"
             title="Se déconnecter"
             className={`grid size-8 shrink-0 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
             <HugeiconsIcon icon={Logout01Icon} className="size-4" />
-          </button>
+          </Button>
         </div>
       </div>
     </>
@@ -351,8 +349,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
 
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <button
-            type="button"
+          <Button
             aria-label="Fermer la navigation"
             onClick={closeMobile}
             className="absolute inset-0 cursor-default bg-[var(--overlay)]"
@@ -379,15 +376,14 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
         <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--header)]">
           <div className="flex min-h-[64px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-2.5">
-              <button
-                type="button"
+              <Button
                 onClick={() => setMobileOpen(true)}
                 aria-label="Ouvrir la navigation"
                 aria-expanded={mobileOpen}
                 className="grid size-10 shrink-0 place-items-center rounded-xl border border-[var(--line)] text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none lg:hidden"
               >
                 <HugeiconsIcon icon={Menu01Icon} className="size-5" />
-              </button>
+              </Button>
               <div className="min-w-0">
                 <p className="hidden text-[10.5px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase sm:block">
                   {area === 'citizen' ? 'Espace citoyen' : 'Back-office'}

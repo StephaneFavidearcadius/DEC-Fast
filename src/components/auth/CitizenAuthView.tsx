@@ -14,7 +14,7 @@ import {
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-import { ActionButton } from '@/components/controls'
+import { ActionButton, Button } from '@/components/controls'
 import { TextField, TextFieldError } from '@/components/controls/text-field'
 import { toast } from '@/components/controls/toaster'
 import { backLinkClass, errorTextClass, helperTextClass, textActionClass } from '@/components/layout/ui'
@@ -269,8 +269,7 @@ export function CitizenAuthView() {
           </ActionButton>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <button
-              type="button"
+            <Button
               onClick={() => {
                 setStep('npi')
                 setCode('')
@@ -280,16 +279,15 @@ export function CitizenAuthView() {
             >
               <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
               Modifier le NPI
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
               onClick={() => void resendOtp()}
               disabled={resending}
               className={`${textActionClass} disabled:opacity-50`}
             >
               <HugeiconsIcon icon={Refresh01Icon} className={`size-4 ${resending ? 'animate-spin motion-reduce:animate-none' : ''}`} />
               {resending ? 'Nouveau code en cours' : 'Demander un nouveau code'}
-            </button>
+            </Button>
           </div>
 
           <p className={authHintClass}>

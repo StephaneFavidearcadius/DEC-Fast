@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 
+import { Button } from '@/components/controls'
 import { TextField } from '@/components/controls/text-field'
 import { SelectField, type SelectFieldOption } from '@/components/controls/select'
 import { EmptyState, PageLead, PageLoading, Panel, linkClass, secondaryButtonClass } from '@/components/layout/ui'
@@ -156,8 +157,7 @@ export function AdminRequestsView() {
             {hasActiveFilters ? ` sur ${requests.length} au total` : ''}.
           </p>
           {hasActiveFilters ? (
-            <button
-              type="button"
+            <Button
               onClick={() => {
                 setStatus('all')
                 setTypeId('all')
@@ -166,7 +166,7 @@ export function AdminRequestsView() {
               className={linkClass}
             >
               Réinitialiser les filtres
-            </button>
+            </Button>
           ) : null}
         </div>
       </Panel>
@@ -183,8 +183,7 @@ export function AdminRequestsView() {
             }
           >
             {hasActiveFilters ? (
-              <button
-                type="button"
+              <Button
                 onClick={() => {
                   setStatus('all')
                   setTypeId('all')
@@ -193,7 +192,7 @@ export function AdminRequestsView() {
                 className={secondaryButtonClass}
               >
                 Réinitialiser les filtres
-              </button>
+              </Button>
             ) : null}
           </EmptyState>
         </Panel>
@@ -272,22 +271,20 @@ export function AdminRequestsView() {
                 Page {safePage} sur {totalPages} · {filtered.length} demandes
               </p>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
+                <Button
                   disabled={safePage <= 1}
                   onClick={() => setPage((current) => Math.max(1, current - 1))}
                   className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Précédent
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
                   className={`${secondaryButtonClass} dec-btn-sm`}
                 >
                   Suivant
-                </button>
+                </Button>
               </div>
             </div>
           ) : null}

@@ -17,7 +17,16 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { ActionButton } from '@/components/controls'
+import {
+  ActionButton,
+  Button,
+  FileInput,
+  FileInputTrigger,
+  Radio,
+  RadioGroup,
+  RadioIndicator,
+  Textarea,
+} from '@/components/controls'
 import { SelectField, type SelectFieldOption } from '@/components/controls/select'
 import { TextField } from '@/components/controls/text-field'
 import { toast } from '@/components/controls/toaster'
@@ -340,14 +349,10 @@ export function NewRequestView() {
               vous l’aviez laissée. Ce brouillon reste uniquement dans ce navigateur.
             </span>
           </span>
-          <button
-            type="button"
-            onClick={clearDraft}
-            className={`${secondaryButtonClass} dec-btn-sm`}
-          >
+          <Button onClick={clearDraft} className={`${secondaryButtonClass} dec-btn-sm`}>
             <HugeiconsIcon icon={Delete02Icon} className="size-3.5" />
             Recommencer
-          </button>
+          </Button>
         </div>
       ) : null}
 
@@ -357,8 +362,7 @@ export function NewRequestView() {
           const current = item.step === step
           return (
             <li key={item.step}>
-              <button
-                type="button"
+              <Button
                 disabled={item.step > step}
                 onClick={() => {
                   if (item.step < step) {
@@ -392,7 +396,7 @@ export function NewRequestView() {
                   </span>
                   <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">{item.hint}</span>
                 </span>
-              </button>
+              </Button>
             </li>
           )
         })}
@@ -417,9 +421,8 @@ export function NewRequestView() {
                 {activeTypes.map((item) => {
                   const selected = item.id === typeId
                   return (
-                    <button
+                    <Button
                       key={item.id}
-                      type="button"
                       onClick={() => chooseType(item)}
                       aria-pressed={selected}
                       className={`flex h-full flex-col rounded-2xl border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
@@ -451,7 +454,7 @@ export function NewRequestView() {
                         {item.requiredDocuments.filter((doc) => doc.required).length > 1 ? 's' : ''} obligatoire
                         {item.requiredDocuments.filter((doc) => doc.required).length > 1 ? 's' : ''}
                       </span>
-                    </button>
+                    </Button>
                   )
                 })}
               </div>
@@ -499,7 +502,12 @@ export function NewRequestView() {
 
               <fieldset className="mt-5">
                 <legend className="text-[12.5px] font-semibold text-[var(--ink)]">Mode de récupération du document</legend>
-                <div className="mt-2 flex flex-col gap-2">
+                <RadioGroup
+                  name="retrievalMethod"
+                  value={retrieval === 'digital' ? 'digital' : ''}
+                  onValueChange={(value) => setRetrieval(value as RetrievalMethod)}
+                  className="mt-2 flex flex-col gap-2"
+                >
                   {type.allowedRetrievalMethods.map((method) => {
                     const operational = method === 'digital'
                     const checked = retrieval === method && operational
@@ -510,15 +518,9 @@ export function NewRequestView() {
                           checked ? 'border-[var(--brand)] bg-[var(--brand-soft)]' : 'border-[var(--line)] bg-[var(--surface)]'
                         } ${operational ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'}`}
                       >
-                        <input
-                          type="radio"
-                          name="retrievalMethod"
-                          value={method}
-                          checked={checked}
-                          disabled={!operational}
-                          onChange={() => setRetrieval(method)}
-                          className="mt-1 size-4 accent-[var(--brand)]"
-                        />
+                        <Radio value={method} disabled={!operational}>
+                          <RadioIndicator keepMounted />
+                        </Radio>
                         <span className="min-w-0">
                           <span className="block text-[13.5px] font-semibold text-[var(--ink)]">
                             {RETRIEVAL_LABELS[method]}
@@ -535,7 +537,7 @@ export function NewRequestView() {
                       </label>
                     )
                   })}
-                </div>
+                </RadioGroup>
               </fieldset>
 
               <div className="mt-6">
@@ -585,32 +587,36 @@ export function NewRequestView() {
                                 <span className="block text-[11px] text-[var(--muted)]">{formatBytes(picked.fileSize)}</span>
                               </span>
                             </span>
-                            <button
-                              type="button"
+                            <Button
                               onClick={() => removeFile(requirement.code)}
                               className="dec-btn dec-btn-ghost-danger dec-btn-sm"
                             >
                               <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
                               Retirer
-                            </button>
+                            </Button>
                           </div>
                         ) : null}
 
                         <div className="mt-3 flex flex-wrap items-center gap-2">
-                          <label className="dec-btn dec-btn-secondary dec-btn-sm dec-file-trigger">
-                            <HugeiconsIcon icon={picked ? Upload04Icon : FileUploadIcon} className="size-4" />
-                            {picked ? 'Remplacer le fichier' : 'Choisir un fichier'}
-                            <input
-                              type="file"
-                              accept={accept}
-                              className="sr-only"
-                              aria-label={`Fichier pour ${requirement.label}`}
-                              onChange={(event) => {
-                                handleFile(requirement, event.target.files?.[0])
-                                event.target.value = ''
-                              }}
-                            />
-                          </label>
+                          <FileInput
+                            inputLabel={`Fichier pour ${requirement.label}`}
+                            accept={accept}
+                            multiple={false}
+                            onValueChange={(_files, details) => {
+                              const file = details.added[0]
+                              if (file) handleFile(requirement, file)
+                            }}
+                            onReject={(rejected) => {
+                              const file = rejected[0]?.file
+                              if (file) handleFile(requirement, file)
+                            }}
+                            className="inline-flex"
+                          >
+                            <FileInputTrigger className="dec-btn dec-btn-secondary dec-btn-sm dec-file-trigger">
+                              <HugeiconsIcon icon={picked ? Upload04Icon : FileUploadIcon} className="size-4" />
+                              {picked ? 'Remplacer le fichier' : 'Choisir un fichier'}
+                            </FileInputTrigger>
+                          </FileInput>
                           <span className="text-[11.5px] text-[var(--muted)]">PDF, JPG ou PNG</span>
                         </div>
 
@@ -656,8 +662,7 @@ export function NewRequestView() {
                 <div className="mt-2">
                   <RequestDataGrid type={type} data={data} />
                 </div>
-                <button
-                  type="button"
+                <Button
                   onClick={() => {
                     setFormError('')
                     setStep(2)
@@ -665,7 +670,7 @@ export function NewRequestView() {
                   className={`${textActionClass} mt-2`}
                 >
                   Modifier les informations
-                </button>
+                </Button>
               </section>
 
               <section className="mt-5">
@@ -697,8 +702,7 @@ export function NewRequestView() {
                     )
                   })}
                 </ul>
-                <button
-                  type="button"
+                <Button
                   onClick={() => {
                     setFormError('')
                     setStep(3)
@@ -706,7 +710,7 @@ export function NewRequestView() {
                   className={`${textActionClass} mt-2`}
                 >
                   Modifier les pièces
-                </button>
+                </Button>
               </section>
 
               <div className="mt-5">
@@ -719,19 +723,19 @@ export function NewRequestView() {
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-5">
             {step > 1 ? (
-              <button type="button" onClick={goPrevious} className={secondaryButtonClass}>
+              <Button onClick={goPrevious} className={secondaryButtonClass}>
                 <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
                 Étape précédente
-              </button>
+              </Button>
             ) : (
               <span className="text-[12px] text-[var(--muted)]">Étape 1 sur 4</span>
             )}
 
             {step < 4 ? (
-              <button type="button" onClick={goNext} className={primaryButtonClass}>
+              <Button onClick={goNext} className={primaryButtonClass}>
                 Continuer
                 <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
-              </button>
+              </Button>
             ) : (
               <ActionButton
                 type="button"
@@ -875,15 +879,15 @@ function DynamicField({
         <label htmlFor={id} className={fieldLabelClass}>
           {label}
         </label>
-        <textarea
+        <Textarea
           id={id}
           name={field.key}
           rows={4}
           value={value}
           placeholder={field.placeholder}
-          onChange={(event) => onChange(event.target.value)}
+          onValueChange={onChange}
           aria-invalid={error ? true : undefined}
-          className="dec-field min-h-[6rem] resize-y leading-relaxed"
+          className="min-h-[6rem] resize-y leading-relaxed"
         />
         {field.help ? <p className={helperTextClass}>{field.help}</p> : null}
         {error ? (

@@ -5,7 +5,7 @@ import { CheckmarkCircle02Icon, InboxIcon, Notification01Icon } from '@hugeicons
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
-import { Tabs, type TabOption } from '@/components/controls'
+import { Button, Tabs, type TabOption } from '@/components/controls'
 import { toast } from '@/components/controls/toaster'
 import { EmptyState, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
 import { notificationIcon } from '@/components/dashboard/NotificationsBell'
@@ -95,10 +95,10 @@ export function CitizenNotificationsView() {
         description="Chaque changement important de statut, demande de complément, document disponible ou observation du service vous est notifié ici."
       >
         {unreadCount > 0 ? (
-          <button type="button" onClick={() => void markAll()} disabled={markingAll} className={secondaryButtonClass}>
+          <Button onClick={() => void markAll()} disabled={markingAll} className={secondaryButtonClass}>
             <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
             {markingAll ? 'Mise à jour' : 'Tout marquer comme lu'}
-          </button>
+          </Button>
         ) : null}
       </PageLead>
 
@@ -131,9 +131,9 @@ export function CitizenNotificationsView() {
             }
           >
             {filter !== 'all' ? (
-              <button type="button" onClick={() => setFilter('all')} className={primaryButtonClass}>
+              <Button onClick={() => setFilter('all')} className={primaryButtonClass}>
                 Afficher toutes les notifications
-              </button>
+              </Button>
             ) : null}
           </EmptyState>
         </Panel>
@@ -167,18 +167,16 @@ export function CitizenNotificationsView() {
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-stretch">
                     {notification.requestId ? (
-                      <button
-                        type="button"
+                      <Button
                         disabled={busyId === notification.id}
                         onClick={() => void openNotification(notification)}
                         className={`${primaryButtonClass} dec-btn-sm`}
                       >
                         Ouvrir le dossier
-                      </button>
+                      </Button>
                     ) : null}
                     {unread ? (
-                      <button
-                        type="button"
+                      <Button
                         disabled={busyId === notification.id}
                         onClick={() => {
                           setBusyId(notification.id)
@@ -188,7 +186,7 @@ export function CitizenNotificationsView() {
                       >
                         <HugeiconsIcon icon={Notification01Icon} className="size-3.5" />
                         Marquer comme lue
-                      </button>
+                      </Button>
                     ) : null}
                   </div>
                 </div>

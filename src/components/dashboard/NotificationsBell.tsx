@@ -15,6 +15,7 @@ import {
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+import { Button } from '@/components/controls'
 import {
   Popover,
   PopoverClose,
@@ -131,8 +132,7 @@ export function NotificationsBell() {
           <ul className="mt-4 flex max-h-[360px] flex-col gap-2 overflow-y-auto pr-0.5">
             {preview.map((notification) => (
               <li key={notification.id}>
-                <button
-                  type="button"
+                <Button
                   disabled={busyId === notification.id}
                   onClick={() => void openNotification(notification)}
                   className={`flex w-full items-start gap-3 rounded-2xl px-2.5 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
@@ -150,7 +150,7 @@ export function NotificationsBell() {
                     <span className="mt-0.5 line-clamp-2 block text-[12px] leading-relaxed text-[var(--muted)]">{notification.body}</span>
                     <span className="mt-1 block text-[11px] font-medium text-[var(--faint)]">{timeAgo(notification.createdAt)}</span>
                   </span>
-                </button>
+                </Button>
               </li>
             ))}
           </ul>

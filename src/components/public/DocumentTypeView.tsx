@@ -13,6 +13,7 @@ import {
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 
+import { Button } from '@/components/controls'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import { EmptyState, InfoNote, PageLead, PageLoading, Panel, backLinkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
@@ -73,10 +74,10 @@ export function DocumentTypeView() {
         title={type.name}
         description={type.description}
       >
-        <button type="button" onClick={startRequest} className={`${primaryButtonClass} dec-btn-lg`}>
+        <Button onClick={startRequest} className={`${primaryButtonClass} dec-btn-lg`}>
           {session?.role === 'citizen' ? 'Déposer une demande' : 'Commencer une demande'}
           <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
-        </button>
+        </Button>
         <p className="text-center text-[12px] text-[var(--muted)] lg:text-right">
           {session?.role === 'citizen'
             ? 'Vous serez dirigé vers le formulaire de demande.'

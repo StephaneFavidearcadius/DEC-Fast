@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
 
+import { Button, Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/controls'
 import { useApp } from '@/components/providers/AppProvider'
 
 import { Brand } from './theme-options'
@@ -74,8 +75,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
             <Link href={spaceHref} className={`${primaryButtonClass} hidden sm:inline-flex`}>
               {spaceLabel}
             </Link>
-            <button
-              type="button"
+            <Button
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-controls="menu-public-mobile"
@@ -83,7 +83,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               className="grid size-10 place-items-center rounded-xl border border-[var(--line)] text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none lg:hidden"
             >
               <HugeiconsIcon icon={menuOpen ? Cancel01Icon : Menu01Icon} className="size-5" />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -169,11 +169,11 @@ export function PublicShell({ children }: { children: ReactNode }) {
         <div className="border-t border-[var(--line)]">
           <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[12px] text-[var(--faint)] sm:px-6 lg:px-8">
             <span>DEC Fast · Diplômes et attestations</span>
-            <details className="relative">
-              <summary className="cursor-pointer list-none rounded-full px-2 py-1 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+            <Collapsible className="relative">
+              <CollapsibleTrigger className="cursor-pointer rounded-full px-2 py-1 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none">
                 Accès test
-              </summary>
-              <div className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[var(--popover-shadow)]">
+              </CollapsibleTrigger>
+              <CollapsiblePanel className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[var(--popover-shadow)]">
                 <p className="font-semibold text-[var(--ink)]">Accès test</p>
                 <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
                   <dt>Citoyen</dt>
@@ -187,8 +187,8 @@ export function PublicShell({ children }: { children: ReactNode }) {
                   <dt>Mot de passe</dt>
                   <dd className="font-medium text-[var(--ink)]">DecFast2026!</dd>
                 </dl>
-              </div>
-            </details>
+              </CollapsiblePanel>
+            </Collapsible>
           </div>
         </div>
       </footer>

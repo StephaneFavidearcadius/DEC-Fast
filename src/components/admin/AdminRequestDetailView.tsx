@@ -22,7 +22,7 @@ import {
 import Link from 'next/link'
 import { useMemo, useState, type FormEvent } from 'react'
 
-import { Tabs, type TabOption } from '@/components/controls'
+import { ActionButton, Button, Tabs, Textarea, type TabOption } from '@/components/controls'
 import {
   Dialog,
   DialogClose,
@@ -32,7 +32,6 @@ import {
   DialogIcon,
   DialogTitle,
 } from '@/components/controls/dialog'
-import { ActionButton } from '@/components/controls'
 import { toast } from '@/components/controls/toaster'
 import {
   backLinkClass,
@@ -308,15 +307,14 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-2.5">
                 <RequestStatusPill status={request.status} />
-                <button
-                  type="button"
+                <Button
                   onClick={() => void copyReference(request.reference, 'Référence de demande')}
                   className="dec-ref-pill"
                   title="Copier la référence de demande"
                 >
                   <span className="font-mono tabular-nums">{request.reference}</span>
                   <HugeiconsIcon icon={copied ? CheckmarkCircle02Icon : Copy01Icon} className="size-3.5 text-[var(--brand-ink)]" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -429,28 +427,27 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                         <label htmlFor={`review-note-${document.id}`} className={fieldLabelClass}>
                           Observation sur cette pièce (facultative)
                         </label>
-                        <textarea
+                        <Textarea
                           id={`review-note-${document.id}`}
                           rows={2}
                           value={noteValue}
-                          onChange={(event) => setDocNotes((current) => ({ ...current, [document.id]: event.target.value }))}
+                          onValueChange={(next) => setDocNotes((current) => ({ ...current, [document.id]: next }))}
                           placeholder="Ex. : document lisible et cohérent avec la demande."
-                          className="dec-field min-h-[4rem] resize-y leading-relaxed"
+                          className="min-h-[4rem] resize-y leading-relaxed"
                         />
                         <div className="mt-2 flex flex-wrap gap-2">
                           {DOCUMENT_REVIEW_ACTIONS.map((item) => {
                             const busy = docBusy === `${document.id}:${item.status}`
                             const current = document.status === item.status
                             return (
-                              <button
+                              <Button
                                 key={item.status}
-                                type="button"
                                 disabled={docBusy !== null || current}
                                 onClick={() => void reviewDocument(document, item.status)}
                                 className={`dec-btn dec-btn-sm ${item.className}`}
                               >
                                 {busy ? 'Enregistrement…' : current ? `${item.label} (actuel)` : item.label}
-                              </button>
+                              </Button>
                             )
                           })}
                         </div>
@@ -513,16 +510,16 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                 <label htmlFor="staff-comment" className={fieldLabelClass}>
                   Ajouter un commentaire
                 </label>
-                <textarea
+                <Textarea
                   id="staff-comment"
                   rows={3}
                   value={commentBody}
-                  onChange={(event) => {
-                    setCommentBody(event.target.value)
+                  onValueChange={(next) => {
+                    setCommentBody(next)
                     if (commentError) setCommentError('')
                   }}
                   placeholder="Observation, demande de précision ou note de suivi interne."
-                  className="dec-field min-h-[5.5rem] resize-y leading-relaxed"
+                  className="min-h-[5.5rem] resize-y leading-relaxed"
                 />
                 {commentError ? (
                   <p role="alert" className={errorTextClass}>
@@ -542,10 +539,10 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       />
                     </div>
                   </div>
-                  <button type="submit" disabled={commentBusy || commentBody.trim().length < 3} className={primaryButtonClass}>
+                  <Button type="submit" disabled={commentBusy || commentBody.trim().length < 3} className={primaryButtonClass}>
                     <HugeiconsIcon icon={Note01Icon} className="size-4" />
                     {commentBusy ? 'Enregistrement' : 'Publier le commentaire'}
-                  </button>
+                  </Button>
                 </div>
               </form>
             ) : null}
@@ -607,13 +604,12 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
               <div className="mt-4 flex flex-col gap-2.5">
                 {actions.map((action) => (
                   <div key={action.id}>
-                    <button
-                      type="button"
+                    <Button
                       onClick={() => openAction(action.id)}
                       className={`${ACTION_BUTTON[action.tone]} w-full`}
                     >
                       {action.label}
-                    </button>
+                    </Button>
                     <p className="mt-1 px-1 text-[11.5px] leading-snug text-[var(--muted)]">{action.description}</p>
                   </div>
                 ))}
@@ -654,15 +650,14 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       <code className="min-w-0 flex-1 truncate rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 font-mono text-[11.5px]">
                         {issued.verificationToken}
                       </code>
-                      <button
-                        type="button"
+                      <Button
                         onClick={() => void copyReference(issued.verificationToken, 'Jeton de vérification')}
                         aria-label="Copier le jeton de vérification"
                         title="Copier le jeton"
                         className="dec-btn dec-btn-secondary dec-btn-icon dec-btn-icon-sm"
                       >
                         <HugeiconsIcon icon={Copy01Icon} className="size-3.5" />
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -697,8 +692,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       Page publique de vérification
                     </Link>
                     {canRevoke ? (
-                      <button
-                        type="button"
+                      <Button
                         onClick={() => {
                           setRevokeOpen(true)
                           setRevokeReason('')
@@ -708,7 +702,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       >
                         <HugeiconsIcon icon={SecurityCheckIcon} className="size-4" />
                         Révoquer le document
-                      </button>
+                      </Button>
                     ) : null}
                   </div>
                 )}
@@ -796,18 +790,18 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       <span className="ml-1 font-normal text-[var(--muted)]">(facultatif)</span>
                     )}
                   </label>
-                  <textarea
+                  <Textarea
                     id="action-comment"
                     rows={4}
                     autoFocus
                     value={actionComment}
-                    onChange={(event) => {
-                      setActionComment(event.target.value)
+                    onValueChange={(next) => {
+                      setActionComment(next)
                       if (actionError) setActionError('')
                     }}
                     placeholder={actionDef.commentPlaceholder}
                     aria-invalid={actionError ? true : undefined}
-                    className="dec-field min-h-[6rem] resize-y leading-relaxed"
+                    className="min-h-[6rem] resize-y leading-relaxed"
                   />
                   <p className={helperTextClass}>
                     {actionDef.requiresComment
@@ -883,17 +877,17 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             <label htmlFor="revoke-reason" className={fieldLabelClass}>
               Motif de la révocation <span className="text-[var(--brand-ink)]">*</span>
             </label>
-            <textarea
+            <Textarea
               id="revoke-reason"
               rows={3}
               value={revokeReason}
-              onChange={(event) => {
-                setRevokeReason(event.target.value)
+              onValueChange={(next) => {
+                setRevokeReason(next)
                 if (revokeError) setRevokeError('')
               }}
               placeholder="Ex. : erreur constatée dans les informations du document."
               aria-invalid={revokeError ? true : undefined}
-              className="dec-field min-h-[5.5rem] resize-y leading-relaxed"
+              className="min-h-[5.5rem] resize-y leading-relaxed"
             />
             {revokeError ? (
               <p role="alert" className={errorTextClass}>
@@ -912,14 +906,13 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             >
               Annuler
             </DialogClose>
-            <button
-              type="button"
+            <Button
               onClick={() => void confirmRevoke()}
               disabled={revokeBusy || revokeReason.trim().length < 4}
               className={dangerButtonClass}
             >
               {revokeBusy ? 'Révocation en cours' : 'Confirmer la révocation'}
-            </button>
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

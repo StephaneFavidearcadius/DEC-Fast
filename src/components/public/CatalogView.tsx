@@ -5,7 +5,7 @@ import { ArrowRight01Icon, Clock01Icon, FileValidationIcon, Search01Icon } from 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
-import { Tabs, type TabOption } from '@/components/controls'
+import { Button, Tabs, type TabOption } from '@/components/controls'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import { EmptyState, InfoNote, PageLead, PageLoading, Panel, primaryButtonClass, secondaryButtonClass, textActionClass } from '@/components/layout/ui'
@@ -64,9 +64,9 @@ export function CatalogView() {
           title="Aucun document dans cette catégorie"
           description="Un administrateur peut activer ou configurer les types de documents depuis le back-office."
         >
-          <button type="button" onClick={() => setCategory('all')} className={secondaryButtonClass}>
+          <Button onClick={() => setCategory('all')} className={secondaryButtonClass}>
             Afficher tous les documents
-          </button>
+          </Button>
         </EmptyState>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">

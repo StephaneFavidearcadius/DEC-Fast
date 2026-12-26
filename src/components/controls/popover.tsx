@@ -1,55 +1,17 @@
 'use client'
 
 import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ButtonHTMLAttributes,
-  type ReactNode,
-} from 'react'
-
-type PopoverContextValue = {
-  open: boolean
-  setOpen: (open: boolean) => void
-}
-
-const PopoverContext = createContext<PopoverContextValue | null>(null)
-
-function usePopoverContext() {
-  const context = useContext(PopoverContext)
-  if (!context) throw new Error('Les composants Popover doivent être utilisés dans <Popover>.')
-  return context
-}
+  Popover as PopoverPrimitive,
+  PopoverClose as PopoverClosePrimitive,
+  PopoverContent as PopoverContentPrimitive,
+  PopoverDescription as PopoverDescriptionPrimitive,
+  PopoverTitle as PopoverTitlePrimitive,
+  PopoverTrigger as PopoverTriggerPrimitive,
+} from '@ui-sdk/react/popover'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 export function Popover({ children }: { children?: ReactNode }) {
-  const [open, setOpen] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!open) return
-    const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open])
-
-  return (
-    <PopoverContext.Provider value={{ open, setOpen }}>
-      <div ref={rootRef} className="relative inline-flex">
-        {children}
-      </div>
-    </PopoverContext.Provider>
-  )
+  return <PopoverPrimitive>{children}</PopoverPrimitive>
 }
 
 export type PopoverTriggerProps = {
@@ -58,21 +20,15 @@ export type PopoverTriggerProps = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>
 
 export function PopoverTrigger({ children, className = '', type = 'button', onClick, ...rest }: PopoverTriggerProps) {
-  const { open, setOpen } = usePopoverContext()
   return (
-    <button
+    <PopoverTriggerPrimitive
       {...rest}
       type={type}
-      aria-haspopup="dialog"
-      aria-expanded={open}
-      onClick={(event) => {
-        onClick?.(event)
-        setOpen(!open)
-      }}
+      onClick={onClick}
       className={`dec-btn dec-btn-secondary dec-btn-icon [&_svg]:size-[18px] ${className}`}
     >
       {children}
-    </button>
+    </PopoverTriggerPrimitive>
   )
 }
 
@@ -92,27 +48,32 @@ export function PopoverContent({
   side = 'bottom',
   sideOffset = 8,
 }: PopoverContentProps) {
-  const { open } = usePopoverContext()
-  if (!open) return null
-  const alignment = align === 'end' ? 'right-0' : align === 'center' ? 'left-1/2 -translate-x-1/2' : 'left-0'
-  const vertical = side === 'top' ? 'bottom-full' : 'top-full'
   return (
-    <div
-      role="dialog"
-      style={side === 'top' ? { marginBottom: sideOffset } : { marginTop: sideOffset }}
-      className={`absolute z-50 rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-[var(--ink)] shadow-[var(--popover-shadow)] ${vertical} ${alignment} ${className}`}
+    <PopoverContentPrimitive
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      className={`z-50 rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-[var(--ink)] shadow-[var(--popover-shadow)] ${className}`}
     >
       {children}
-    </div>
+    </PopoverContentPrimitive>
   )
 }
 
 export function PopoverTitle({ children, className = '' }: { children?: ReactNode; className?: string }) {
-  return <h2 className={`text-[15px] leading-snug font-semibold tracking-[-0.01em] ${className}`}>{children}</h2>
+  return (
+    <PopoverTitlePrimitive className={`text-[15px] leading-snug font-semibold tracking-[-0.01em] ${className}`}>
+      {children}
+    </PopoverTitlePrimitive>
+  )
 }
 
 export function PopoverDescription({ children, className = '' }: { children?: ReactNode; className?: string }) {
-  return <p className={`mt-0.5 text-[12px] leading-relaxed text-[var(--muted)] ${className}`}>{children}</p>
+  return (
+    <PopoverDescriptionPrimitive className={`mt-0.5 text-[12px] leading-relaxed text-[var(--muted)] ${className}`}>
+      {children}
+    </PopoverDescriptionPrimitive>
+  )
 }
 
 export type PopoverCloseProps = {
@@ -132,19 +93,15 @@ export function PopoverClose({
   type = 'button',
   ...rest
 }: PopoverCloseProps) {
-  const { setOpen } = usePopoverContext()
   return (
-    <button
+    <PopoverClosePrimitive
       {...rest}
       type={type}
       disabled={disabled}
-      onClick={(event) => {
-        onClick?.(event)
-        setOpen(false)
-      }}
+      onClick={onClick}
       className={`dec-btn dec-btn-sm ${variant === 'solid' ? 'dec-btn-primary' : 'dec-btn-ghost'} ${className}`}
     >
       {children}
-    </button>
+    </PopoverClosePrimitive>
   )
 }

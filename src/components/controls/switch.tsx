@@ -1,5 +1,7 @@
 'use client'
 
+import { Switch as SwitchPrimitive, SwitchThumb } from '@ui-sdk/react/switch'
+
 export type SwitchProps = {
   checked?: boolean
   onChange?: (checked: boolean) => void
@@ -14,9 +16,9 @@ export type SwitchProps = {
 }
 
 const TRACK: Record<'sm' | 'md' | 'lg', { track: string; knob: string; on: string }> = {
-  sm: { track: 'h-5 w-9', knob: 'size-4', on: 'translate-x-4' },
-  md: { track: 'h-6 w-11', knob: 'size-5', on: 'translate-x-5' },
-  lg: { track: 'h-7 w-12', knob: 'size-6', on: 'translate-x-[22px]' },
+  sm: { track: 'h-5 w-9', knob: 'size-4', on: 'data-[checked]:translate-x-4' },
+  md: { track: 'h-6 w-11', knob: 'size-5', on: 'data-[checked]:translate-x-5' },
+  lg: { track: 'h-7 w-12', knob: 'size-6', on: 'data-[checked]:translate-x-[22px]' },
 }
 
 export function Switch({
@@ -28,41 +30,36 @@ export function Switch({
   size = 'md',
   labelSide = 'right',
   disabled = false,
+  name,
 }: SwitchProps) {
   const sizing = TRACK[size]
   const activeStyle = checked && color ? { backgroundColor: color, borderColor: color } : undefined
 
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label || undefined}
-      disabled={disabled}
-      onClick={() => onChange?.(!checked)}
-      className={`flex max-w-full cursor-pointer items-start gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
-        labelSide === 'left' ? 'flex-row-reverse justify-end text-right' : ''
-      }`}
+    <label
+      className={`flex max-w-full items-start gap-3 rounded-xl text-left ${
+        disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
+      } ${labelSide === 'left' ? 'flex-row-reverse justify-end text-right' : ''}`}
     >
-      <span
-        aria-hidden
+      <SwitchPrimitive
+        checked={checked}
+        onCheckedChange={(next) => onChange?.(next === true)}
+        disabled={disabled}
+        name={name}
+        aria-label={label || undefined}
         style={activeStyle}
-        className={`relative mt-0.5 inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors ${
-          sizing.track
-        } ${checked ? 'border-[var(--brand)] bg-[var(--brand)]' : 'border-[var(--line-strong)] bg-[var(--soft-strong)]'}`}
+        className={`relative mt-0.5 inline-flex shrink-0 cursor-pointer items-center rounded-full border p-0.5 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:outline-none data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[unchecked]:border-[var(--line-strong)] data-[unchecked]:bg-[var(--soft-strong)] disabled:cursor-not-allowed ${sizing.track}`}
       >
-        <span
-          className={`block rounded-full bg-[var(--surface)] shadow-[var(--knob-shadow)] transition-transform ${sizing.knob} ${
-            checked ? sizing.on : 'translate-x-0'
-          }`}
+        <SwitchThumb
+          className={`block rounded-full bg-[var(--surface)] shadow-[var(--knob-shadow)] transition-transform data-[unchecked]:translate-x-0 ${sizing.knob} ${sizing.on}`}
         />
-      </span>
+      </SwitchPrimitive>
       <span className="min-w-0">
         <span className="block text-[13px] leading-snug font-semibold text-[var(--ink)]">{label}</span>
         {description ? (
           <span className="mt-0.5 block text-[11.5px] leading-relaxed text-[var(--muted)]">{description}</span>
         ) : null}
       </span>
-    </button>
+    </label>
   )
 }

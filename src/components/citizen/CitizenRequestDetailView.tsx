@@ -20,6 +20,7 @@ import {
 import Link from 'next/link'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 
+import { Button, FileInput, FileInputTrigger } from '@/components/controls'
 import { toast } from '@/components/controls/toaster'
 import {
   backLinkClass,
@@ -188,15 +189,14 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-2.5">
                 <RequestStatusPill status={request.status} />
-                <button
-                  type="button"
+                <Button
                   onClick={() => void copyReference()}
                   className="dec-ref-pill"
                   title="Copier la référence"
                 >
                   <span className="font-mono tabular-nums">{request.reference}</span>
                   <HugeiconsIcon icon={copied ? CheckmarkCircle02Icon : Copy01Icon} className="size-3.5 text-[var(--brand-ink)]" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -351,28 +351,32 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                               Actuelle : {existing ? existing.originalFilename : 'aucune pièce'}
                             </p>
                           </div>
-                          <label className="dec-btn dec-btn-secondary dec-btn-sm dec-file-trigger">
-                            <HugeiconsIcon icon={file ? Upload04Icon : FileUploadIcon} className="size-3.5" />
-                            {file ? 'Remplacer' : 'Choisir un fichier'}
-                            <input
-                              type="file"
-                              className="sr-only"
-                              accept={requirement.accept.map((extension) => `.${extension}`).join(',')}
-                              aria-label={`Nouveau fichier pour ${requirement.label}`}
-                              onChange={(event) => {
-                                handleFile(requirement, event.target.files?.[0])
-                                event.target.value = ''
-                              }}
-                            />
-                          </label>
+                          <FileInput
+                            inputLabel={`Nouveau fichier pour ${requirement.label}`}
+                            accept={requirement.accept.map((extension) => `.${extension}`).join(',')}
+                            multiple={false}
+                            onValueChange={(_files, details) => {
+                              const nextFile = details.added[0]
+                              if (nextFile) handleFile(requirement, nextFile)
+                            }}
+                            onReject={(rejected) => {
+                              const nextFile = rejected[0]?.file
+                              if (nextFile) handleFile(requirement, nextFile)
+                            }}
+                            className="inline-flex"
+                          >
+                            <FileInputTrigger className="dec-btn dec-btn-secondary dec-btn-sm dec-file-trigger">
+                              <HugeiconsIcon icon={file ? Upload04Icon : FileUploadIcon} className="size-3.5" />
+                              {file ? 'Remplacer' : 'Choisir un fichier'}
+                            </FileInputTrigger>
+                          </FileInput>
                         </div>
                         {file ? (
                           <p className="mt-2 flex items-center gap-2 text-[12px] text-[var(--ink)]">
                             <HugeiconsIcon icon={Attachment01Icon} className="size-3.5 text-[var(--brand-ink)]" />
                             <span className="truncate font-medium">{file.originalFilename}</span>
                             <span className="text-[var(--muted)]">({formatBytes(file.fileSize)})</span>
-                            <button
-                              type="button"
+                            <Button
                               onClick={() =>
                                 setPicked((current) => {
                                   const next = { ...current }
@@ -384,7 +388,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                             >
                               <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
                               Annuler
-                            </button>
+                            </Button>
                           </p>
                         ) : null}
                         {error ? (
@@ -396,14 +400,14 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                     )
                   })}
                 </div>
-                <button
+                <Button
                   type="submit"
                   disabled={submitting || Object.keys(picked).length === 0}
                   className={`${primaryButtonClass} mt-4`}
                 >
                   <HugeiconsIcon icon={Upload04Icon} className="size-4" />
                   {submitting ? 'Transmission en cours' : 'Transmettre les pièces choisies'}
-                </button>
+                </Button>
               </form>
             ) : null}
           </Panel>

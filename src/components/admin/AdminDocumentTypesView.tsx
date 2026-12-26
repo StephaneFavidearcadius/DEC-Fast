@@ -10,7 +10,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useMemo, useState } from 'react'
 
-import { Tabs, type TabOption } from '@/components/controls'
+import { Button, Tabs, type TabOption } from '@/components/controls'
 import { Switch } from '@/components/controls/switch'
 import { toast } from '@/components/controls/toaster'
 import {
@@ -85,10 +85,10 @@ export function AdminDocumentTypesView() {
         title="Types de documents"
         description="Activez ou désactivez un document, ajustez ses conditions, ses champs de formulaire et les pièces justificatives attendues. Les demandes déjà déposées conservent la configuration de leur dossier."
       >
-        <button type="button" onClick={openCreate} className={primaryButtonClass}>
+        <Button onClick={openCreate} className={primaryButtonClass}>
           <HugeiconsIcon icon={Add01Icon} className="size-4" />
           Nouveau type de document
-        </button>
+        </Button>
       </PageLead>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -117,9 +117,9 @@ export function AdminDocumentTypesView() {
           title="Aucun type de document ne correspond à ce filtre"
           description="Changez de filtre pour afficher les autres types de documents configurés."
         >
-          <button type="button" onClick={() => setFilter('all')} className={secondaryButtonClass}>
+          <Button onClick={() => setFilter('all')} className={secondaryButtonClass}>
             Afficher tous les types
-          </button>
+          </Button>
         </EmptyState>
       ) : (
         <div className="grid gap-4 xl:grid-cols-2">
@@ -150,10 +150,10 @@ export function AdminDocumentTypesView() {
                       </div>
                     </div>
                   </div>
-                  <button type="button" onClick={() => openEdit(type)} className={`${secondaryButtonClass} dec-btn-sm`}>
+                  <Button onClick={() => openEdit(type)} className={`${secondaryButtonClass} dec-btn-sm`}>
                     <HugeiconsIcon icon={Edit02Icon} className="size-3.5" />
                     Modifier
-                  </button>
+                  </Button>
                 </div>
 
                 <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--muted)]">{type.description}</p>
@@ -213,10 +213,10 @@ export function AdminDocumentTypesView() {
                       }
                     />
                   </div>
-                  <button type="button" onClick={() => openEdit(type)} className={textActionClass}>
+                  <Button onClick={() => openEdit(type)} className={textActionClass}>
                     <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                     Configuration complète
-                  </button>
+                  </Button>
                 </div>
               </Panel>
             )

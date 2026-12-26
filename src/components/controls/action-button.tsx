@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { Button } from '@ui-sdk/react/button'
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
 
 export type ActionButtonProps = {
   children: ReactNode
@@ -55,8 +56,7 @@ export function ActionButton({
     setState('idle')
   }, [resetKey])
 
-  const run = async (event: React.MouseEvent<HTMLButtonElement>) => {
-    if (type === 'submit') event.preventDefault()
+  const run = async () => {
     if (state === 'pending' || disabled) return
     if (timer.current !== null) window.clearTimeout(timer.current)
     setState('pending')
@@ -84,14 +84,18 @@ export function ActionButton({
           ? (errorLabel ?? children)
           : children
 
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
+    if (type === 'submit') event.preventDefault()
+    return run()
+  }
+
   return (
-    <button
+    <Button
       {...rest}
       type={type}
-      disabled={disabled || state === 'pending'}
-      aria-busy={state === 'pending' || undefined}
-      onClick={(event) => void run(event)}
-      className={`dec-btn ${variant === 'danger' ? 'dec-btn-danger' : 'dec-btn-primary'} ${SIZES[size]} ${className}`}
+      disabled={disabled}
+      onClick={handleClick}
+      className={`dec-btn ${variant === 'danger' ? 'dec-btn-danger' : 'dec-btn-primary'} data-[pending]:cursor-not-allowed data-[pending]:opacity-50 ${SIZES[size]} ${className}`}
     >
       {state === 'pending' ? (
         <span
@@ -100,6 +104,6 @@ export function ActionButton({
         />
       ) : null}
       <span>{label}</span>
-    </button>
+    </Button>
   )
 }

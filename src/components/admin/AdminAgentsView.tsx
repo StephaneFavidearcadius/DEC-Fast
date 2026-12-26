@@ -12,6 +12,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useMemo, useState, type FormEvent } from 'react'
 
+import { Button } from '@/components/controls'
 import { Switch } from '@/components/controls/switch'
 import {
   Dialog,
@@ -171,10 +172,10 @@ export function AdminAgentsView() {
         title="Comptes agents et administrateurs"
         description="Créez des comptes agents ou administrateurs, ajustez leur rôle ou leur service et activez ou désactivez leur accès au back-office. Les mots de passe restent stockés localement dans ce navigateur."
       >
-        <button type="button" onClick={openCreate} className={primaryButtonClass}>
+        <Button onClick={openCreate} className={primaryButtonClass}>
           <HugeiconsIcon icon={Add01Icon} className="size-4" />
           Nouveau compte
-        </button>
+        </Button>
       </PageLead>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -237,14 +238,13 @@ export function AdminAgentsView() {
                 </div>
 
                 <div className="flex shrink-0 flex-col gap-2.5 lg:items-end">
-                  <button
-                    type="button"
+                  <Button
                     onClick={() => openEdit(account)}
                     className={`${secondaryButtonClass} dec-btn-sm`}
                   >
                     <HugeiconsIcon icon={Edit02Icon} className="size-3.5" />
                     Modifier rôle et service
-                  </button>
+                  </Button>
                   <div className="max-w-[290px]">
                     <Switch
                       size="sm"
@@ -406,9 +406,9 @@ export function AdminAgentsView() {
               <DialogClose type="button" variant="quiet">
                 Annuler
               </DialogClose>
-              <button type="submit" disabled={creating} className={primaryButtonClass}>
+              <Button type="submit" disabled={creating} className={primaryButtonClass}>
                 {creating ? 'Création' : 'Créer le compte'}
-              </button>
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -469,15 +469,14 @@ export function AdminAgentsView() {
             <DialogClose type="button" variant="quiet" disabled={editBusy} onClick={() => setEditing(null)}>
               Annuler
             </DialogClose>
-            <button
-              type="button"
+            <Button
               disabled={editBusy}
               onClick={() => void submitEdit()}
               className={primaryButtonClass}
             >
               <HugeiconsIcon icon={UserGroupIcon} className="size-4" />
               {editBusy ? 'Enregistrement' : 'Enregistrer les modifications'}
-            </button>
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

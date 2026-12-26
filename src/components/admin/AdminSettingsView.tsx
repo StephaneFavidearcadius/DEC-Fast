@@ -11,6 +11,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useEffect, useState, type FormEvent } from 'react'
 
+import { Button, Textarea } from '@/components/controls'
 import { Checkbox } from '@/components/controls/checkbox'
 import {
   Dialog,
@@ -143,10 +144,10 @@ export function AdminSettingsView() {
         title="Paramètres du service"
         description="Réglez le code OTP, la durée de validité, les formats et la taille des pièces acceptées, le préfixe des références et la mention légale. Ces réglages sont stockés uniquement dans ce navigateur."
       >
-        <button type="button" onClick={() => setResetOpen(true)} className={outlineDangerButtonClass}>
+        <Button onClick={() => setResetOpen(true)} className={outlineDangerButtonClass}>
           <HugeiconsIcon icon={Refresh01Icon} className="size-4" />
           Réinitialiser les données
-        </button>
+        </Button>
       </PageLead>
 
       <form onSubmit={(event) => void submit(event)} className="flex flex-col gap-5" noValidate>
@@ -294,15 +295,15 @@ export function AdminSettingsView() {
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="set-notice" className="dec-label">Mention légale (PDF)</label>
-                  <textarea
+                  <Textarea
                     id="set-notice"
                     name="set-notice"
                     rows={2}
                     value={draft.demoNotice}
-                    onChange={(event) => patch('demoNotice', event.target.value)}
+                    onValueChange={(next) => patch('demoNotice', next)}
                     placeholder="DOCUMENT DE DÉMONSTRATION - SANS VALEUR OFFICIELLE"
                     aria-invalid={errors.demoNotice ? true : undefined}
-                    className="dec-field min-h-[5.5rem] resize-y leading-relaxed"
+                    className="min-h-[5.5rem] resize-y leading-relaxed"
                   />
                   {errors.demoNotice ? (
                     <p className="dec-error">{errors.demoNotice}</p>
@@ -318,8 +319,7 @@ export function AdminSettingsView() {
                 {dirty ? 'Des modifications ne sont pas encore enregistrées.' : 'Tous les paramètres affichés sont enregistrés.'}
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
+                <Button
                   disabled={!dirty || saving}
                   onClick={() => {
                     setDraft(draftFromSettings(state.settings))
@@ -329,11 +329,11 @@ export function AdminSettingsView() {
                   className={secondaryButtonClass}
                 >
                   Annuler les modifications
-                </button>
-                <button type="submit" disabled={!dirty || saving} className={primaryButtonClass}>
+                </Button>
+                <Button type="submit" disabled={!dirty || saving} className={primaryButtonClass}>
                   <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
                   {saving ? 'Enregistrement' : 'Enregistrer les paramètres'}
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -396,10 +396,10 @@ export function AdminSettingsView() {
             <DialogClose type="button" variant="quiet" onClick={() => setResetOpen(false)}>
               Annuler
             </DialogClose>
-            <button type="button" onClick={confirmReset} className={dangerButtonClass}>
+            <Button onClick={confirmReset} className={dangerButtonClass}>
               <HugeiconsIcon icon={Refresh01Icon} className="size-4" />
               Réinitialiser et me déconnecter
-            </button>
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -12,8 +12,9 @@ import {
   DialogFooter,
   DialogTitle,
 } from '@/components/controls/dialog'
-import { ActionButton } from '@/components/controls'
+import { ActionButton, Button, Textarea } from '@/components/controls'
 import { Checkbox } from '@/components/controls/checkbox'
+import { SelectField } from '@/components/controls/select'
 import { TextField } from '@/components/controls/text-field'
 import { toast } from '@/components/controls/toaster'
 import { errorTextClass, secondaryButtonClass } from '@/components/layout/ui'
@@ -79,7 +80,7 @@ const ICONS: { value: DocumentTypeIcon; label: string }[] = [
 ]
 const RETRIEVALS: RetrievalMethod[] = ['digital', 'physical_delivery', 'physical_pickup']
 
-const areaClass = 'dec-field min-h-[4.5rem] resize-y leading-relaxed'
+const areaClass = 'min-h-[4.5rem] resize-y leading-relaxed'
 const labelClass = 'dec-label'
 
 function emptyDraft(): Draft {
@@ -290,6 +291,7 @@ export function DocumentTypeEditorDialog({
               <div>
                 <label htmlFor="dt-code" className={labelClass}>Code (3 à 25 caractères, majuscules)</label>
                 <TextField
+                  id="dt-code"
                   name="dt-code"
                   type="text"
                   size="sm"
@@ -304,6 +306,7 @@ export function DocumentTypeEditorDialog({
               <div>
                 <label htmlFor="dt-short" className={labelClass}>Nom court (menu, tableaux)</label>
                 <TextField
+                  id="dt-short"
                   name="dt-short"
                   type="text"
                   size="sm"
@@ -318,6 +321,7 @@ export function DocumentTypeEditorDialog({
               <div className="sm:col-span-2">
                 <label htmlFor="dt-name" className={labelClass}>Nom complet du document</label>
                 <TextField
+                  id="dt-name"
                   name="dt-name"
                   type="text"
                   size="sm"
@@ -331,72 +335,79 @@ export function DocumentTypeEditorDialog({
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="dt-description" className={labelClass}>Description publique</label>
-                <textarea
+                <Textarea
                   id="dt-description"
                   rows={3}
                   value={draft.description}
-                  onChange={(event) => patch('description', event.target.value)}
+                  onValueChange={(next) => patch('description', next)}
                   placeholder="Décrivez le document et à quoi il sert."
                   className={areaClass}
                 />
                 {errorFor('description') ? <p className={errorTextClass}>{errorFor('description')}</p> : null}
               </div>
               <div>
-                <label htmlFor="dt-category" className={labelClass}>Catégorie</label>
-                <select
+                <SelectField
                   id="dt-category"
+                  label="Catégorie"
+                  name="dt-category"
                   value={draft.category}
-                  onChange={(event) => patch('category', event.target.value as DocumentType['category'])}
-                  className="dec-field dec-select"
-                >
-                  {CATEGORIES.map((category) => (
-                    <option key={category} value={category}>{category}</option>
-                  ))}
-                </select>
+                  onValueChange={(next) => {
+                    if (next) patch('category', next as DocumentType['category'])
+                  }}
+                  options={CATEGORIES.map((category) => ({ value: category, label: category }))}
+                  className="w-full"
+                />
               </div>
               <div>
-                <label htmlFor="dt-icon" className={labelClass}>Icône</label>
-                <select
+                <SelectField
                   id="dt-icon"
+                  label="Icône"
+                  name="dt-icon"
                   value={draft.icon}
-                  onChange={(event) => patch('icon', event.target.value as DocumentTypeIcon)}
-                  className="dec-field dec-select"
-                >
-                  {ICONS.map((icon) => (
-                    <option key={icon.value} value={icon.value}>{icon.label}</option>
-                  ))}
-                </select>
+                  onValueChange={(next) => {
+                    if (next) patch('icon', next as DocumentTypeIcon)
+                  }}
+                  options={ICONS.map((icon) => ({ value: icon.value, label: icon.label }))}
+                  className="w-full"
+                />
               </div>
               <div>
                 <label htmlFor="dt-days" className={labelClass}>Délai indicatif (jours)</label>
-                <input
+                <TextField
                   id="dt-days"
+                  name="dt-days"
                   type="number"
                   min={1}
                   max={60}
+                  size="sm"
                   value={draft.processingDays}
-                  onChange={(event) => patch('processingDays', event.target.value)}
-                  className="dec-field dec-select"
+                  onValueChange={(next) => patch('processingDays', next)}
+                  clearable={false}
+                  className="w-full"
                 />
                 {errorFor('processingDays') ? <p className={errorTextClass}>{errorFor('processingDays')}</p> : null}
               </div>
               <div>
                 <label htmlFor="dt-fee" className={labelClass}>Frais indicatifs (FCFA)</label>
-                <input
+                <TextField
                   id="dt-fee"
+                  name="dt-fee"
                   type="number"
                   min={0}
                   max={100000}
                   step={100}
+                  size="sm"
                   value={draft.demoFee}
-                  onChange={(event) => patch('demoFee', event.target.value)}
-                  className="dec-field dec-select"
+                  onValueChange={(next) => patch('demoFee', next)}
+                  clearable={false}
+                  className="w-full"
                 />
                 {errorFor('demoFee') ? <p className={errorTextClass}>{errorFor('demoFee')}</p> : null}
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="dt-fee-note" className={labelClass}>Mention sur les frais</label>
                 <TextField
+                  id="dt-fee-note"
                   name="dt-fee-note"
                   type="text"
                   size="sm"
@@ -442,11 +453,11 @@ export function DocumentTypeEditorDialog({
             ) : null}
             <div className="mt-3">
               <label htmlFor="dt-conditions" className={labelClass}>Conditions (une par ligne)</label>
-              <textarea
+              <Textarea
                 id="dt-conditions"
                 rows={3}
                 value={draft.conditionsText}
-                onChange={(event) => patch('conditionsText', event.target.value)}
+                onValueChange={(next) => patch('conditionsText', next)}
                 className={areaClass}
               />
               {errorFor('conditions') ? <p className={errorTextClass}>{errorFor('conditions')}</p> : null}
@@ -458,8 +469,7 @@ export function DocumentTypeEditorDialog({
               <h3 className="text-[12px] font-semibold tracking-[0.1em] text-[var(--muted)] uppercase">
                 Champs du formulaire ({draft.formFields.length})
               </h3>
-              <button
-                type="button"
+              <Button
                 onClick={() =>
                   setDraft((current) => ({
                     ...current,
@@ -473,7 +483,7 @@ export function DocumentTypeEditorDialog({
               >
                 <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                 Ajouter un champ
-              </button>
+              </Button>
             </div>
             {errorFor('formFields') ? <p className={errorTextClass}>{errorFor('formFields')}</p> : null}
             <div className="mt-3 flex flex-col gap-2.5">
@@ -482,38 +492,45 @@ export function DocumentTypeEditorDialog({
                   <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_150px_120px_40px] sm:items-end">
                     <div>
                       <label htmlFor={`dt-field-key-${index}`} className={labelClass}>Clé technique</label>
-                      <input
+                      <TextField
                         id={`dt-field-key-${index}`}
+                        name={`dt-field-key-${index}`}
                         type="text"
+                        size="sm"
                         value={field.key}
-                        onChange={(event) => updateField(index, { key: event.target.value })}
+                        onValueChange={(next) => updateField(index, { key: next })}
                         placeholder="ex. nomDeclare"
-                        className="dec-field dec-select"
+                        clearable={false}
+                        className="w-full"
                       />
                     </div>
                     <div>
                       <label htmlFor={`dt-field-label-${index}`} className={labelClass}>Libellé affiché</label>
-                      <input
+                      <TextField
                         id={`dt-field-label-${index}`}
+                        name={`dt-field-label-${index}`}
                         type="text"
+                        size="sm"
                         value={field.label}
-                        onChange={(event) => updateField(index, { label: event.target.value })}
+                        onValueChange={(next) => updateField(index, { label: next })}
                         placeholder="Ex. : Nom déclaré"
-                        className="dec-field dec-select"
+                        clearable={false}
+                        className="w-full"
                       />
                     </div>
                     <div>
                       <label htmlFor={`dt-field-type-${index}`} className={labelClass}>Type</label>
-                      <select
+                      <SelectField
                         id={`dt-field-type-${index}`}
+                        label="Type"
+                        name={`dt-field-type-${index}`}
                         value={field.type}
-                        onChange={(event) => updateField(index, { type: event.target.value as FormFieldType })}
-                        className="dec-field dec-select"
-                      >
-                        {FIELD_TYPES.map((type) => (
-                          <option key={type.value} value={type.value}>{type.label}</option>
-                        ))}
-                      </select>
+                        onValueChange={(next) => {
+                          if (next) updateField(index, { type: next as FormFieldType })
+                        }}
+                        options={FIELD_TYPES.map((type) => ({ value: type.value, label: type.label }))}
+                        className="w-full"
+                      />
                     </div>
                     <div className="flex h-10 items-center">
                       <Checkbox
@@ -523,8 +540,7 @@ export function DocumentTypeEditorDialog({
                         label="Obligatoire"
                       />
                     </div>
-                    <button
-                      type="button"
+                    <Button
                       onClick={() =>
                         setDraft((current) => ({ ...current, formFields: current.formFields.filter((_, i) => i !== index) }))
                       }
@@ -533,39 +549,48 @@ export function DocumentTypeEditorDialog({
                       className="dec-btn dec-btn-ghost-danger dec-btn-icon"
                     >
                       <HugeiconsIcon icon={Delete02Icon} className="size-4" />
-                    </button>
+                    </Button>
                   </div>
                   <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                     <div>
                       <label htmlFor={`dt-field-placeholder-${index}`} className={labelClass}>Placeholder (facultatif)</label>
-                      <input
+                      <TextField
                         id={`dt-field-placeholder-${index}`}
+                        name={`dt-field-placeholder-${index}`}
                         type="text"
+                        size="sm"
                         value={field.placeholder}
-                        onChange={(event) => updateField(index, { placeholder: event.target.value })}
-                        className="dec-field dec-select"
+                        onValueChange={(next) => updateField(index, { placeholder: next })}
+                        clearable={false}
+                        className="w-full"
                       />
                     </div>
                     <div>
                       <label htmlFor={`dt-field-help-${index}`} className={labelClass}>Aide affichée (facultatif)</label>
-                      <input
+                      <TextField
                         id={`dt-field-help-${index}`}
+                        name={`dt-field-help-${index}`}
                         type="text"
+                        size="sm"
                         value={field.help}
-                        onChange={(event) => updateField(index, { help: event.target.value })}
-                        className="dec-field dec-select"
+                        onValueChange={(next) => updateField(index, { help: next })}
+                        clearable={false}
+                        className="w-full"
                       />
                     </div>
                     {field.type === 'select' ? (
                       <div className="sm:col-span-2">
                         <label htmlFor={`dt-field-options-${index}`} className={labelClass}>Options (séparées par des virgules)</label>
-                        <input
+                        <TextField
                           id={`dt-field-options-${index}`}
+                          name={`dt-field-options-${index}`}
                           type="text"
+                          size="sm"
                           value={field.optionsText}
-                          onChange={(event) => updateField(index, { optionsText: event.target.value })}
+                          onValueChange={(next) => updateField(index, { optionsText: next })}
                           placeholder="Ex. : Série A, Série C, Série D"
-                          className="dec-field dec-select"
+                          clearable={false}
+                          className="w-full"
                         />
                       </div>
                     ) : null}
@@ -585,8 +610,7 @@ export function DocumentTypeEditorDialog({
               <h3 className="text-[12px] font-semibold tracking-[0.1em] text-[var(--muted)] uppercase">
                 Pièces justificatives ({draft.requiredDocuments.length})
               </h3>
-              <button
-                type="button"
+              <Button
                 onClick={() =>
                   setDraft((current) => ({
                     ...current,
@@ -600,7 +624,7 @@ export function DocumentTypeEditorDialog({
               >
                 <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                 Ajouter une pièce
-              </button>
+              </Button>
             </div>
             {errorFor('requiredDocuments') ? <p className={errorTextClass}>{errorFor('requiredDocuments')}</p> : null}
             <div className="mt-3 flex flex-col gap-2.5">
@@ -609,39 +633,47 @@ export function DocumentTypeEditorDialog({
                   <div className="grid gap-2.5 sm:grid-cols-[170px_minmax(0,1fr)_minmax(0,1.2fr)_40px] sm:items-end">
                     <div>
                       <label htmlFor={`dt-doc-code-${index}`} className={labelClass}>Code de la pièce</label>
-                      <input
+                      <TextField
                         id={`dt-doc-code-${index}`}
+                        name={`dt-doc-code-${index}`}
                         type="text"
+                        size="sm"
                         value={document.code}
-                        onChange={(event) => updateDoc(index, { code: event.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '') })}
+                        onValueChange={(next) => updateDoc(index, { code: next.toLowerCase().replace(/[^a-z0-9_]/g, '') })}
                         placeholder="ex. piece_identite"
-                        className="dec-field dec-select"
+                        clearable={false}
+                        className="w-full"
                       />
                     </div>
                     <div>
                       <label htmlFor={`dt-doc-label-${index}`} className={labelClass}>Libellé</label>
-                      <input
+                      <TextField
                         id={`dt-doc-label-${index}`}
+                        name={`dt-doc-label-${index}`}
                         type="text"
+                        size="sm"
                         value={document.label}
-                        onChange={(event) => updateDoc(index, { label: event.target.value })}
+                        onValueChange={(next) => updateDoc(index, { label: next })}
                         placeholder="Ex. : Pièce d’identité"
-                        className="dec-field dec-select"
+                        clearable={false}
+                        className="w-full"
                       />
                     </div>
                     <div>
                       <label htmlFor={`dt-doc-description-${index}`} className={labelClass}>Description</label>
-                      <input
+                      <TextField
                         id={`dt-doc-description-${index}`}
+                        name={`dt-doc-description-${index}`}
                         type="text"
+                        size="sm"
                         value={document.description}
-                        onChange={(event) => updateDoc(index, { description: event.target.value })}
+                        onValueChange={(next) => updateDoc(index, { description: next })}
                         placeholder="Ex. : Copie lisible."
-                        className="dec-field dec-select"
+                        clearable={false}
+                        className="w-full"
                       />
                     </div>
-                    <button
-                      type="button"
+                    <Button
                       onClick={() =>
                         setDraft((current) => ({
                           ...current,
@@ -653,7 +685,7 @@ export function DocumentTypeEditorDialog({
                       className="dec-btn dec-btn-ghost-danger dec-btn-icon"
                     >
                       <HugeiconsIcon icon={Delete02Icon} className="size-4" />
-                    </button>
+                    </Button>
                   </div>
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2">
                     <Checkbox

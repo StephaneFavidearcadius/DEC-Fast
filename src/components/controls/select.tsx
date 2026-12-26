@@ -1,10 +1,13 @@
 'use client'
 
-import { useId, type ReactNode } from 'react'
+import { Field, FieldLabel } from '@ui-sdk/react/field'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
+import type { ReactNode } from 'react'
 
 export type SelectFieldOption = { value: string; label: ReactNode; disabled?: boolean }
 
 export type SelectFieldProps = {
+  id?: string
   label: ReactNode
   name?: string
   options: SelectFieldOption[]
@@ -16,7 +19,11 @@ export type SelectFieldProps = {
   required?: boolean
 }
 
+const labelText = (label: ReactNode, fallback: string) =>
+  typeof label === 'string' || typeof label === 'number' ? String(label) : fallback
+
 export function SelectField({
+  id,
   label,
   name,
   options,
@@ -27,37 +34,46 @@ export function SelectField({
   disabled,
   required,
 }: SelectFieldProps) {
-  const id = useId()
-  const current = value ?? ''
+  const current = value ?? null
+  const items = options.map((option) => ({
+    value: option.value,
+    label: labelText(option.label, option.value),
+  }))
 
   return (
-    <div className={`min-w-0 ${className}`}>
-      <label htmlFor={id} className="dec-label">
-        {label}
-      </label>
-      <select
-        id={id}
+    <Field className={`min-w-0 ${className}`}>
+      <FieldLabel className="dec-label">{label}</FieldLabel>
+      <Select
         name={name}
+        items={items}
         value={current}
+        onValueChange={(next) => onValueChange?.(next === '' && placeholder ? null : next)}
+        placeholder={placeholder}
         disabled={disabled}
         required={required}
-        onChange={(event) => {
-          const next = event.target.value
-          onValueChange?.(next === '' && placeholder ? null : next)
-        }}
-        className={`dec-field dec-select font-medium ${current === '' && placeholder ? 'text-[var(--faint)]' : ''}`}
       >
-        {placeholder ? (
-          <option value="" disabled>
-            {placeholder}
-          </option>
-        ) : null}
-        {options.map((option) => (
-          <option key={option.value} value={option.value} disabled={option.disabled}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </div>
+        <SelectTrigger
+          id={id}
+          className="dec-field dec-select flex w-full items-center justify-between gap-2 text-left font-medium data-[placeholder]:text-[var(--faint)]"
+        >
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent
+          sideOffset={6}
+          className="max-h-[min(20rem,var(--available-height))] min-w-[var(--anchor-width)] overflow-y-auto rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)]"
+        >
+          {options.map((option) => (
+            <SelectItem
+              key={option.value}
+              value={option.value}
+              disabled={option.disabled}
+              className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-[var(--ink)] outline-none transition-colors data-[highlighted]:bg-[var(--soft-strong)] data-[selected]:text-[var(--brand-ink)] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+            >
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
   )
 }

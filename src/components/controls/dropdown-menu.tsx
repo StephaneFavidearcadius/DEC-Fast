@@ -1,55 +1,16 @@
 'use client'
 
 import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ButtonHTMLAttributes,
-  type ReactNode,
-} from 'react'
-
-type DropdownContextValue = {
-  open: boolean
-  setOpen: (open: boolean) => void
-}
-
-const DropdownContext = createContext<DropdownContextValue | null>(null)
-
-function useDropdownContext() {
-  const context = useContext(DropdownContext)
-  if (!context) throw new Error('Les composants DropdownMenu doivent être utilisés dans <DropdownMenu>.')
-  return context
-}
+  Menu as MenuPrimitive,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from '@ui-sdk/react/menu'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 export function DropdownMenu({ children }: { children?: ReactNode }) {
-  const [open, setOpen] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!open) return
-    const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open])
-
-  return (
-    <DropdownContext.Provider value={{ open, setOpen }}>
-      <div ref={rootRef} className="relative inline-flex">
-        {children}
-      </div>
-    </DropdownContext.Provider>
-  )
+  return <MenuPrimitive>{children}</MenuPrimitive>
 }
 
 export type DropdownMenuTriggerProps = {
@@ -58,21 +19,15 @@ export type DropdownMenuTriggerProps = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>
 
 export function DropdownMenuTrigger({ children, className = '', type = 'button', onClick, ...rest }: DropdownMenuTriggerProps) {
-  const { open, setOpen } = useDropdownContext()
   return (
-    <button
+    <MenuTrigger
       {...rest}
       type={type}
-      aria-haspopup="menu"
-      aria-expanded={open}
-      onClick={(event) => {
-        onClick?.(event)
-        setOpen(!open)
-      }}
+      onClick={onClick}
       className={`dec-btn dec-btn-secondary px-3 [&_svg]:size-4 ${className}`}
     >
       {children}
-    </button>
+    </MenuTrigger>
   )
 }
 
@@ -89,17 +44,15 @@ export function DropdownMenuContent({
   align = 'start',
   sideOffset = 8,
 }: DropdownMenuContentProps) {
-  const { open } = useDropdownContext()
-  if (!open) return null
-  const alignment = align === 'end' ? 'right-0' : align === 'center' ? 'left-1/2 -translate-x-1/2' : 'left-0'
   return (
-    <div
-      role="menu"
-      style={{ marginTop: sideOffset }}
-      className={`absolute top-full z-50 min-w-[12rem] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)] ${alignment} ${className}`}
+    <MenuContent
+      side="bottom"
+      align={align}
+      sideOffset={sideOffset}
+      className={`z-50 min-w-[12rem] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)] ${className}`}
     >
       {children}
-    </div>
+    </MenuContent>
   )
 }
 
@@ -114,26 +67,21 @@ export function DropdownMenuItem({
   destructive?: boolean
   className?: string
 }) {
-  const { setOpen } = useDropdownContext()
   return (
-    <button
-      type="button"
-      role="menuitem"
-      onClick={() => {
-        onClick?.()
-        setOpen(false)
-      }}
-      className={`flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-4 [&_svg]:shrink-0 ${
+    <MenuItem
+      destructive={destructive}
+      onSelect={() => onClick?.()}
+      className={`flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-colors outline-none [&_svg]:size-4 [&_svg]:shrink-0 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 ${
         destructive
-          ? 'text-[var(--danger-ink)] hover:bg-[var(--danger-soft)]'
-          : 'text-[var(--ink)] hover:bg-[var(--soft-strong)]'
+          ? 'text-[var(--danger-ink)] data-[highlighted]:bg-[var(--danger-soft)]'
+          : 'text-[var(--ink)] data-[highlighted]:bg-[var(--soft-strong)]'
       } ${className}`}
     >
       {children}
-    </button>
+    </MenuItem>
   )
 }
 
 export function DropdownMenuSeparator() {
-  return <div role="separator" className="my-1.5 h-px bg-[var(--line)]" />
+  return <MenuSeparator className="my-1.5 h-px bg-[var(--line)]" />
 }

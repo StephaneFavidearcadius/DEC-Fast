@@ -1,5 +1,7 @@
 'use client'
 
+import { Checkbox as CheckboxPrimitive, CheckboxIndicator } from '@ui-sdk/react/checkbox'
+
 export type CheckboxProps = {
   checked?: boolean
   onChange?: (checked: boolean) => void
@@ -46,23 +48,20 @@ export function Checkbox({
         disabled ? 'cursor-not-allowed opacity-55' : ''
       }`}
     >
-      <input
-        type="checkbox"
-        name={name}
+      <CheckboxPrimitive
         checked={checked}
+        onCheckedChange={(next) => onChange?.(next === true)}
         disabled={disabled}
-        onChange={(event) => onChange?.(event.target.checked)}
-        className="peer sr-only"
-      />
-      <span
-        aria-hidden
+        name={name}
         style={activeStyle}
-        className={`mt-px grid shrink-0 place-items-center border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--brand)] peer-focus-visible:ring-offset-2 ${BOX[size]} ${
+        className={`mt-px grid shrink-0 cursor-pointer place-items-center border transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[checked]:text-white data-[unchecked]:border-[var(--line-strong)] data-[unchecked]:bg-[var(--surface)] data-[unchecked]:text-transparent disabled:cursor-not-allowed ${BOX[size]} ${
           shape === 'circle' ? 'rounded-full' : 'rounded-[5px]'
-        } ${checked ? 'border-[var(--brand)] bg-[var(--brand)] text-white' : 'border-[var(--line-strong)] bg-[var(--surface)] text-transparent'}`}
+        }`}
       >
-        <CheckMark />
-      </span>
+        <CheckboxIndicator keepMounted className="grid place-items-center">
+          <CheckMark />
+        </CheckboxIndicator>
+      </CheckboxPrimitive>
       <span className="min-w-0">
         <span className="block text-[12.5px] leading-snug font-medium text-[var(--ink)]">{label}</span>
         {description ? (

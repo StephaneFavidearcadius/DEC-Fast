@@ -1,29 +1,14 @@
 'use client'
 
 import {
-  createContext,
-  useContext,
-  useEffect,
-  useId,
-  type ButtonHTMLAttributes,
-  type HTMLAttributes,
-  type ReactNode,
-} from 'react'
-
-type DialogContextValue = {
-  open: boolean
-  onOpenChange?: (open: boolean) => void
-  titleId: string
-  descriptionId: string
-}
-
-const DialogContext = createContext<DialogContextValue | null>(null)
-
-function useDialogContext() {
-  const context = useContext(DialogContext)
-  if (!context) throw new Error('Les composants Dialog doivent être utilisés dans <Dialog>.')
-  return context
-}
+  Dialog as DialogPrimitive,
+  DialogBackdrop,
+  DialogClose as DialogClosePrimitive,
+  DialogContent as DialogContentPrimitive,
+  DialogDescription as DialogDescriptionPrimitive,
+  DialogTitle as DialogTitlePrimitive,
+} from '@ui-sdk/react/dialog'
+import type { ComponentProps, HTMLAttributes, ReactNode } from 'react'
 
 export type DialogProps = {
   open?: boolean
@@ -32,10 +17,15 @@ export type DialogProps = {
 }
 
 export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
-  const titleId = useId()
-  const descriptionId = useId()
   return (
-    <DialogContext.Provider value={{ open, onOpenChange, titleId, descriptionId }}>{children}</DialogContext.Provider>
+    <DialogPrimitive
+      open={open}
+      onOpenChange={(next) => {
+        onOpenChange?.(next)
+      }}
+    >
+      {children}
+    </DialogPrimitive>
   )
 }
 
@@ -53,43 +43,16 @@ const WIDTHS: Record<'sm' | 'md' | 'lg' | 'xl', string> = {
 }
 
 export function DialogContent({ children, className = '', size = 'sm', ...rest }: DialogContentProps) {
-  const { open, onOpenChange, titleId, descriptionId } = useDialogContext()
-
-  useEffect(() => {
-    if (!open) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onOpenChange?.(false)
-    }
-    document.addEventListener('keydown', onKeyDown)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [open, onOpenChange])
-
-  if (!open) return null
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        aria-hidden
-        onClick={() => onOpenChange?.(false)}
-        className="absolute inset-0 bg-[var(--overlay)]"
-      />
-      <div
+    <>
+      <DialogBackdrop className="fixed inset-0 z-50 bg-[var(--overlay)]" />
+      <DialogContentPrimitive
         {...rest}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={descriptionId}
-        tabIndex={-1}
-        className={`relative z-10 max-h-[calc(100dvh-2rem)] ${WIDTHS[size]} overflow-y-auto rounded-3xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 text-[var(--ink)] shadow-[var(--dialog-shadow)] focus:outline-none sm:p-7 ${className}`}
+        className={`fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 text-[var(--ink)] shadow-[var(--dialog-shadow)] focus:outline-none sm:p-7 ${WIDTHS[size]} ${className}`}
       >
         {children}
-      </div>
-    </div>
+      </DialogContentPrimitive>
+    </>
   )
 }
 
@@ -102,20 +65,18 @@ export function DialogIcon({ children, className = '' }: { children?: ReactNode;
 }
 
 export function DialogTitle({ children, className = '' }: { children?: ReactNode; className?: string }) {
-  const { titleId } = useDialogContext()
   return (
-    <h2 id={titleId} className={`text-[20px] leading-tight font-semibold tracking-[-0.02em] text-[var(--ink)] ${className}`}>
+    <DialogTitlePrimitive className={`text-[20px] leading-tight font-semibold tracking-[-0.02em] text-[var(--ink)] ${className}`}>
       {children}
-    </h2>
+    </DialogTitlePrimitive>
   )
 }
 
 export function DialogDescription({ children, className = '' }: { children?: ReactNode; className?: string }) {
-  const { descriptionId } = useDialogContext()
   return (
-    <p id={descriptionId} className={`mt-2 text-[13px] leading-relaxed text-[var(--muted)] ${className}`}>
+    <DialogDescriptionPrimitive className={`mt-2 text-[13px] leading-relaxed text-[var(--muted)] ${className}`}>
       {children}
-    </p>
+    </DialogDescriptionPrimitive>
   )
 }
 
@@ -143,37 +104,25 @@ const CLOSE_VARIANTS: Record<'quiet' | 'solid' | 'destructive', string> = {
   destructive: 'dec-btn dec-btn-outline-danger',
 }
 
-export type DialogCloseProps = {
+export type DialogCloseProps = ComponentProps<typeof DialogClosePrimitive> & {
   variant?: 'quiet' | 'solid' | 'destructive'
   className?: string
-  children?: ReactNode
-  onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
-  disabled?: boolean
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children' | 'onClick'>
+}
 
 export function DialogClose({
   variant = 'quiet',
   className = '',
   children,
-  onClick,
-  disabled,
   type = 'button',
   ...rest
 }: DialogCloseProps) {
-  const { onOpenChange } = useDialogContext()
   return (
-    <button
+    <DialogClosePrimitive
       {...rest}
       type={type}
-      disabled={disabled}
-      onClick={(event) => {
-        if (disabled) return
-        onClick?.(event)
-        onOpenChange?.(false)
-      }}
       className={`${CLOSE_VARIANTS[variant]} ${className}`}
     >
       {children}
-    </button>
+    </DialogClosePrimitive>
   )
 }

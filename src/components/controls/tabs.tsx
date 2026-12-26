@@ -1,12 +1,13 @@
 'use client'
 
-import type { KeyboardEvent, ReactNode } from 'react'
+import { Tabs as TabsPrimitive, TabsList, TabsTab, TabsTabIcon } from '@ui-sdk/react/tabs'
+import type { ReactNode } from 'react'
 
 export type TabOption<T extends string> = {
   value: T
   label: ReactNode
   icon?: ReactNode
- 'aria-label'?: string
+  'aria-label'?: string
 }
 
 export type TabsProps<T extends string> = {
@@ -15,7 +16,7 @@ export type TabsProps<T extends string> = {
   onValueChange?: (value: T) => void
   size?: 'sm' | 'md' | 'lg'
   className?: string
- 'aria-label'?: string
+  'aria-label'?: string
 }
 
 const SIZES: Record<'sm' | 'md' | 'lg', string> = {
@@ -30,47 +31,32 @@ export function Tabs<T extends string>({
   onValueChange,
   size = 'md',
   className = '',
- 'aria-label': ariaLabel,
+  'aria-label': ariaLabel,
 }: TabsProps<T>) {
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-    const currentIndex = options.findIndex((option) => option.value === value)
-    if (currentIndex < 0) return
-    event.preventDefault()
-    const delta = event.key === 'ArrowRight' ? 1 : -1
-    const next = options[(currentIndex + delta + options.length) % options.length]
-    if (next) onValueChange?.(next.value)
-  }
-
   return (
-    <div
-      role="tablist"
-      aria-label={ariaLabel}
-      onKeyDown={handleKeyDown}
-      className={`inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-[var(--soft-strong)] p-1 ${className}`}
+    <TabsPrimitive
+      value={value ?? null}
+      onValueChange={(next) => {
+        if (next !== null) onValueChange?.(next)
+      }}
+      className="inline-flex max-w-full min-w-0"
     >
-      {options.map((option) => {
-        const selected = option.value === value
-        return (
-          <button
+      <TabsList
+        aria-label={ariaLabel}
+        className={`inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-[var(--soft-strong)] p-1 ${className}`}
+      >
+        {options.map((option) => (
+          <TabsTab
             key={option.value}
-            type="button"
-            role="tab"
-            aria-selected={selected}
+            value={option.value}
             aria-label={option['aria-label']}
-            tabIndex={selected ? 0 : -1}
-            onClick={() => onValueChange?.(option.value)}
-            className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${SIZES[size]} ${
-              selected
-                ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--control-shadow)]'
-                : 'text-[var(--muted)] hover:text-[var(--ink)]'
-            }`}
+            className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[selected]:bg-[var(--surface)] data-[selected]:text-[var(--ink)] data-[selected]:shadow-[var(--control-shadow)] data-[unselected]:text-[var(--muted)] data-[unselected]:hover:text-[var(--ink)] ${SIZES[size]}`}
           >
-            {option.icon}
+            {option.icon ? <TabsTabIcon className="inline-flex shrink-0 items-center">{option.icon}</TabsTabIcon> : null}
             <span>{option.label}</span>
-          </button>
-        )
-      })}
-    </div>
+          </TabsTab>
+        ))}
+      </TabsList>
+    </TabsPrimitive>
   )
 }

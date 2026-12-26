@@ -1,7 +1,8 @@
 'use client'
 
 import { FieldError } from '@ui-sdk/react/field'
-import { useRef, useState, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
+import { Input, InputClear, InputGroup } from '@ui-sdk/react/input'
+import type { ComponentProps, ReactNode } from 'react'
 
 export type TextFieldErrorProps = {
   match?: ComponentProps<typeof FieldError>['match']
@@ -60,27 +61,10 @@ export function TextField({
   type = 'text',
   ...rest
 }: TextFieldProps) {
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [internal, setInternal] = useState(defaultValue ?? '')
-  const current = value !== undefined ? value : internal
-  const showClear = clearable && current !== '' && !disabled && !readOnly
   const invalid = rest['aria-invalid'] === true || rest['aria-invalid'] === 'true'
 
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const next = event.target.value
-    if (value === undefined) setInternal(next)
-    onValueChange?.(next)
-    onChange?.(event)
-  }
-
-  const clear = () => {
-    if (value === undefined) setInternal('')
-    onValueChange?.('')
-    inputRef.current?.focus()
-  }
-
   return (
-    <div
+    <InputGroup
       className={`group relative inline-flex min-w-0 items-center gap-2 rounded-xl border bg-[var(--surface)] text-[var(--ink)] transition-colors focus-within:border-[var(--brand)] focus-within:ring-[3px] focus-within:ring-[var(--brand-soft)] ${
         invalid
           ? 'border-[var(--danger)]'
@@ -88,27 +72,26 @@ export function TextField({
       } ${HEIGHTS[size]} ${className}`}
     >
       {start ? <span className="flex shrink-0 items-center text-[var(--muted)] select-none">{start}</span> : null}
-      <input
+      <Input
         {...rest}
-        ref={inputRef}
         type={type}
-        value={current}
+        value={value}
+        defaultValue={value === undefined ? defaultValue : undefined}
+        onValueChange={onValueChange}
+        onChange={onChange}
         disabled={disabled}
         readOnly={readOnly}
-        onChange={handleChange}
-        className={`h-full min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:font-normal placeholder:text-[var(--faint)] disabled:cursor-not-allowed ${inputClassName}`}
+        className={`h-full min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:font-normal placeholder:text-[var(--faint)] focus-visible:outline-none disabled:cursor-not-allowed ${inputClassName}`}
       />
       {end ? <span className="flex shrink-0 items-center text-[var(--muted)] select-none">{end}</span> : null}
-      {showClear ? (
-        <button
-          type="button"
-          onClick={clear}
+      {clearable ? (
+        <InputClear
           aria-label={clearLabel}
           className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-3.5"
         >
           <Cross />
-        </button>
+        </InputClear>
       ) : null}
-    </div>
+    </InputGroup>
   )
 }

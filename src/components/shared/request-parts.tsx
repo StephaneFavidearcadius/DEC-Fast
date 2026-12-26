@@ -4,6 +4,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { CheckmarkCircle02Icon, Download04Icon, Loading03Icon } from '@hugeicons/core-free-icons'
 import { useState } from 'react'
 
+import { Button } from '@/components/controls'
 import { toast } from '@/components/controls/toaster'
 import { StatusPill, primaryButtonClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
@@ -118,8 +119,7 @@ export function DownloadPdfButton({
   }
 
   return (
-    <button
-      type="button"
+    <Button
       onClick={() => void handleDownload()}
       disabled={busy || Boolean(issued.revokedAt)}
       className={`${primaryButtonClass} ${compact ? 'dec-btn-sm' : ''} ${className}`}
@@ -130,6 +130,6 @@ export function DownloadPdfButton({
         <HugeiconsIcon icon={Download04Icon} className="size-4" />
       )}
       {busy ? 'Préparation du PDF' : compact ? 'PDF' : 'Télécharger le PDF'}
-    </button>
+    </Button>
   )
 }
