@@ -52,7 +52,7 @@ export function Checkbox({
         disabled={disabled}
         name={name}
         style={activeStyle}
-        className={`mt-px grid shrink-0 cursor-pointer place-items-center rounded-none border transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[checked]:text-white data-[unchecked]:border-[var(--control-line)] data-[unchecked]:bg-[var(--surface)] data-[unchecked]:text-transparent disabled:cursor-not-allowed ${BOX[size]}`}
+        className={`mt-px grid shrink-0 cursor-pointer place-items-center rounded-[6px] border transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[checked]:text-white data-[unchecked]:border-[var(--control-line)] data-[unchecked]:bg-[var(--surface)] data-[unchecked]:text-transparent disabled:cursor-not-allowed ${BOX[size]}`}
       >
         <CheckboxIndicator keepMounted className="grid place-items-center">
           <CheckMark />

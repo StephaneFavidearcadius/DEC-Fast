@@ -53,7 +53,7 @@ export function PopoverContent({
       side={side}
       align={align}
       sideOffset={sideOffset}
-      className={`z-50 rounded-none border border-[var(--control-line)] bg-[var(--surface)] p-4 text-[var(--ink)] shadow-[var(--popover-shadow)] ${className}`}
+      className={`z-50 rounded-[var(--card-radius)] border border-[var(--control-line)] bg-[var(--surface)] p-4 text-[var(--ink)] shadow-[var(--popover-shadow)] ${className}`}
     >
       {children}
     </PopoverContentPrimitive>

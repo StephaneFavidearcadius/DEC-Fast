@@ -65,7 +65,7 @@ export function TextField({
 
   return (
     <InputGroup
-      className={`group relative inline-flex min-w-0 items-center gap-2 rounded-none border bg-[var(--surface)] text-[var(--ink)] transition-colors focus-within:border-[var(--brand)] focus-within:ring-2 focus-within:ring-[var(--brand)] ${
+      className={`group relative inline-flex min-w-0 items-center gap-2 rounded-[var(--control-radius)] border bg-[var(--surface)] text-[var(--ink)] transition-colors focus-within:border-[var(--brand)] focus-within:ring-2 focus-within:ring-[var(--brand)] ${
         invalid
           ? 'border-[var(--danger)]'
           : 'border-[var(--control-line)] hover:border-[color-mix(in_srgb,var(--ink)_52%,transparent)]'
@@ -87,7 +87,7 @@ export function TextField({
       {clearable ? (
         <InputClear
           aria-label={clearLabel}
-          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-none text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-3.5"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[var(--control-radius)] text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-3.5"
         >
           <Cross />
         </InputClear>

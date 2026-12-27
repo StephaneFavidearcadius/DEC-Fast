@@ -43,14 +43,14 @@ export function Tabs<T extends string>({
     >
       <TabsList
         aria-label={ariaLabel}
-        className={`inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-none bg-[var(--soft-strong)] p-1 ${className}`}
+        className={`inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[var(--control-radius)] bg-[var(--soft-strong)] p-1 ${className}`}
       >
         {options.map((option) => (
           <TabsTab
             key={option.value}
             value={option.value}
             aria-label={option['aria-label']}
-            className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-none font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[selected]:bg-[var(--surface)] data-[selected]:text-[var(--ink)] data-[selected]:shadow-[var(--control-shadow)] data-[unselected]:text-[var(--muted)] data-[unselected]:hover:text-[var(--ink)] ${SIZES[size]}`}
+            className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--control-radius)] font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[selected]:bg-[var(--surface)] data-[selected]:text-[var(--ink)] data-[selected]:shadow-[var(--control-shadow)] data-[unselected]:text-[var(--muted)] data-[unselected]:hover:text-[var(--ink)] ${SIZES[size]}`}
           >
             {option.icon ? <TabsTabIcon className="inline-flex shrink-0 items-center">{option.icon}</TabsTabIcon> : null}
             <span>{option.label}</span>

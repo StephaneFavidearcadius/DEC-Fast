@@ -15,7 +15,7 @@ export function Brand({
         width={36}
         height={36}
         draggable={false}
-        className="block size-9 shrink-0 rounded-none bg-[var(--surface)] object-contain select-none"
+        className="block size-9 shrink-0 rounded-[var(--control-radius)] bg-[var(--surface)] object-contain select-none"
       />
       {!compact && (
         <span className="flex min-w-0 flex-col">

@@ -40,7 +40,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Toutes
-          <span className="rounded-none bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">{notifications.length}</span>
+          <span className="rounded-[var(--control-radius)] bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">{notifications.length}</span>
         </span>
       ),
     },
@@ -49,7 +49,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Non lues
-          <span className="rounded-none bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">{unreadCount}</span>
+          <span className="rounded-[var(--control-radius)] bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">{unreadCount}</span>
         </span>
       ),
     },
@@ -58,7 +58,7 @@ export function CitizenNotificationsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           Liées à une demande
-          <span className="rounded-none bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">
+          <span className="rounded-[var(--control-radius)] bg-[var(--soft-strong)] px-1.5 text-[11px] font-semibold tabular-nums">
             {notifications.filter((item) => item.requestId).length}
           </span>
         </span>
@@ -144,20 +144,20 @@ export function CitizenNotificationsView() {
             return (
               <li key={notification.id}>
                 <div
-                  className={`flex flex-col gap-3 rounded-none border p-4 shadow-[var(--panel-shadow)] transition-colors sm:flex-row sm:items-start sm:gap-4 sm:px-5 ${
+                  className={`flex flex-col gap-3 rounded-[var(--control-radius)] border p-4 shadow-[var(--panel-shadow)] transition-colors sm:flex-row sm:items-start sm:gap-4 sm:px-5 ${
                     unread
                       ? 'border-[var(--brand-soft)] bg-[var(--brand-soft)]/55'
                       : 'border-[var(--line)] bg-[var(--surface)]'
                   }`}
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-none bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
                     <HugeiconsIcon icon={notificationIcon(notification.type)} className="size-[18px]" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-[14px] leading-snug font-semibold">{notification.title}</p>
                       {unread ? (
-                        <span className="inline-flex items-center gap-1 rounded-none bg-[var(--brand)] px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                        <span className="inline-flex items-center gap-1 rounded-[var(--control-radius)] bg-[var(--brand)] px-2 py-0.5 text-[10.5px] font-semibold text-white">
                           Non lue
                         </span>
                       ) : null}

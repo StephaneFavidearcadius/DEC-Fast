@@ -19,7 +19,34 @@ const PUBLIC_NAV = [
 ]
 
 const FOOTER_LINK_CLASS =
-  'inline-flex min-h-11 min-w-11 items-center rounded-none font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
+  'inline-flex min-h-11 min-w-11 items-center rounded-[6px] text-[13px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
+
+const FOOTER_COLUMNS = [
+  {
+    title: 'Découvrir',
+    links: [
+      { href: '/', label: 'Accueil' },
+      { href: '/documents', label: 'Catalogue des documents' },
+      { href: '/verification-document', label: 'Vérifier un document' },
+    ],
+  },
+  {
+    title: 'Espaces',
+    links: [
+      { href: '/connexion', label: 'Espace citoyen' },
+      { href: '/connexion/agent', label: 'Espace agent' },
+      { href: '/admin', label: 'Back-office' },
+    ],
+  },
+  {
+    title: 'Ressources',
+    links: [
+      { href: '/#parcours', label: 'Le parcours' },
+      { href: '/#catalogue', label: 'Documents disponibles' },
+      { href: '/#verification', label: 'Vérification publique' },
+    ],
+  },
+]
 
 export function PublicShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/'
@@ -53,7 +80,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)]">
       <a
         href="#contenu"
-        className="sr-only z-50 rounded-none bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:inline-flex focus:min-h-11 focus:items-center focus:outline-2 focus:outline-offset-2 focus:outline-[var(--brand)]"
+        className="sr-only z-50 rounded-[var(--control-radius)] bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:inline-flex focus:min-h-11 focus:items-center focus:outline-2 focus:outline-offset-2 focus:outline-[var(--brand)]"
       >
         Aller au contenu
       </a>
@@ -65,7 +92,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
           <Link
             href="/"
             aria-label="DEC Fast, accueil"
-            className={`flex min-h-11 items-center rounded-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
+            className={`flex min-h-11 items-center rounded-[var(--control-radius)] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
               overlay
                 ? 'focus-visible:ring-[#ffffff] focus-visible:ring-offset-[#0f1f4b]'
                 : 'focus-visible:ring-[var(--brand)] focus-visible:ring-offset-[var(--surface)]'
@@ -89,7 +116,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex min-h-11 items-center rounded-none px-3.5 text-[13.5px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${tone}`}
+                  className={`inline-flex min-h-11 items-center rounded-[var(--control-radius)] px-3.5 text-[13.5px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${tone}`}
                 >
                   {item.label}
                 </Link>
@@ -109,7 +136,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               aria-expanded={menuOpen}
               aria-controls="menu-public-mobile"
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              className={`grid size-11 place-items-center rounded-none border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden ${
+              className={`grid size-11 place-items-center rounded-[var(--control-radius)] border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden ${
                 overlay
                   ? 'border-[rgba(255,255,255,0.7)] text-white hover:bg-[rgba(255,255,255,0.1)] focus-visible:ring-[#ffffff] focus-visible:ring-offset-[#0f1f4b]'
                   : 'border-[var(--control-line)] text-[var(--ink)] hover:bg-[var(--soft-strong)] focus-visible:ring-[var(--brand)] focus-visible:ring-offset-[var(--surface)]'
@@ -130,7 +157,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-none px-3 text-[14px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none ${
+                    className={`inline-flex min-h-11 items-center rounded-[var(--control-radius)] px-3 text-[14px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none ${
                       active
                         ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'
                         : 'text-[var(--ink)] hover:bg-[var(--soft)]'
@@ -159,56 +186,49 @@ export function PublicShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
-        <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
-          <div className="min-w-0 max-w-md">
+      <footer className="relative overflow-hidden border-t border-[var(--line)] bg-[var(--surface)]">
+        <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-4 pt-12 pb-10 sm:grid-cols-3 sm:px-6 lg:grid-cols-[1.45fr_repeat(3,minmax(0,0.72fr))] lg:px-8">
+          <div className="min-w-0 max-w-sm sm:col-span-3 lg:col-span-1">
             <Brand />
-            <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted)]">
+            <p className="mt-4 text-[13.5px] leading-relaxed text-[var(--muted)]">
               Demandez et suivez vos diplômes et attestations scolaires en ligne, du dépôt du dossier jusqu’au
               téléchargement du document.
             </p>
+            <div className="mt-5 flex max-w-sm items-center gap-2 rounded-[var(--control-radius)] border border-[var(--line-strong)] bg-[var(--surface)] p-1.5 pl-3.5">
+              <Link
+                href="/connexion"
+                className="min-w-0 flex-1 truncate rounded-[6px] text-[12.5px] text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+              >
+                Accéder à votre espace citoyen
+              </Link>
+              <Link href="/connexion" className="dec-btn dec-btn-primary !h-11 shrink-0 !px-4">
+                Commencer
+              </Link>
+            </div>
           </div>
-          <div>
-            <h2 className="text-[12px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">Découvrir</h2>
-            <ul className="mt-2 flex flex-col text-[13.5px]">
-              {[
-                { href: '/', label: 'Accueil' },
-                { href: '/documents', label: 'Catalogue des documents' },
-                { href: '/verification-document', label: 'Vérifier un document' },
-              ].map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={FOOTER_LINK_CLASS}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-[12px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">Espaces</h2>
-            <ul className="mt-2 flex flex-col text-[13.5px]">
-              {[
-                { href: '/connexion', label: 'Espace citoyen' },
-                { href: '/connexion/agent', label: 'Espace agent' },
-                { href: '/admin', label: 'Back-office' },
-              ].map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={FOOTER_LINK_CLASS}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {FOOTER_COLUMNS.map((column) => (
+            <div key={column.title} className="min-w-0">
+              <h2 className="text-[12.5px] leading-none font-semibold text-[var(--ink)]">{column.title}</h2>
+              <ul className="mt-2 flex flex-col">
+                {column.links.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={FOOTER_LINK_CLASS}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
         <div className="border-t border-[var(--line)]">
-          <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-2 text-[12px] text-[var(--faint)] sm:px-6 lg:px-8">
-            <span>DEC Fast · Diplômes et attestations</span>
+          <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 text-[12px] text-[var(--faint)] sm:px-6 lg:px-8">
+            <span>© 2026 DEC Fast. Démonstration sans valeur officielle.</span>
             <Collapsible className="relative">
-              <CollapsibleTrigger className="inline-flex min-h-11 cursor-pointer items-center rounded-none px-2 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none">
+              <CollapsibleTrigger className="inline-flex min-h-11 cursor-pointer items-center rounded-[var(--control-radius)] px-2 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none">
                 Accès test
               </CollapsibleTrigger>
-              <CollapsiblePanel className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-none border border-[var(--control-line)] bg-[var(--surface)] p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[var(--popover-shadow)]">
+              <CollapsiblePanel className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-[var(--card-radius)] border border-[var(--control-line)] bg-[var(--surface)] p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[var(--popover-shadow)]">
                 <p className="font-semibold text-[var(--ink)]">Accès test</p>
                 <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
                   <dt>Citoyen</dt>
@@ -225,6 +245,11 @@ export function PublicShell({ children }: { children: ReactNode }) {
               </CollapsiblePanel>
             </Collapsible>
           </div>
+        </div>
+        <div aria-hidden className="pointer-events-none select-none overflow-hidden">
+          <p className="mx-auto w-full max-w-[1240px] translate-y-[20%] px-4 text-center text-[clamp(6rem,23vw,22rem)] leading-[0.78] font-semibold tracking-[-0.06em] text-[rgba(11,15,25,0.055)] sm:px-6 lg:px-8">
+            DEC Fast
+          </p>
         </div>
       </footer>
     </div>

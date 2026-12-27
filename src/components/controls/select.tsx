@@ -60,14 +60,14 @@ export function SelectField({
         </SelectTrigger>
         <SelectContent
           sideOffset={6}
-          className="max-h-[min(20rem,var(--available-height))] min-w-[var(--anchor-width)] overflow-y-auto rounded-none border border-[var(--control-line)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)]"
+          className="max-h-[min(20rem,var(--available-height))] min-w-[var(--anchor-width)] overflow-y-auto rounded-[var(--card-radius)] border border-[var(--control-line)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)]"
         >
           {options.map((option) => (
             <SelectItem
               key={option.value}
               value={option.value}
               disabled={option.disabled}
-              className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-none px-3 py-2.5 text-left text-[13px] font-medium text-[var(--ink)] outline-none transition-colors data-[highlighted]:bg-[var(--soft-strong)] data-[selected]:text-[var(--brand-ink)] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+              className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--control-radius)] px-3 py-2.5 text-left text-[13px] font-medium text-[var(--ink)] outline-none transition-colors data-[highlighted]:bg-[var(--soft-strong)] data-[selected]:text-[var(--brand-ink)] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
             >
               {option.label}
             </SelectItem>

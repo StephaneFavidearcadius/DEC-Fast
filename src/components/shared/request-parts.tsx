@@ -31,7 +31,7 @@ export function CitizenProgress({ status }: { status: RequestRecord['status'] })
           <li
             key={entry.step}
             aria-current={current ? 'step' : undefined}
-            className={`flex items-center gap-3 rounded-none border px-3.5 py-3 ${
+            className={`flex items-center gap-3 rounded-[var(--control-radius)] border px-3.5 py-3 ${
               current
                 ? 'border-[var(--brand)] bg-[var(--brand-soft)]'
                 : done
@@ -40,7 +40,7 @@ export function CitizenProgress({ status }: { status: RequestRecord['status'] })
             }`}
           >
             <span
-              className={`grid size-7 shrink-0 place-items-center rounded-none text-[12px] font-semibold tabular-nums ${
+              className={`grid size-7 shrink-0 place-items-center rounded-[var(--control-radius)] text-[12px] font-semibold tabular-nums ${
                 done
                   ? 'bg-[var(--brand)] text-white'
                   : current
@@ -74,7 +74,7 @@ export function RequestDataGrid({ type, data }: { type: DocumentType; data: Reco
         return (
           <div
             key={field.key}
-            className={`rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3 ${field.type === 'textarea' ? 'sm:col-span-2' : ''}`}
+            className={`rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-4 py-3 ${field.type === 'textarea' ? 'sm:col-span-2' : ''}`}
           >
             <dt className="text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">{field.label}</dt>
             <dd className={`mt-1 text-[14px] leading-relaxed font-medium whitespace-pre-line ${value ? 'text-[var(--ink)]' : 'text-[var(--faint)] italic'}`}>

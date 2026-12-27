@@ -7,13 +7,13 @@ import { primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui
 export default function NotFound() {
   return (
     <div className="grid min-h-screen place-items-center bg-[var(--canvas)] px-4 py-10 text-[var(--ink)]">
-      <div className="w-full max-w-[560px] rounded-none border border-[var(--line)] bg-[var(--surface)] p-7 text-center shadow-[var(--panel-shadow)] sm:p-10">
+      <div className="w-full max-w-[560px] rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--surface)] p-7 text-center shadow-[var(--panel-shadow)] sm:p-10">
         <img
           src="/brand/dec-fast-logo.png"
           alt=""
           width={48}
           height={48}
-          className="mx-auto block size-12 rounded-none bg-[var(--surface)] object-contain"
+          className="mx-auto block size-12 rounded-[var(--control-radius)] bg-[var(--surface)] object-contain"
         />
         <p className="mt-5 text-[11px] font-semibold tracking-[0.16em] text-[var(--brand-ink)] uppercase">Erreur 404</p>
         <h1 className="mt-2 text-[32px] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[40px]">

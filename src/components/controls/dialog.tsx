@@ -48,7 +48,7 @@ export function DialogContent({ children, className = '', size = 'sm', ...rest }
       <DialogBackdrop className="fixed inset-0 z-50 bg-[var(--overlay)]" />
       <DialogContentPrimitive
         {...rest}
-        className={`fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-none border border-[var(--control-line)] bg-[var(--surface)] p-6 text-[var(--ink)] shadow-[var(--dialog-shadow)] focus:outline-none sm:p-7 ${WIDTHS[size]} ${className}`}
+        className={`fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--panel-radius)] border border-[var(--control-line)] bg-[var(--surface)] p-6 text-[var(--ink)] shadow-[var(--dialog-shadow)] focus:outline-none sm:p-7 ${WIDTHS[size]} ${className}`}
       >
         {children}
       </DialogContentPrimitive>
@@ -58,7 +58,7 @@ export function DialogContent({ children, className = '', size = 'sm', ...rest }
 
 export function DialogIcon({ children, className = '' }: { children?: ReactNode; className?: string }) {
   return (
-    <span className={`mb-4 grid size-12 shrink-0 place-items-center rounded-none [&_svg]:size-5 ${className}`}>
+    <span className={`mb-4 grid size-12 shrink-0 place-items-center rounded-[var(--control-radius)] [&_svg]:size-5 ${className}`}>
       {children}
     </span>
   )

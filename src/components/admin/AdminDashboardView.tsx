@@ -25,10 +25,10 @@ import { statsForRequests, visibleRequests } from '@/lib/decfast/service'
 import { STATUS_META, STATUS_ORDER } from '@/lib/decfast/workflow'
 
 const QUICK_LINK_CLASS =
-  'group rounded-none border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
+  'group rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] p-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none'
 
 const QUICK_ICON_CLASS =
-  'grid size-9 place-items-center rounded-none bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]'
+  'grid size-9 place-items-center rounded-[var(--control-radius)] bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]'
 
 const QUICK_ARROW_CLASS = 'size-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5'
 
@@ -117,7 +117,7 @@ export function AdminDashboardView() {
                 {stats.rejected > 1 ? 's' : ''}
               </p>
             </div>
-            <span className="rounded-none bg-[var(--soft-strong)] px-3 py-1 text-[12px] font-semibold text-[var(--muted)] tabular-nums">
+            <span className="rounded-[var(--control-radius)] bg-[var(--soft-strong)] px-3 py-1 text-[12px] font-semibold text-[var(--muted)] tabular-nums">
               {stats.total} demandes
             </span>
           </div>
@@ -129,12 +129,12 @@ export function AdminDashboardView() {
                 <li key={status}>
                   <Link
                     href={`/admin/demandes?statut=${status}`}
-                    className="group grid min-h-11 grid-cols-[minmax(92px,150px)_minmax(0,1fr)_36px] items-center gap-3 rounded-none px-1.5 py-2 transition-colors hover:bg-[var(--soft)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                    className="group grid min-h-11 grid-cols-[minmax(92px,150px)_minmax(0,1fr)_36px] items-center gap-3 rounded-[var(--control-radius)] px-1.5 py-2 transition-colors hover:bg-[var(--soft)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
                   >
                     <span className="truncate text-[12.5px] font-medium text-[var(--ink)] group-hover:text-[var(--brand-ink)]">{meta.label}</span>
-                    <span className="h-2.5 overflow-hidden rounded-none bg-[var(--soft-strong)]">
+                    <span className="h-2.5 overflow-hidden rounded-[var(--control-radius)] bg-[var(--soft-strong)]">
                       <span
-                        className={`block h-full rounded-none ${STATUS_BAR_COLOR[status]}`}
+                        className={`block h-full rounded-[var(--control-radius)] ${STATUS_BAR_COLOR[status]}`}
                         style={{ width: `${Math.max(count > 0 ? 6 : 0, (count / maxCount) * 100)}%` }}
                       />
                     </span>
@@ -278,7 +278,7 @@ export function AdminDashboardView() {
                   const type = state.documentTypes.find((item) => item.id === request.documentTypeId)
                   return (
                     <tr key={request.id} className="bg-[var(--soft)] text-[13px]">
-                      <td className="rounded-none border-y border-l border-[var(--line)] px-3 py-3">
+                      <td className="rounded-l-[var(--card-radius)] border-y border-l border-[var(--line)] px-3 py-3">
                         <Link href={`/admin/demandes/${request.id}`} className="font-mono text-[12.5px] font-semibold text-[var(--brand-ink)] hover:underline">
                           {request.reference}
                         </Link>
@@ -291,7 +291,7 @@ export function AdminDashboardView() {
                         <RequestStatusPill status={request.status} />
                       </td>
                       <td className="border-y border-[var(--line)] px-3 py-3 text-[12px] text-[var(--muted)]">{timeAgo(request.updatedAt)}</td>
-                      <td className="rounded-none border-y border-r border-[var(--line)] px-3 py-3 text-right">
+                      <td className="rounded-r-[var(--card-radius)] border-y border-r border-[var(--line)] px-3 py-3 text-right">
                         <Link href={`/admin/demandes/${request.id}`} className={`${linkClass} inline-flex min-h-11 items-center text-[12.5px]`}>
                           Ouvrir
                         </Link>
@@ -318,9 +318,9 @@ export function AdminDashboardView() {
           </div>
           <ul className="mt-4 flex flex-col gap-2">
             {recentAudit.map((entry) => (
-              <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-2.5 text-[12.5px]">
+              <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-4 py-2.5 text-[12.5px]">
                 <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="rounded-none bg-[var(--surface)] px-2 py-0.5 font-mono text-[11.5px] font-semibold text-[var(--ink)] ring-1 ring-[var(--line)]">
+                  <span className="rounded-[var(--control-radius)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11.5px] font-semibold text-[var(--ink)] ring-1 ring-[var(--line)]">
                     {entry.action}
                   </span>
                   <span className="font-medium text-[var(--ink)]">{entry.actorName}</span>

@@ -294,7 +294,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
       <Panel className="p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex min-w-0 items-start gap-4">
-            <span className="grid size-14 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+            <span className="grid size-14 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
               <DocumentTypeIcon icon={type?.icon ?? 'diploma'} className="size-6" />
             </span>
             <div className="min-w-0">
@@ -319,15 +319,15 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             </div>
           </div>
           <dl className="grid shrink-0 grid-cols-2 gap-2 text-[12px] sm:grid-cols-3 lg:max-w-[460px]">
-            <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-3 py-2">
+            <div className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-3 py-2">
               <dt className="text-[var(--muted)]">Soumise le</dt>
               <dd className="mt-0.5 font-semibold">{formatDateTime(request.submittedAt)}</dd>
             </div>
-            <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-3 py-2">
+            <div className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-3 py-2">
               <dt className="text-[var(--muted)]">Récupération</dt>
               <dd className="mt-0.5 font-semibold">{RETRIEVAL_LABELS[request.retrievalMethod]}</dd>
             </div>
-            <div className="col-span-2 rounded-none border border-[var(--line)] bg-[var(--soft)] px-3 py-2 sm:col-span-1">
+            <div className="col-span-2 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-3 py-2 sm:col-span-1">
               <dt className="text-[var(--muted)]">Agent référent</dt>
               <dd className="mt-0.5 font-semibold">{agent ? `${agent.firstName} ${agent.lastName}` : 'Non assigné'}</dd>
             </div>
@@ -388,7 +388,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     : 'Votre rôle ne permet pas de vérifier les pièces.'}
                 </p>
               </div>
-              <span className="rounded-none bg-[var(--soft-strong)] px-3 py-1 text-[12px] font-semibold text-[var(--muted)] tabular-nums">
+              <span className="rounded-[var(--control-radius)] bg-[var(--soft-strong)] px-3 py-1 text-[12px] font-semibold text-[var(--muted)] tabular-nums">
                 {request.documents.length} pièce{request.documents.length > 1 ? 's' : ''}
               </span>
             </div>
@@ -397,10 +397,10 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
               {request.documents.map((document) => {
                 const noteValue = docNotes[document.id] ?? document.reviewNote ?? ''
                 return (
-                  <li key={document.id} className="rounded-none border border-[var(--line)] bg-[var(--soft)] p-4">
+                  <li key={document.id} className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] p-4">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex min-w-0 items-start gap-3">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-none bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
                           <HugeiconsIcon icon={Attachment01Icon} className="size-4" />
                         </span>
                         <div className="min-w-0">
@@ -417,7 +417,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     </div>
 
                     {document.reviewNote && !docNotes[document.id] ? (
-                      <p className="mt-2.5 rounded-none border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[12px] leading-relaxed text-[var(--ink)]">
+                      <p className="mt-2.5 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[12px] leading-relaxed text-[var(--ink)]">
                         Observation enregistrée : {document.reviewNote}
                       </p>
                     ) : null}
@@ -470,7 +470,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             </p>
 
             {request.comments.length === 0 ? (
-              <p className="mt-4 rounded-none border border-dashed border-[var(--line-strong)] px-4 py-4 text-center text-[12.5px] text-[var(--muted)]">
+              <p className="mt-4 rounded-[var(--control-radius)] border border-dashed border-[var(--line-strong)] px-4 py-4 text-center text-[12.5px] text-[var(--muted)]">
                 Aucune observation ni note interne pour cette demande.
               </p>
             ) : (
@@ -481,7 +481,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                   .map((comment) => (
                     <li
                       key={comment.id}
-                      className={`rounded-none border px-4 py-3 ${
+                      className={`rounded-[var(--control-radius)] border px-4 py-3 ${
                         comment.visibility === 'internal'
                           ? 'border-[var(--line)] bg-[var(--soft)]'
                           : 'border-[var(--brand-soft)] bg-[var(--brand-soft)]/55'
@@ -506,7 +506,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             )}
 
             {canComment ? (
-              <form onSubmit={(event) => void submitComment(event)} className="mt-5 rounded-none border border-[var(--line)] bg-[var(--soft)] p-4">
+              <form onSubmit={(event) => void submitComment(event)} className="mt-5 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] p-4">
                 <label htmlFor="staff-comment" className={fieldLabelClass}>
                   Ajouter un commentaire
                 </label>
@@ -559,7 +559,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     {index < list.length - 1 ? (
                       <span aria-hidden className="absolute top-7 bottom-0 left-[13px] w-px bg-[var(--line-strong)]" />
                     ) : null}
-                    <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-none bg-[var(--soft-strong)] text-[var(--brand-ink)]">
+                    <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--soft-strong)] text-[var(--brand-ink)]">
                       <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -572,7 +572,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                         {entry.fromStatus ? ` · depuis « ${STATUS_META[entry.fromStatus].label} »` : ' · création de la demande'}
                       </p>
                       {entry.comment ? (
-                        <p className="mt-2 rounded-none border border-[var(--line)] bg-[var(--soft)] px-3 py-2 text-[12.5px] leading-relaxed whitespace-pre-line">
+                        <p className="mt-2 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-3 py-2 text-[12.5px] leading-relaxed whitespace-pre-line">
                           {entry.comment}
                         </p>
                       ) : null}
@@ -595,7 +595,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             </p>
 
             {actions.length === 0 ? (
-              <p className="mt-4 rounded-none border border-dashed border-[var(--line-strong)] px-4 py-3.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
+              <p className="mt-4 rounded-[var(--control-radius)] border border-dashed border-[var(--line-strong)] px-4 py-3.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
                 {request.status === 'completed'
                   ? 'Le dossier est clôturé : aucune action de workflow n’est disponible. Le document reste consultable.'
                   : 'La demande est rejetée : aucune action de workflow n’est disponible. Le citoyen peut déposer une nouvelle demande.'}
@@ -637,7 +637,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
               </p>
             ) : (
               <div className="mt-3">
-                <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] p-4">
+                <div className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[12px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Référence du document</span>
                     <StatusPill tone={issued.revokedAt ? 'danger' : 'success'}>{issued.revokedAt ? 'Révoqué' : 'Actif'}</StatusPill>
@@ -647,7 +647,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                   <div className="mt-3">
                     <p className="text-[11px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Jeton de vérification</p>
                     <div className="mt-1 flex items-center gap-2">
-                      <code className="min-w-0 flex-1 truncate rounded-none border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 font-mono text-[11.5px]">
+                      <code className="min-w-0 flex-1 truncate rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5 font-mono text-[11.5px]">
                         {issued.verificationToken}
                       </code>
                       <Button
@@ -678,7 +678,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     {documentReady ? (
                       <DownloadPdfButton request={request} issued={issued} className="w-full" />
                     ) : (
-                      <p className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-3 py-2.5 text-[12px] leading-relaxed text-[var(--muted)]">
+                      <p className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-3 py-2.5 text-[12px] leading-relaxed text-[var(--muted)]">
                         Le document existe mais la demande n’est plus au statut « Disponible » ou « Terminée ».
                       </p>
                     )}
@@ -718,7 +718,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
             {citizen ? (
               <div className="mt-3">
                 <div className="flex items-center gap-3">
-                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[13px] font-bold text-[var(--brand-ink)]">
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[13px] font-bold text-[var(--brand-ink)]">
                     {initialsOf(citizen.firstName, citizen.lastName)}
                   </span>
                   <div className="min-w-0">

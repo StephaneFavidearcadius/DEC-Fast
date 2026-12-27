@@ -22,9 +22,9 @@ export type RadioIndicatorProps = Omit<UiRadioIndicatorProps, 'className'> & {
 }
 
 const RADIO_CLASSES =
-  'mt-1 grid size-4 shrink-0 cursor-pointer place-items-center rounded-none border border-[var(--control-line)] bg-[var(--surface)] p-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[disabled]:cursor-not-allowed'
+  'mt-1 grid size-4 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--control-line)] bg-[var(--surface)] p-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[disabled]:cursor-not-allowed'
 
-const INDICATOR_CLASSES = 'block size-1.5 rounded-none bg-[var(--surface)] data-[unchecked]:opacity-0'
+const INDICATOR_CLASSES = 'block size-1.5 rounded-full bg-[var(--surface)] data-[unchecked]:opacity-0'
 
 export function Radio({ className = '', ...props }: RadioProps) {
   return (

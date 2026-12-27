@@ -273,7 +273,7 @@ export function AdminSettingsView() {
                 </div>
                 <div className="sm:col-span-2">
                   <p className="dec-label">Extensions acceptées</p>
-                  <div className="flex flex-wrap gap-x-6 gap-y-2.5 rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
+                  <div className="flex flex-wrap gap-x-6 gap-y-2.5 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
                     {ALLOWED_EXTENSIONS.map((extension) => (
                       <Checkbox
                         key={extension}
@@ -383,7 +383,7 @@ export function AdminSettingsView() {
         }}
       >
         <DialogContent size="md">
-          <span className="grid size-12 place-items-center rounded-none bg-[var(--danger-soft)] text-[var(--danger-ink)]">
+          <span className="grid size-12 place-items-center rounded-[var(--control-radius)] bg-[var(--danger-soft)] text-[var(--danger-ink)]">
             <HugeiconsIcon icon={Delete02Icon} className="size-5" />
           </span>
           <DialogTitle>Réinitialiser toutes les données ?</DialogTitle>

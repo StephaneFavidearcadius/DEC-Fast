@@ -75,7 +75,7 @@ function DocumentsPreview() {
         {[0, 1, 2, 3].map((index) => (
           <div
             key={index}
-            className="h-[230px] animate-pulse rounded-none border border-[var(--line-strong)] bg-[var(--surface)] motion-reduce:animate-none"
+            className="h-[230px] animate-pulse rounded-[var(--card-radius)] border border-[var(--line-strong)] bg-[var(--surface)] motion-reduce:animate-none"
           />
         ))}
       </div>
@@ -88,9 +88,9 @@ function DocumentsPreview() {
         <Link
           key={type.id}
           href={`/documents/${type.code}`}
-          className="group flex flex-col rounded-none border border-[var(--line-strong)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--canvas)] focus-visible:outline-none"
+          className="group flex flex-col rounded-[var(--card-radius)] border border-[var(--line-strong)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--canvas)] focus-visible:outline-none"
         >
-          <span className="grid size-11 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+          <span className="grid size-11 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
             <DocumentTypeIcon icon={type.icon} />
           </span>
           <span className="mt-4 text-[11px] font-semibold tracking-[0.12em] text-[var(--muted)] uppercase">
@@ -117,11 +117,11 @@ function TrackingPreview({ activeCount }: { activeCount: number }) {
 
   return (
     <aside aria-label="Aperçu du suivi d’une demande" className="relative min-w-0">
-      <div className="overflow-hidden rounded-none border-2 border-[#0f1f4b] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--popover-shadow)]">
+      <div className="overflow-hidden rounded-[22px] border-2 border-[#0f1f4b] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--popover-shadow)]">
         <div className="flex items-center justify-between gap-3 bg-[#0f1f4b] px-5 py-3 text-white">
           <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">Aperçu du suivi</p>
           <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--on-brand-muted)]">
-            <span aria-hidden className="size-1.5 rounded-none bg-[var(--on-brand-accent)]" />
+            <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--on-brand-accent)]" />
             Dossier citoyen
           </span>
         </div>
@@ -135,19 +135,18 @@ function TrackingPreview({ activeCount }: { activeCount: number }) {
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 border border-[var(--brand-deep)] bg-[var(--brand-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--brand-ink)]">
-              <span aria-hidden className="size-1.5 rounded-none bg-[var(--brand)]" />
+              <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--brand)]" />
               Disponible
             </span>
           </div>
 
           <div className="relative mt-5 border-t border-[var(--line-strong)] pt-3">
-            <span aria-hidden className="absolute top-6 bottom-6 left-[13px] w-0.5 bg-[var(--control-line)]" />
             <ol className="relative flex flex-col">
               {TRACK_PREVIEW.map((entry) => {
                 const meta = STATUS_META[entry.status]
                 return (
                   <li key={entry.status} className="flex items-start gap-3.5 py-2">
-                    <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-none border border-[var(--brand-deep)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                    <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-[var(--control-radius)] border border-[var(--brand-deep)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                       <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -204,7 +203,7 @@ export function LandingView() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-12">
             <div className="min-w-0">
               <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[var(--on-brand-muted)] uppercase">
-                <span aria-hidden className="size-1.5 rounded-none bg-[var(--on-brand-accent)]" />
+                <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--on-brand-accent)]" />
                 Diplômes et attestations en ligne
               </p>
               <h1 className="mt-4 max-w-[680px] text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] text-[var(--on-brand)] sm:text-[54px] xl:text-[64px]">
@@ -239,7 +238,7 @@ export function LandingView() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section id="parcours" className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <SectionHeading
           eyebrow="Parcours"
           title="Un dossier clair, du dépôt au document"
@@ -249,7 +248,7 @@ export function LandingView() {
           {STEPS.map((step) => (
             <Panel key={step.number} className="flex flex-col bg-[var(--surface)] p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="grid size-11 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                <span className="grid size-11 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   {step.icon}
                 </span>
                 <span className="text-[13px] font-semibold text-[var(--faint)] tabular-nums">{step.number}</span>
@@ -261,7 +260,7 @@ export function LandingView() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--line)] bg-[var(--canvas)]">
+      <section id="catalogue" className="border-y border-[var(--line)] bg-[var(--canvas)]">
         <div className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -280,8 +279,8 @@ export function LandingView() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-6 rounded-none border border-[var(--line-strong)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
+      <section id="verification" className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-6 rounded-[24px] border border-[var(--line-strong)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
           <div>
             <SectionHeading
               eyebrow="Vérification"
@@ -308,8 +307,8 @@ export function LandingView() {
                 text: 'La page publique confirme uniquement la validité et le type de document.',
               },
             ].map((item) => (
-              <li key={item.title} className="flex items-start gap-3.5 rounded-none border border-[var(--line-strong)] bg-[var(--surface)] p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+              <li key={item.title} className="flex items-start gap-3.5 rounded-[var(--card-radius)] border border-[var(--line-strong)] bg-[var(--surface)] p-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   <HugeiconsIcon icon={item.icon} className="size-[18px]" />
                 </span>
                 <span className="min-w-0">
@@ -323,7 +322,7 @@ export function LandingView() {
       </section>
 
       <section className="mx-auto w-full max-w-[1240px] px-4 pt-0 pb-12 sm:px-6 lg:px-8 lg:pb-16">
-        <div className="flex flex-col gap-6 rounded-none border border-[var(--brand-ink)] bg-[var(--brand-deep)] p-6 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 rounded-[24px] border border-[var(--brand-ink)] bg-[var(--brand-deep)] p-6 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--on-brand-muted)] uppercase">
               Prêt à commencer ?

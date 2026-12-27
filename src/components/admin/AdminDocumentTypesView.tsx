@@ -131,7 +131,7 @@ export function AdminDocumentTypesView() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3.5">
                     <span
-                      className={`grid size-12 shrink-0 place-items-center rounded-none ${
+                      className={`grid size-12 shrink-0 place-items-center rounded-[var(--control-radius)] ${
                         type.isActive ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)]' : 'bg-[var(--soft-strong)] text-[var(--muted)]'
                       }`}
                     >
@@ -142,7 +142,7 @@ export function AdminDocumentTypesView() {
                         <h2 className="text-[16px] leading-snug font-semibold tracking-[-0.01em]">{type.name}</h2>
                       </div>
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-none bg-[var(--soft-strong)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink)]">
+                        <span className="rounded-[var(--control-radius)] bg-[var(--soft-strong)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink)]">
                           {type.code}
                         </span>
                         <CategoryLabel>{type.category}</CategoryLabel>
@@ -184,7 +184,7 @@ export function AdminDocumentTypesView() {
                 <div className="mt-4 flex flex-col gap-2 text-[12px] text-[var(--muted)]">
                   <div className="flex flex-wrap gap-1.5">
                     {type.allowedRetrievalMethods.map((method) => (
-                      <span key={method} className="rounded-none border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium">
+                      <span key={method} className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium">
                         {RETRIEVAL_LABELS[method]}
 
                       </span>

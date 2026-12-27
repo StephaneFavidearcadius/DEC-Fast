@@ -40,14 +40,14 @@ export function AuthShell({ children, mode = 'citizen' }: { children: ReactNode;
         <Link
           href="/"
           aria-label="DEC Fast, retour à l’accueil"
-          className="inline-flex min-h-11 w-fit items-center rounded-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
+          className="inline-flex min-h-11 w-fit items-center rounded-[var(--control-radius)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
         >
           <Brand />
         </Link>
 
         <div className="max-w-[480px] py-10">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">
-            <span aria-hidden className="size-1.5 rounded-none bg-[var(--brand)]" />
+            <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--brand)]" />
             {mode === 'staff' ? 'Espace agent et administration' : 'Espace citoyen'}
           </p>
           <p className="mt-4 text-[40px] leading-[1.02] font-semibold tracking-[-0.04em] xl:text-[52px]">
@@ -63,7 +63,7 @@ export function AuthShell({ children, mode = 'citizen' }: { children: ReactNode;
           <ul className="mt-9 flex flex-col gap-5">
             {HIGHLIGHTS.map((item) => (
               <li key={item.title} className="flex items-start gap-3.5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                <span className="grid size-10 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   <HugeiconsIcon icon={item.icon} className="size-[18px]" />
                 </span>
                 <span className="min-w-0">
@@ -88,7 +88,7 @@ export function AuthShell({ children, mode = 'citizen' }: { children: ReactNode;
           <Link
             href="/"
             aria-label="DEC Fast, retour à l’accueil"
-            className="inline-flex min-h-11 w-fit items-center rounded-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--canvas)] focus-visible:outline-none lg:hidden"
+            className="inline-flex min-h-11 w-fit items-center rounded-[var(--control-radius)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--canvas)] focus-visible:outline-none lg:hidden"
           >
             <Brand />
           </Link>

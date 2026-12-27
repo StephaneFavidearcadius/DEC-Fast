@@ -100,7 +100,7 @@ export function ActionButton({
       {state === 'pending' ? (
         <span
           aria-hidden
-          className="size-4 animate-spin rounded-none border-2 border-white/40 border-t-white motion-reduce:animate-none"
+          className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white motion-reduce:animate-none"
         />
       ) : null}
       <span>{label}</span>

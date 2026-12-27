@@ -69,7 +69,7 @@ export function CitizenRequestsView() {
       label: (
         <span className="inline-flex items-center gap-1.5">
           {FILTERS[id].label}
-          <span className="rounded-none bg-[var(--soft-strong)] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">{count}</span>
+          <span className="rounded-[var(--control-radius)] bg-[var(--soft-strong)] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">{count}</span>
         </span>
       ),
     }
@@ -168,9 +168,9 @@ export function CitizenRequestsView() {
               <li key={request.id}>
                 <Link
                   href={`/citoyen/demandes/${request.id}`}
-                  className="group flex flex-col gap-3 rounded-none border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--panel-shadow)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none sm:flex-row sm:items-center sm:gap-4 sm:px-5"
+                  className="group flex flex-col gap-3 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--panel-shadow)] transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none sm:flex-row sm:items-center sm:gap-4 sm:px-5"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                     <DocumentTypeIcon icon={type?.icon ?? 'diploma'} />
                   </span>
                   <span className="min-w-0 flex-1">

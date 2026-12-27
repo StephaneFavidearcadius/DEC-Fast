@@ -127,7 +127,7 @@ export function VerificationSearchView() {
           },
         ].map((item) => (
           <Panel key={item.title} className="p-5">
-            <span className="grid size-10 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">{item.icon}</span>
+            <span className="grid size-10 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">{item.icon}</span>
             <h2 className="mt-3 text-[15px] font-semibold">{item.title}</h2>
             <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted)]">{item.text}</p>
           </Panel>
@@ -178,7 +178,7 @@ export function VerificationResultView() {
         <Panel className="p-5 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-none bg-[var(--danger-soft)] text-[var(--danger-ink)]">
+              <span className="grid size-12 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--danger-soft)] text-[var(--danger-ink)]">
                 <HugeiconsIcon icon={AlertCircleIcon} className="size-6" />
               </span>
               <div>
@@ -188,7 +188,7 @@ export function VerificationResultView() {
             </div>
             <StatusPill tone="danger">Révoqué</StatusPill>
           </div>
-          <dl className="mt-6 grid gap-4 rounded-none border border-[var(--line)] bg-[var(--soft)] p-4 sm:grid-cols-2">
+          <dl className="mt-6 grid gap-4 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] p-4 sm:grid-cols-2">
             <div>
               <dt className="text-[12px] text-[var(--muted)]">Référence du document</dt>
               <dd className="mt-0.5 text-[14px] font-semibold tabular-nums">{outcome.documentReference}</dd>
@@ -220,7 +220,7 @@ export function VerificationResultView() {
         <Panel className="p-5 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+              <span className="grid size-12 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                 <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-6" />
               </span>
               <div>
@@ -231,7 +231,7 @@ export function VerificationResultView() {
             <StatusPill tone="success">Valide</StatusPill>
           </div>
 
-          <dl className="mt-6 grid gap-4 rounded-none border border-[var(--line)] bg-[var(--soft)] p-4 sm:grid-cols-2">
+          <dl className="mt-6 grid gap-4 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] p-4 sm:grid-cols-2">
             <div>
               <dt className="text-[12px] text-[var(--muted)]">Référence du document</dt>
               <dd className="mt-0.5 text-[14px] font-semibold tabular-nums">{outcome.documentReference}</dd>

@@ -49,7 +49,7 @@ export function DropdownMenuContent({
       side="bottom"
       align={align}
       sideOffset={sideOffset}
-      className={`z-50 min-w-[12rem] rounded-none border border-[var(--control-line)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)] ${className}`}
+      className={`z-50 min-w-[12rem] rounded-[var(--card-radius)] border border-[var(--control-line)] bg-[var(--surface)] p-1.5 text-[var(--ink)] shadow-[var(--popover-shadow)] ${className}`}
     >
       {children}
     </MenuContent>
@@ -71,7 +71,7 @@ export function DropdownMenuItem({
     <MenuItem
       destructive={destructive}
       onSelect={() => onClick?.()}
-      className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-none px-3 py-2.5 text-left text-[13px] font-medium transition-colors outline-none [&_svg]:size-4 [&_svg]:shrink-0 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 ${
+      className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-[var(--control-radius)] px-3 py-2.5 text-left text-[13px] font-medium transition-colors outline-none [&_svg]:size-4 [&_svg]:shrink-0 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 ${
         destructive
           ? 'text-[var(--danger-ink)] data-[highlighted]:bg-[var(--danger-soft)]'
           : 'text-[var(--ink)] data-[highlighted]:bg-[var(--soft-strong)]'

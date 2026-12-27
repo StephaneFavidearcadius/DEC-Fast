@@ -19,7 +19,7 @@ export function PageLead({ eyebrow, title, description, children }: PageLeadProp
     <section className="dec-panel flex flex-col gap-6 p-5 text-[var(--ink)] sm:p-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:p-8">
       <div className="max-w-3xl min-w-0">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">
-          <span aria-hidden className="size-1.5 rounded-none bg-[var(--brand)]" />
+          <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--brand)]" />
           {eyebrow}
         </p>
         <h2 className="mt-3 text-[30px] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[36px] xl:text-[42px]">
@@ -48,7 +48,7 @@ export function StatCard({ label, value, unit, caption, hint, icon }: StatCardPr
     <article className="dec-panel flex min-w-0 flex-col justify-between gap-4 p-5 text-[var(--ink)]">
       <h3 className="flex items-center gap-2.5 text-[13px] font-medium text-[var(--muted)]">
         {icon ? (
-          <span className="grid size-8 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+          <span className="grid size-8 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
             {icon}
           </span>
         ) : null}
@@ -90,21 +90,21 @@ type StatusPillProps = {
 export function StatusPill({ children, tone = 'neutral', dot = true }: StatusPillProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-[12px] font-semibold whitespace-nowrap ${TONE_CLASS[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-[var(--control-radius)] px-2.5 py-1 text-[12px] font-semibold whitespace-nowrap ${TONE_CLASS[tone]}`}
     >
-      {dot ? <span aria-hidden className="size-1.5 rounded-none bg-current" /> : null}
+      {dot ? <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-current" /> : null}
       {children}
     </span>
   )
 }
 
 export const linkClass =
-  'rounded-none font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
+  'rounded-[var(--control-radius)] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
 
 export const textActionClass = 'dec-text-action'
 
 export const backLinkClass =
-  'inline-flex min-h-11 w-fit items-center gap-2 rounded-none px-2 text-[13px] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
+  'inline-flex min-h-11 w-fit items-center gap-2 rounded-[var(--control-radius)] px-2 text-[13px] font-semibold text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
 
 export const focusRing =
   'focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
@@ -133,7 +133,7 @@ export function PageLoading({ label = 'Chargement' }: { label?: string }) {
       <div className="flex flex-col items-center gap-3 text-center">
         <span
           aria-hidden
-          className="size-9 animate-spin rounded-none border-[3px] border-[var(--line-strong)] border-t-[var(--brand)] motion-reduce:animate-none"
+          className="size-9 animate-spin rounded-[var(--control-radius)] border-[3px] border-[var(--line-strong)] border-t-[var(--brand)] motion-reduce:animate-none"
         />
         <p className="text-sm font-medium text-[var(--muted)]">{label}</p>
       </div>
@@ -152,7 +152,7 @@ export function EmptyState({ icon, title, description, children }: EmptyStatePro
   return (
     <div className="dec-panel flex flex-col items-center justify-center gap-3 border-dashed px-6 py-12 text-center">
       {icon ? (
-        <span className="grid size-12 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">{icon}</span>
+        <span className="grid size-12 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">{icon}</span>
       ) : null}
       <h3 className="text-[17px] font-semibold tracking-[-0.01em]">{title}</h3>
       <p className="max-w-md text-[13px] leading-relaxed text-[var(--muted)]">{description}</p>
@@ -170,5 +170,5 @@ export function InfoNote({ children, tone = 'neutral' }: { children: ReactNode; 
         : tone === 'danger'
           ? 'border-[var(--danger-line)] bg-[var(--danger-soft)] text-[var(--danger-ink)]'
           : 'border-[var(--line)] bg-[var(--soft)] text-[var(--muted)]'
-  return <div className={`rounded-none border px-4 py-3 text-[12.5px] leading-relaxed ${classes}`}>{children}</div>
+  return <div className={`rounded-[var(--control-radius)] border px-4 py-3 text-[12.5px] leading-relaxed ${classes}`}>{children}</div>
 }

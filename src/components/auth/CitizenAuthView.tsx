@@ -101,7 +101,7 @@ export function CitizenAuthView() {
   return (
     <section className="dec-panel p-6 sm:p-8">
       <p className={authEyebrowClass}>
-        <span aria-hidden className="size-1.5 rounded-none bg-[var(--brand)]" />
+        <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--brand)]" />
         Espace citoyen · Étape {step === 'npi' ? '1' : '2'} sur 2
       </p>
       <h1 className={authTitleClass}>{step === 'npi' ? 'Identifiez-vous avec votre NPI' : 'Saisissez le code OTP'}</h1>
@@ -121,7 +121,7 @@ export function CitizenAuthView() {
           return (
             <li key={item.id} className="flex min-w-0 flex-1 items-center gap-2">
               <span
-                className={`grid size-7 shrink-0 place-items-center rounded-none text-[12px] font-semibold ${
+                className={`grid size-7 shrink-0 place-items-center rounded-[var(--control-radius)] text-[12px] font-semibold ${
                   current || done ? 'bg-[var(--brand)] text-white' : 'bg-[var(--soft-strong)] text-[var(--muted)]'
                 }`}
                 aria-current={current ? 'step' : undefined}
