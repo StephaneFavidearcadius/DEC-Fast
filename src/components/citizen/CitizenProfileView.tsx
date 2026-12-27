@@ -11,7 +11,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import Link from 'next/link'
 
-import { PageLead, PageLoading, Panel, StatusPill, linkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
+import { PageLead, PageLoading, Panel, StatusPill, primaryButtonClass, secondaryButtonClass, textActionClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { formatDateTime, formatLongDate, initialsOf, maskPhone } from '@/lib/decfast/format'
 import { currentAccount, notificationsFor, visibleRequests } from '@/lib/decfast/service'
@@ -50,7 +50,7 @@ export function CitizenProfileView() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <span
               aria-hidden
-              className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[20px] font-bold text-[var(--brand-ink)]"
+              className="grid size-16 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[20px] font-bold text-[var(--brand-ink)]"
             >
               {initialsOf(account.firstName, account.lastName)}
             </span>
@@ -67,7 +67,7 @@ export function CitizenProfileView() {
           </div>
 
           <dl className="mt-6 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
+            <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={IdentityCardIcon} className="size-4 text-[var(--brand-ink)]" />
                 NPI
@@ -75,14 +75,14 @@ export function CitizenProfileView() {
               <dd className="mt-1.5 font-mono text-[15px] font-semibold tracking-[0.06em] tabular-nums">{account.npiDemo}</dd>
               <dd className="mt-1 text-[11.5px] text-[var(--muted)]">13 chiffres</dd>
             </div>
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
+            <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={Mail01Icon} className="size-4 text-[var(--brand-ink)]" />
                 Adresse e-mail
               </dt>
               <dd className="mt-1.5 text-[13.5px] font-medium break-all">{account.email}</dd>
                           </div>
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
+            <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={SmartPhone01Icon} className="size-4 text-[var(--brand-ink)]" />
                 Téléphone masqué
@@ -90,7 +90,7 @@ export function CitizenProfileView() {
               <dd className="mt-1.5 text-[13.5px] font-medium tabular-nums">{maskPhone(account.phoneMasked)}</dd>
               <dd className="mt-1 text-[11.5px] text-[var(--muted)]">Affiché de façon masquée</dd>
             </div>
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
+            <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
                 <HugeiconsIcon icon={UserIcon} className="size-4 text-[var(--brand-ink)]" />
                 Année de naissance
@@ -111,20 +111,20 @@ export function CitizenProfileView() {
           <Panel className="p-5 sm:p-6">
             <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Activité du compte</h2>
             <dl className="mt-4 flex flex-col gap-3 text-[13px]">
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
                 <dt className="text-[var(--muted)]">Demandes déposées</dt>
                 <dd className="text-[16px] font-semibold tabular-nums">{requests.length}</dd>
               </div>
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
                 <dt className="text-[var(--muted)]">Notifications reçues</dt>
                 <dd className="text-[16px] font-semibold tabular-nums">{notifications.length}</dd>
               </div>
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
                 <dt className="text-[var(--muted)]">Notifications non lues</dt>
                 <dd className="text-[16px] font-semibold tabular-nums">{notifications.filter((item) => !item.readAt).length}</dd>
               </div>
             </dl>
-            <Link href="/citoyen/notifications" className={`${linkClass} mt-3 inline-block text-[12.5px]`}>
+            <Link href="/citoyen/notifications" className={`${textActionClass} mt-2`}>
               Ouvrir le centre de notifications
             </Link>
           </Panel>
@@ -136,15 +136,15 @@ export function CitizenProfileView() {
             </h2>
             <ul className="mt-3 flex flex-col gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
               <li className="flex items-start gap-2">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
+                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-none bg-[var(--brand)]" />
                 <span>L’accès se fait avec votre NPI et un code OTP à usage unique.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
+                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-none bg-[var(--brand)]" />
                 <span>Le code OTP est valable une seule fois et pour une durée limitée.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
+                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-none bg-[var(--brand)]" />
                 <span>Les données et les PDF restent disponibles dans votre espace citoyen.</span>
               </li>
             </ul>

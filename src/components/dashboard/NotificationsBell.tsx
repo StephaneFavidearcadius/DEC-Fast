@@ -86,13 +86,13 @@ export function NotificationsBell() {
 
   return (
     <Popover>
-      <PopoverTrigger aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} non lue${unreadCount > 1 ? 's' : ''}` : 'Notifications'} className="!h-10 !w-10 shrink-0 !px-0">
+      <PopoverTrigger aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} non lue${unreadCount > 1 ? 's' : ''}` : 'Notifications'} className="shrink-0 !px-0">
         <span className="relative flex items-center justify-center">
           <HugeiconsIcon icon={Notification01Icon} />
           {unreadCount > 0 ? (
             <span
               aria-hidden
-              className="absolute -top-1 -right-1 grid min-w-4 place-items-center rounded-full bg-[var(--brand)] px-1 text-[9px] leading-4 font-bold text-white ring-2 ring-[var(--header)]"
+              className="absolute -top-1 -right-1 grid min-w-4 place-items-center rounded-none bg-[var(--brand)] px-1 text-[9px] leading-4 font-bold text-white ring-2 ring-[var(--header)]"
             >
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
@@ -110,15 +110,15 @@ export function NotificationsBell() {
             </PopoverDescription>
           </div>
           {unreadCount > 0 ? (
-            <span className="mt-1 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand-ink)] tabular-nums">
+            <span className="mt-1 rounded-none bg-[var(--brand-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand-ink)] tabular-nums">
               {unreadCount}
             </span>
           ) : null}
         </div>
 
         {preview.length === 0 ? (
-          <div className="mt-4 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-[var(--line-strong)] px-4 py-7 text-center">
-            <span className="grid size-10 place-items-center rounded-full bg-[var(--soft-strong)] text-[var(--muted)]">
+          <div className="mt-4 flex flex-col items-center gap-2 rounded-none border border-dashed border-[var(--control-line)] px-4 py-7 text-center">
+            <span className="grid size-10 place-items-center rounded-none bg-[var(--soft-strong)] text-[var(--muted)]">
               <HugeiconsIcon icon={InboxIcon} className="size-5" />
             </span>
             <p className="text-[13px] font-semibold text-[var(--ink)]">Aucune notification</p>
@@ -135,17 +135,17 @@ export function NotificationsBell() {
                 <Button
                   disabled={busyId === notification.id}
                   onClick={() => void openNotification(notification)}
-                  className={`flex w-full items-start gap-3 rounded-2xl px-2.5 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
+                  className={`flex w-full items-start gap-3 rounded-none px-2.5 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
                     notification.readAt ? 'hover:bg-[var(--soft)]' : 'bg-[var(--brand-soft)]/60 hover:bg-[var(--brand-soft)]'
                   }`}
                 >
-                  <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                  <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-none bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
                     <HugeiconsIcon icon={notificationIcon(notification.type)} className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-start justify-between gap-2">
                       <span className="text-[13px] leading-snug font-semibold text-[var(--ink)]">{notification.title}</span>
-                      {!notification.readAt ? <span aria-label="Non lue" className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--brand)]" /> : null}
+                      {!notification.readAt ? <span aria-label="Non lue" className="mt-1.5 size-2 shrink-0 rounded-none bg-[var(--brand)]" /> : null}
                     </span>
                     <span className="mt-0.5 line-clamp-2 block text-[12px] leading-relaxed text-[var(--muted)]">{notification.body}</span>
                     <span className="mt-1 block text-[11px] font-medium text-[var(--faint)]">{timeAgo(notification.createdAt)}</span>
@@ -187,7 +187,7 @@ export function AvatarBubble({ firstName, lastName, className = '' }: { firstNam
   return (
     <span
       aria-hidden
-      className={`grid size-9 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--soft-strong)] text-[11px] font-bold text-[var(--ink)] ${className}`}
+      className={`grid size-9 shrink-0 place-items-center rounded-none border border-[var(--line)] bg-[var(--soft-strong)] text-[11px] font-bold text-[var(--ink)] ${className}`}
     >
       {initialsOf(firstName, lastName)}
     </span>

@@ -25,7 +25,7 @@ export function DocumentTypeIcon({ icon, className = 'size-5' }: { icon: IconNam
 
 export function CategoryLabel({ category, children }: { category?: string; children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-[var(--line)] bg-[var(--soft)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--muted)]">
+    <span className="inline-flex items-center rounded-none border border-[var(--line)] bg-[var(--soft)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--muted)]">
       {children ?? category}
     </span>
   )

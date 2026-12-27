@@ -60,11 +60,11 @@ const STEPS: { number: string; title: string; text: string; icon: ReactNode }[] 
 ]
 
 const TRACK_PREVIEW = [
-  { status: 'submitted' as const, date: '18 déc.' },
-  { status: 'under_review' as const, date: '19 déc.' },
-  { status: 'processing' as const, date: '21 déc.' },
-  { status: 'document_preparation' as const, date: '16 déc.' },
-  { status: 'available' as const, date: '19 déc.' },
+  { status: 'submitted' as const, date: '16 déc.' },
+  { status: 'under_review' as const, date: '17 déc.' },
+  { status: 'processing' as const, date: '18 déc.' },
+  { status: 'document_preparation' as const, date: '19 déc.' },
+  { status: 'available' as const, date: '22 déc.' },
 ]
 
 function DocumentsPreview() {
@@ -75,7 +75,7 @@ function DocumentsPreview() {
         {[0, 1, 2, 3].map((index) => (
           <div
             key={index}
-            className="h-[230px] animate-pulse rounded-3xl border border-[var(--line)] bg-[var(--surface)] motion-reduce:animate-none"
+            className="h-[230px] animate-pulse rounded-none border border-[var(--line-strong)] bg-[var(--surface)] motion-reduce:animate-none"
           />
         ))}
       </div>
@@ -88,9 +88,9 @@ function DocumentsPreview() {
         <Link
           key={type.id}
           href={`/documents/${type.code}`}
-          className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
+          className="group flex flex-col rounded-none border border-[var(--line-strong)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--canvas)] focus-visible:outline-none"
         >
-          <span className="grid size-11 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+          <span className="grid size-11 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
             <DocumentTypeIcon icon={type.icon} />
           </span>
           <span className="mt-4 text-[11px] font-semibold tracking-[0.12em] text-[var(--muted)] uppercase">
@@ -108,102 +108,133 @@ function DocumentsPreview() {
   )
 }
 
+function TrackingPreview({ activeCount }: { activeCount: number }) {
+  const stats = [
+    { label: 'Types de documents', value: String(activeCount) },
+    { label: 'Étapes de suivi', value: '6' },
+    { label: 'Vérification', value: 'QR' },
+  ]
+
+  return (
+    <aside aria-label="Aperçu du suivi d’une demande" className="relative min-w-0">
+      <div className="overflow-hidden rounded-none border-2 border-[#0f1f4b] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--popover-shadow)]">
+        <div className="flex items-center justify-between gap-3 bg-[#0f1f4b] px-5 py-3 text-white">
+          <p className="text-[11px] font-semibold tracking-[0.16em] uppercase">Aperçu du suivi</p>
+          <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--on-brand-muted)]">
+            <span aria-hidden className="size-1.5 rounded-none bg-[var(--on-brand-accent)]" />
+            Dossier citoyen
+          </span>
+        </div>
+
+        <div className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">Diplôme du BEPC</h2>
+              <p className="mt-1 text-[12.5px] text-[var(--muted)]">
+                Référence <span className="font-semibold text-[var(--ink)]">DEC-2026-8K3M2P</span>
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 border border-[var(--brand-deep)] bg-[var(--brand-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--brand-ink)]">
+              <span aria-hidden className="size-1.5 rounded-none bg-[var(--brand)]" />
+              Disponible
+            </span>
+          </div>
+
+          <div className="relative mt-5 border-t border-[var(--line-strong)] pt-3">
+            <span aria-hidden className="absolute top-6 bottom-6 left-[13px] w-0.5 bg-[var(--control-line)]" />
+            <ol className="relative flex flex-col">
+              {TRACK_PREVIEW.map((entry) => {
+                const meta = STATUS_META[entry.status]
+                return (
+                  <li key={entry.status} className="flex items-start gap-3.5 py-2">
+                    <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-none border border-[var(--brand-deep)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                      <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                        <span className="text-[13.5px] leading-snug font-semibold">{meta.label}</span>
+                        <span className="shrink-0 text-[11.5px] font-medium text-[var(--muted)] tabular-nums">
+                          {entry.date}
+                        </span>
+                      </span>
+                      <span className="mt-0.5 block text-[12px] leading-snug text-[var(--muted)]">{meta.description}</span>
+                    </span>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2 border border-[var(--brand-deep)] bg-[var(--brand-soft)] px-3.5 py-3 text-[12.5px] font-semibold text-[var(--brand-ink)]">
+            <HugeiconsIcon icon={Download04Icon} className="size-4 shrink-0" />
+            PDF prêt à télécharger
+            <span className="ml-auto inline-flex items-center gap-1.5 border border-[var(--brand-deep)] bg-[var(--surface)] px-2.5 py-1 text-[11px]">
+              <HugeiconsIcon icon={QrCode01Icon} className="size-3.5" />
+              Vérifiable par QR
+            </span>
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-3 border-t-2 border-[#0f1f4b] bg-[var(--surface)]">
+          {stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`flex flex-col-reverse px-2 py-3 text-center ${
+                index < stats.length - 1 ? 'border-r border-[var(--line-strong)]' : ''
+              }`}
+            >
+              <dt className="mt-1 text-[11px] leading-tight font-medium text-[var(--muted)]">{stat.label}</dt>
+              <dd className="text-[21px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </aside>
+  )
+}
+
 export function LandingView() {
   const { state } = useApp()
   const activeCount = state ? state.documentTypes.filter((type) => type.isActive).length : 4
 
   return (
-    <div className="bg-[var(--surface)]">
-      <section className="mx-auto w-full max-w-[1240px] px-4 pt-12 pb-14 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center">
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">
-              <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
-              Diplômes et attestations en ligne
-            </p>
-            <h1 className="mt-4 max-w-[680px] text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] sm:text-[54px] xl:text-[64px]">
-              Vos diplômes et attestations, <span className="text-[var(--brand)]">sans file d’attente.</span>
-            </h1>
-            <p className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-[var(--muted)]">
-              DEC Fast vous permet de demander vos documents scolaires, de transmettre vos pièces et de suivre chaque
-              étape jusqu’au téléchargement de votre document.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/connexion" className={`${primaryButtonClass} dec-btn-lg`}>
-                Espace citoyen
-                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
-              </Link>
-              <Link href="/documents" className={`${secondaryButtonClass} dec-btn-lg`}>
-                Voir les documents
-              </Link>
-            </div>
-            <ul className="mt-8 flex flex-col gap-2.5 text-[13px] text-[var(--muted)] sm:flex-row sm:flex-wrap sm:gap-x-6">
-              {['Suivi de chaque étape', 'Document vérifiable par QR code', 'Téléchargement au format PDF'].map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 shrink-0 text-[var(--brand)]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative min-w-0">
-            <div className="rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--popover-shadow)] sm:p-5">
-              <div className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-                      Aperçu du suivi
-                    </p>
-                    <h2 className="mt-1.5 text-[19px] font-semibold tracking-[-0.02em]">Diplôme du BEPC</h2>
-                    <p className="mt-0.5 text-[13px] text-[var(--muted)]">
-                      Référence <span className="font-semibold text-[var(--ink)]">DEC-2026-8K3M2P</span>
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--brand-ink)]">
-                    <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
-                    Disponible
-                  </span>
-                </div>
-                <ol className="mt-5 flex flex-col gap-3">
-                  {TRACK_PREVIEW.map((entry) => {
-                    const meta = STATUS_META[entry.status]
-                    return (
-                      <li key={entry.status} className="flex items-center gap-3">
-                        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)]">
-                          <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[13.5px] font-semibold">{meta.label}</span>
-                          <span className="block text-[12px] text-[var(--muted)]">{meta.description}</span>
-                        </span>
-                        <span className="shrink-0 text-[11.5px] text-[var(--faint)] tabular-nums">{entry.date}</span>
-                      </li>
-                    )
-                  })}
-                </ol>
-                <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--brand-soft)] bg-[var(--brand-soft)] px-3.5 py-3 text-[12.5px] font-semibold text-[var(--brand-ink)]">
-                  <HugeiconsIcon icon={Download04Icon} className="size-4" />
-                  PDF prêt à télécharger
-                  <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-2.5 py-1 text-[11px]">
-                    <HugeiconsIcon icon={QrCode01Icon} className="size-3.5" />
-                    Vérifiable par QR
-                  </span>
-                </div>
+    <div className="-mt-16 bg-[var(--surface)]">
+      <section className="dec-hero relative overflow-hidden">
+        <div className="relative mx-auto w-full max-w-[1240px] px-4 pt-28 pb-14 sm:px-6 lg:px-8 lg:pt-32 lg:pb-20">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-12">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[var(--on-brand-muted)] uppercase">
+                <span aria-hidden className="size-1.5 rounded-none bg-[var(--on-brand-accent)]" />
+                Diplômes et attestations en ligne
+              </p>
+              <h1 className="mt-4 max-w-[680px] text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] text-[var(--on-brand)] sm:text-[54px] xl:text-[64px]">
+                Vos diplômes et attestations,{' '}
+                <span className="text-[var(--on-brand-accent)]">sans file d’attente.</span>
+              </h1>
+              <p className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-[var(--on-brand-muted)]">
+                DEC Fast vous permet de demander vos documents scolaires, de transmettre vos pièces et de suivre chaque
+                étape jusqu’au téléchargement de votre document.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link href="/connexion" className="dec-btn dec-btn-on-brand dec-btn-lg">
+                  Espace citoyen
+                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+                </Link>
+                <Link href="/documents" className="dec-btn dec-btn-on-brand-outline dec-btn-lg">
+                  Voir les documents
+                </Link>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-3">
-                {[
-                  { label: 'Types de documents', value: String(activeCount) },
-                  { label: 'Étapes de suivi', value: '6' },
-                  { label: 'Vérification', value: 'QR' },
-                ].map((stat) => (
-                  <div key={stat.label} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-3 py-3 text-center">
-                    <p className="text-[22px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{stat.value}</p>
-                    <p className="mt-1.5 text-[11.5px] leading-tight text-[var(--muted)]">{stat.label}</p>
-                  </div>
+              <ul className="mt-8 flex flex-col gap-2.5 text-[13px] text-[var(--on-brand-muted)] sm:flex-row sm:flex-wrap sm:gap-x-6">
+                {['Suivi de chaque étape', 'Document vérifiable par QR code', 'Téléchargement au format PDF'].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 shrink-0 text-[var(--on-brand-accent)]" />
+                    {item}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
+
+            <TrackingPreview activeCount={activeCount} />
           </div>
         </div>
       </section>
@@ -218,7 +249,7 @@ export function LandingView() {
           {STEPS.map((step) => (
             <Panel key={step.number} className="flex flex-col bg-[var(--surface)] p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="grid size-11 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                <span className="grid size-11 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   {step.icon}
                 </span>
                 <span className="text-[13px] font-semibold text-[var(--faint)] tabular-nums">{step.number}</span>
@@ -230,25 +261,27 @@ export function LandingView() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            eyebrow="Catalogue"
-            title="Documents disponibles"
-            description="Choisissez votre document, renseignez le formulaire adapté et joignez les pièces demandées."
-          />
-          <Link href="/documents" className={`${secondaryButtonClass} self-start sm:self-auto`}>
-            Tout le catalogue
-            <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
-          </Link>
-        </div>
-        <div className="mt-8">
-          <DocumentsPreview />
+      <section className="border-y border-[var(--line)] bg-[var(--canvas)]">
+        <div className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="Catalogue"
+              title="Documents disponibles"
+              description="Choisissez votre document, renseignez le formulaire adapté et joignez les pièces demandées."
+            />
+            <Link href="/documents" className={`${secondaryButtonClass} self-start sm:self-auto`}>
+              Tout le catalogue
+              <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+            </Link>
+          </div>
+          <div className="mt-8">
+            <DocumentsPreview />
+          </div>
         </div>
       </section>
 
       <section className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-6 rounded-[28px] border border-[var(--brand-soft)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
+        <div className="grid gap-6 rounded-none border border-[var(--line-strong)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
           <div>
             <SectionHeading
               eyebrow="Vérification"
@@ -275,8 +308,8 @@ export function LandingView() {
                 text: 'La page publique confirme uniquement la validité et le type de document.',
               },
             ].map((item) => (
-              <li key={item.title} className="flex items-start gap-3.5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+              <li key={item.title} className="flex items-start gap-3.5 rounded-none border border-[var(--line-strong)] bg-[var(--surface)] p-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   <HugeiconsIcon icon={item.icon} className="size-[18px]" />
                 </span>
                 <span className="min-w-0">
@@ -289,22 +322,21 @@ export function LandingView() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col gap-6 rounded-[28px] border border-[var(--brand-deep)] bg-[var(--brand)] p-6 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+      <section className="mx-auto w-full max-w-[1240px] px-4 pt-0 pb-12 sm:px-6 lg:px-8 lg:pb-16">
+        <div className="flex flex-col gap-6 rounded-none border border-[var(--brand-ink)] bg-[var(--brand-deep)] p-6 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-white/75 uppercase">Prêt à commencer ?</p>
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--on-brand-muted)] uppercase">
+              Prêt à commencer ?
+            </p>
             <h2 className="mt-2 text-[28px] leading-[1.08] font-semibold tracking-[-0.035em] sm:text-[36px]">
               Déposez votre demande en quelques minutes.
             </h2>
-            <p className="mt-3 text-[14px] leading-relaxed text-white/80">
+            <p className="mt-3 text-[14px] leading-relaxed text-[var(--on-brand-muted)]">
               Connectez-vous à votre espace citoyen pour déposer votre dossier et suivre son traitement.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              href="/connexion"
-              className="dec-btn dec-btn-on-brand dec-btn-lg"
-            >
+            <Link href="/connexion" className="dec-btn dec-btn-on-brand dec-btn-lg">
               Espace citoyen
               <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
             </Link>

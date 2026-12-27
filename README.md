@@ -12,11 +12,11 @@
 
 ### État actuel
 
-- **Dernière mise à jour du README** : 26 décembre 2026.
-- **Dernier commit** : `0978cde` - `Mise à jour du README en mémoire de reprise complète et ajout de la règle de mise à jour obligatoire pour les agents`.
-- **État du dépôt** : modifications non commitées de la migration des contrôles vers `@ui-sdk/react` (voir section 10, entrée du 26 décembre 2026) et mise à jour de ce README.
+- **Dernière mise à jour du README** : 27 décembre 2026.
+- **Dernier commit** : `5ff8218` - `Remplacement des éléments HTML natifs par les composants @ui-sdk/react dans les vues DEC Fast`.
+- **État du dépôt** : modifications non commitées de la refonte visuelle conforme au standard `PRODUCT_DESIGN_UX_UI_STANDARD_v2_1.md` (voir section 10, entrée du 27 décembre 2026) et mise à jour de ce README.
 - **État fonctionnel** : MVP local-first complet et opérationnel en desktop, tablette et mobile. Aucun backend externe n'est branché.
-- **État visuel** : refonte en thème clair unique terminée. Toutes les vues publiques, d'authentification, citoyen et back-office utilisent les jetons CSS et classes `.dec-*` centralisés dans `src/app/globals.css`, les constantes de `src/components/layout/ui.tsx` et les composants de `src/components/controls/` fondés sur `@ui-sdk/react` beta.26. Plus aucun élément HTML natif (bouton, textarea, select, input, radio, fichier, details/summary) n'est écrit directement dans les vues.
+- **État visuel** : refonte en thème clair unique terminée, alignée sur le standard produit v2.1. Toutes les vues publiques, d'authentification, citoyen et back-office utilisent les jetons CSS et classes `.dec-*` centralisés dans `src/app/globals.css`, les constantes de `src/components/layout/ui.tsx` et les composants de `src/components/controls/` fondés sur `@ui-sdk/react` beta.26. Aucun arrondi sur la plateforme (rayons à 0px), landing à héros bleu plein avec navbar bleue transparente en haut de page puis blanche au scroll, cibles tactiles principales à 44px minimum. Plus aucun élément HTML natif (bouton, textarea, select, input, radio, fichier, details/summary) n'est écrit directement dans les vues.
 - **Validations de référence** : `npx tsc --noEmit` OK, `npm run test` OK (7 fichiers, 72 tests), `npm run lint` OK (0 erreur, avertissements préexistants seulement), `npm run build` OK (Next.js 16.5.3).
 
 ### Démarrage en 30 secondes
@@ -56,7 +56,7 @@ Pour réinitialiser les données : supprimer `decfast-state-v2` du `localStorage
 3. **Source unique de vérité métier** : `src/lib/decfast/` (`service.ts`, `workflow.ts`, `permissions.ts`, `validation.ts`, `seed.ts`). Les vues ne doivent pas dupliquer les règles.
 4. **MVP local-first** : persistance dans le `localStorage` sous la clé `decfast-state-v2`. Aucune écriture Supabase ni appel réseau métier n'existe aujourd'hui. Ne pas laisser croire qu'un backend est branché.
 5. **Design system centralisé** : utiliser les jetons CSS et classes `.dec-*` de `src/app/globals.css`, et les constantes de classes de `src/components/layout/ui.tsx`. Interdits dans les vues : `bg-white`, `bg-black`, palettes Tailwind brutes (`text-red-700`, `bg-slate-400`, `bg-amber-500`, etc.), ombres inline (`shadow-[0_...]`), `ring-offset-white`. Les seules exceptions acceptées sont les surfaces de marque (`bg-[var(--brand)] text-white`) et les couleurs du PDF.
-6. **Thème clair unique** : pas de mode sombre, pas de `backdrop-filter`, pas de liquid glass, pas de canvas décoratif, pas de dégradés criards. Police Urbanist, accent bleu `#2563EB`.
+6. **Thème clair unique** : pas de mode sombre, pas de `backdrop-filter`, pas de liquid glass, pas de canvas décoratif, pas de dégradés criards. Police Urbanist, accent bleu `#2563EB`. **Aucun arrondi** : tous les rayons (`--panel-radius`, `--card-radius`, `--control-radius`) restent à `0px` et aucune classe `rounded-*` (hors `rounded-none`) n'est réintroduite. **Cibles tactiles** : 44px minimum pour les boutons, champs, onglets, éléments de menu et liens d'action. **Landing** : héros bleu plein (dégradé de marque et lueur radiale), navbar bleue sans bordure en haut de page puis blanche avec ombre basse au scroll ; le menu mobile ouvert repasse la navbar en blanc. Seule exception acceptée pour les arrondis : `doc.roundedRect` du PDF dans `src/lib/decfast/pdf.ts`.
 7. **Composants réutilisables** : privilégier `Panel`, `PageLead`, `StatCard`, `EmptyState`, `InfoNote`, `StatusPill` et les contrôles de `src/components/controls/` avant d'écrire un style ad hoc.
 8. **Réactivité obligatoire** : toute modification visuelle doit être vérifiée au moins en desktop (1440x900), tablette (768x1024) et mobile (390x844), sans débordement horizontal. Les grilles à colonnes personnalisées doivent avoir une base `grid-cols-1` et les éléments de grille `min-w-0` si nécessaire.
 9. **Validations obligatoires avant de conclure**, à lancer séparément : `npx tsc --noEmit`, `npm run test`, `npm run lint`, `npm run build`. Signaler tout avertissement nouveau. Ne pas masquer un échec.
@@ -206,19 +206,20 @@ Principes retenus :
 
 | Famille | Jetons |
 |---|---|
-| Surfaces et texte | `--canvas`, `--surface`, `--surface-2`, `--sidebar`, `--header`, `--ink`, `--muted`, `--faint` |
+| Surfaces et texte | `--canvas`, `--surface`, `--surface-2`, `--sidebar`, `--header`, `--ink`, `--muted`, `--faint` (`#636b79`), `--control-line` (`#7c8492`) |
 | Bordures et fonds doux | `--line`, `--line-strong`, `--soft`, `--soft-strong` |
-| Marque | `--brand`, `--brand-deep`, `--brand-soft`, `--brand-ink`, `--green-ink` (alias bleu historique) |
+| Marque et sur-marque | `--brand`, `--brand-deep`, `--brand-soft`, `--brand-ink`, `--on-brand` (`#ffffff`), `--on-brand-muted` (`#eff4ff`), `--on-brand-accent` (`#bfdbfe`), `--green-ink` (alias bleu historique) |
 | Danger | `--danger`, `--danger-deep`, `--danger-ink`, `--danger-soft`, `--danger-line` |
 | Avertissement | `--warning`, `--warning-ink`, `--warning-soft`, `--warning-line` |
 | Superpositions et ombres | `--overlay`, `--panel-shadow`, `--control-shadow`, `--knob-shadow`, `--popover-shadow`, `--dialog-shadow` |
-| Rayons et focus | `--panel-radius` (1.5rem), `--card-radius` (1rem), `--control-radius` (0.75rem), `--focus-ring` |
+| Rayons et focus | `--panel-radius` (0px), `--card-radius` (0px), `--control-radius` (0px), `--focus-ring` (double anneau visible) |
 
 ### Classes composants (`@layer components`)
 
 - **Surfaces** : `.dec-panel`, `.dec-card`, `.dec-metric`.
 - **Formulaires** : `.dec-label`, `.dec-field`, `.dec-select`, `.dec-help`, `.dec-error`. Les champs texte sont à 16px sur mobile (évite le zoom iOS) et 13.5px à partir de 640px. Les états `:hover`, `:focus-visible`, `[aria-invalid="true"]` et `:disabled` sont centralisés.
-- **Boutons** : `.dec-btn` (40px de haut, pilule, focus et disabled centralisés) avec variantes `.dec-btn-primary`, `.dec-btn-secondary`, `.dec-btn-ghost`, `.dec-btn-ghost-danger`, `.dec-btn-danger`, `.dec-btn-outline-danger`, `.dec-btn-outline-warning`, `.dec-btn-on-brand`, tailles `.dec-btn-sm` (36px), `.dec-btn-lg` (48px), icônes `.dec-btn-icon` (40px) et `.dec-btn-icon-sm` (32px).
+- **Boutons** : `.dec-btn` (44px de haut, angles carrés, focus et disabled centralisés) avec variantes `.dec-btn-primary`, `.dec-btn-secondary`, `.dec-btn-ghost`, `.dec-btn-ghost-danger`, `.dec-btn-danger`, `.dec-btn-outline-danger`, `.dec-btn-outline-warning`, `.dec-btn-on-brand`, `.dec-btn-on-brand-outline`, tailles `.dec-btn-sm` (44px minimum), `.dec-btn-lg` (48px), icônes `.dec-btn-icon` (44px) et `.dec-btn-icon-sm` (44px minimum). Champs, onglets, éléments de menu, liens d'action et liens du pied de page public respectent aussi 44px minimum.
+- **Landing et coquille publique** : `.dec-hero` (dégradé `135deg` de `#0f1f4b` à `#2563eb` avec lueur radiale `rgba(147,197,253,0.3)` à 80% 64%), textes blancs ou `--on-brand-*`. `.dec-public-header` est blanc avec ombre basse par défaut et transparent sans ombre via `[data-overlay='true']` en haut de la landing hors menu ouvert ; `PublicShell` calcule `overlay = pathname === '/' && !scrolled && !menuOpen`. `Brand` accepte `tone='on-brand'`. Les liens d'évitement « Aller au contenu » sont dimensionnés à 44px au focus.
 - **Actions et liens** : `.dec-text-action`, `.dec-ref-pill`, `.dec-file-trigger`.
 - **Alertes** : `.dec-alert` avec `.dec-alert-warning`, `.dec-alert-danger`, `.dec-alert-brand`.
 - **Tableaux** : `.dec-table` et conteneur défilant `.dec-table-scroll`.
@@ -233,13 +234,13 @@ Tous les contrôles partagés enveloppent les composants `@ui-sdk/react` par ent
 
 - `Button` (bouton ui-sdk, `type="button"` par défaut, `pendingAnnouncement` en français, états pending/disabled), `ActionButton` (variantes `primary` et `danger`, tailles `sm`/`md`/`lg`, états idle/pending/success/error délégués à `Button`).
 - `TextField` (`size` sm/md/lg, `inputClassName`, `TextFieldError` en `.dec-error`), `Textarea` (ajoute `.dec-field`, `autoResize` et raccourci d'envoi disponibles), `SelectField` (label associé par `Field`, options texte).
-- `Radio`, `RadioGroup`, `RadioIndicator` (groupe contrôlé ou non, cartes cliquables via `label`, indicateur toujours monté si besoin), `Checkbox`, `Switch`.
+- `Radio`, `RadioGroup`, `RadioIndicator` (groupe contrôlé ou non, cartes cliquables via `label`, indicateur toujours monté si besoin), `Checkbox` (zone label 44px, prop `shape` retirée), `Switch` (piste et zone label à 44px minimum).
 - `FileInput` et ses sous-composants `FileInputTrigger`, `FileInputList`, `FileInputItem`, `FileInputItemRemove`, avec `inputLabel` pour nommer l'input interne et conservation des rejets ; `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`.
 - `Dialog` (`DialogContent` avec tailles `sm`, `md`, `lg`, `xl`, fermeture par `DialogClose`, Échap ou appui extérieur), `Popover`, `DropdownMenu`, `Tabs` (onglet actif sur `--surface` et `--control-shadow`), `Toaster`, `PasswordInput`.
 
 ### Règles de composition
 
-- Boutons standard : 40px (`dec-btn`), petits 36px (`dec-btn-sm`), grands 48px (`dec-btn-lg`). Les boutons d'icône font 40px ou 32px (`dec-btn-icon`, `dec-btn-icon-sm`). Les vues utilisent le wrapper `Button` ou `ActionButton`, jamais un `<button>` natif.
+- Boutons standard : 44px (`dec-btn`), variante compacte 44px minimum (`dec-btn-sm`), grands 48px (`dec-btn-lg`). Les boutons d'icône font 44px minimum (`dec-btn-icon`, `dec-btn-icon-sm`). Les vues utilisent le wrapper `Button` ou `ActionButton`, jamais un `<button>` natif.
 - Formulaires : toute saisie passe par `TextField`, `Textarea`, `SelectField`, `RadioGroup`/`Radio`, `FileInput`, `Checkbox` ou `Switch`. Les input fichier internes restent nommés par `inputLabel` et les libellés de test existants sont conservés.
 - Dialogues : largeurs `sm` 28rem, `md` 32rem, `lg` 36rem, `xl` 58rem. Ne pas surcharger avec des `!w-[...]`.
 - Grilles : base `grid-cols-1` pour toute grille à colonnes personnalisées, `min-w-0` sur les colonnes et panneaux, `grid-cols-[minmax(0,1fr)_...]` pour éviter les débordements par contenu.
@@ -255,13 +256,13 @@ npm run lint
 npm run build
 ```
 
-À lancer séparément. Résultats de référence au 26 décembre 2026 :
+À lancer séparément. Résultats de référence au 27 décembre 2026 :
 
 - TypeScript : aucune erreur.
 - Tests : 7 fichiers, 72 tests passés (`src/lib/decfast/__tests__/auth.test.ts`, `requests.test.ts`, `workflow.test.ts`, `validation.test.ts`, `pdf.test.ts`, `src/components/auth/__tests__/auth-views.test.tsx`, `src/components/citizen/__tests__/NewRequestView.test.tsx`).
 - Lint : aucune erreur ; avertissements préexistants de type `only-export-components` (fichiers `page.tsx`, `toaster.tsx`, `AppProvider.tsx`, `NotificationsBell.tsx`), `set-state-in-effect` et `exhaustive-deps` dans certains composants.
 - Build : Next.js 16.5.3, 20 pages générées, aucune erreur.
-- Vérification visuelle du 26 décembre 2026 : aucun débordement horizontal ni erreur console en desktop 1440x900, tablette 768x1024 et mobile 390x844 sur les routes publiques, citoyennes et admin ; dialogues de type de document, de compte et de révocation, panneau « Accès test » (`Collapsible`), étape 3 de nouvelle demande (`Radio`, `FileInput`) et boutons de pagination vérifiés.
+- Vérification visuelle du 27 décembre 2026 : audit CDP public et authentifié (citoyen puis admin) en desktop 1440x900, tablette 768x1024 et mobile 390x844. Aucun arrondi (`rounded=0`), aucun débordement horizontal, aucune erreur console (hors 404 attendu sur `/page-inexistante`). Landing vérifiée en haut de page (navbar transparente 64px sans bordure, texte blanc sur héros dégradé), au scroll (navbar blanche avec ombre basse) et menu mobile ouvert (navbar blanche) ; dialogues de type de document et de compte, popovers de notifications, menus de compte, tiroirs mobiles et écrans citoyens/admin contrôlés. Seules exceptions de cibles restantes : liens de référence d'un tableau admin en ligne (14px) et champ de recherche mesuré à 42px dans un conteneur de 44px ; liens inline et pied de page public acceptés.
 
 ### Vérification visuelle et responsive
 
@@ -300,6 +301,24 @@ Le projet est un site Next.js sans dépendance serveur, déployable tel quel sur
 ## 10. Journal de reprise (à compléter à chaque session)
 
 Format d'entrée recommandé : date, objectif, décisions, fichiers modifiés, validations, prochaine étape.
+
+### 2026-12-27 : refonte conforme au standard produit v2.1 (landing, navbar, zéro arrondi, cibles 44px)
+
+- **Objectif** : faire un tour complet du produit selon `PRODUCT_DESIGN_UX_UI_STANDARD_v2_1.md`, refondre la landing (héros bleu plein avec dégradé et lueur de marque, navbar bleue transparente en haut de page puis blanche au scroll, aperçu de suivi premium), supprimer tous les arrondis de la plateforme et porter les cibles tactiles à 44px minimum, sans toucher à la logique métier, aux routes, permissions ni fonctionnalités.
+- **Décisions** :
+  - Thème clair unique conservé, palette bleu `#2563EB` ; jetons ajoutés : `--faint #636b79`, `--control-line #7c8492`, `--on-brand #ffffff`, `--on-brand-muted #eff4ff`, `--on-brand-accent #bfdbfe`, anneau de focus double ; `--panel-radius`, `--card-radius`, `--control-radius` fixés à `0px`.
+  - Landing : `.dec-hero` avec `linear-gradient(135deg, #0f1f4b 0%, #1e3a8a 42%, #1d4ed8 80%, #2563eb 100%)` et lueur radiale `rgba(147,197,253,0.3)` à 80% 64% ; boutons `.dec-btn-on-brand` et `.dec-btn-on-brand-outline`.
+  - Navbar : `.dec-public-header` blanche avec ombre basse par défaut, `[data-overlay='true']` transparente sans ombre ; `PublicShell` calcule `overlay = pathname === '/' && !scrolled && !menuOpen` (seuil scrollY > 8) pour garder la navbar lisible quand le menu mobile est ouvert ; `Brand` accepte `tone='on-brand'`.
+  - Cibles tactiles : 44px minimum appliqués dans `globals.css` et les contrôles (`Button`, `ActionButton`, `TextField`, `PasswordInput`, `InputClear`, `Tabs`, `DropdownMenuItem`, `SelectItem`, `ToastClose`, `Checkbox`, `Switch`, liens d'action, liens du pied de page, logo de l'espace, liens d'évitement au focus, actions de tableau).
+  - Aucun changement dans `src/lib/decfast/`, les routes, permissions, libellés ou rôles attendus par les tests.
+- **Réalisé** :
+  - Refonte de `src/components/public/LandingView.tsx`, `src/components/layout/PublicShell.tsx`, `src/components/dashboard/DashboardShell.tsx`, `src/components/auth/AuthShell.tsx`, `src/app/globals.css` et `src/components/controls/*`.
+  - Suppression de tous les arrondis et harmonisation des vues publiques, d'authentification, citoyennes et admin (42 fichiers modifiés au total, dont `CitizenHomeView`, `CitizenProfileView`, `AdminDashboardView`, `AdminRequestsView`, `AdminDocumentTypesView`, `AdminAgentsView`, `AdminAuditView`, `AdminSettingsView`, `AdminRequestDetailView`, `DocumentTypeEditorDialog`, `NewRequestView`, `CitizenRequestDetailView`, `CitizenNotificationsView`, `CatalogView`, `DocumentTypeView`, `VerificationView`, `not-found.tsx`, `theme-options.tsx`, `document-type-icon.tsx`, `request-parts.tsx`, `NotificationsBell`).
+  - Suppression de la prop inutilisée `shape` de `Checkbox`.
+- **Fichiers modifiés** : `README.md`, `src/app/globals.css`, `src/app/not-found.tsx`, `src/components/admin/*`, `src/components/auth/*`, `src/components/citizen/*`, `src/components/controls/*`, `src/components/dashboard/*`, `src/components/layout/*`, `src/components/public/*`, `src/components/shared/*`.
+- **Validations** : `npx tsc --noEmit` OK, `npm run test` 72/72 (7 fichiers) OK, `npm run lint` 0 erreur (avertissements préexistants uniquement), `npm run build` OK (20 pages générées). Audit CDP public (8 routes en desktop 1440x900, tablette 768x1024, mobile 390x844) et authentifié (routes citoyennes et admin, dialogues, popovers, menus de compte, tiroirs mobiles) : `rounded=0` partout, aucun débordement horizontal, aucune erreur console hors 404 attendu sur `/page-inexistante`. Recherche statique : plus aucun `bg-white`, `bg-black`, `ring-offset-white`, `backdrop-filter`, `shadow-[0_`, ni élément HTML natif dans `src/**/*.tsx` ; seul `doc.roundedRect` du PDF subsiste.
+- **Prochaine étape** : faire valider visuellement par le propriétaire puis commiter la refonte. Piste : surveiller les liens de référence du tableau admin (cible en ligne de 14px) et le champ de recherche (input interne 42px dans un conteneur cliquable de 44px) si une passe d'accessibilité plus stricte est demandée.
+- **Points de vigilance** : ne pas réintroduire d'arrondis ni de classes de rayons non nulles ; conserver `overlay` désactivé quand le menu mobile est ouvert ; les contrôles ui-sdk mesurent parfois l'input interne à 42px dans un conteneur de 44px (c'est le conteneur cliquable qui compte) ; `Brand` a besoin de `tone='on-brand'` sur fond bleu ; ne jamais committer ni pousser sans demande explicite du propriétaire.
 
 ### 2026-12-26 : remplacement des éléments HTML natifs par les composants `@ui-sdk/react`
 
@@ -344,7 +363,8 @@ Format d'entrée recommandé : date, objectif, décisions, fichiers modifiés, v
 
 - `src/app/globals.css` : source du design system (jetons + classes).
 - `src/components/layout/ui.tsx` : primitives partagées et constantes de classes.
-- `src/components/layout/PublicShell.tsx`, `src/components/dashboard/DashboardShell.tsx` : coquilles et navigations.
+- `src/components/layout/PublicShell.tsx`, `src/components/dashboard/DashboardShell.tsx` : coquilles et navigations (navbar overlay sur la landing, liens d'évitement 44px au focus).
+- `src/components/public/LandingView.tsx` : landing refondue (héros bleu plein, aperçu de suivi).
 - `src/components/controls/` : bibliothèque de contrôles fondés sur `@ui-sdk/react` (wrapper `FileInput` avec `inputLabel`, `Radio`, `Button`, etc.).
 - `src/lib/decfast/service.ts`, `workflow.ts`, `permissions.ts`, `validation.ts`, `seed.ts`, `types.ts` : domaine métier.
 - `src/components/providers/AppProvider.tsx` : état global, persistance `localStorage`, actions.

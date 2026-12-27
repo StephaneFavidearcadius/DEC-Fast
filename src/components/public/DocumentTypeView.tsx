@@ -89,7 +89,7 @@ export function DocumentTypeView() {
         <div className="flex flex-col gap-5">
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+              <span className="grid size-11 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                 <HugeiconsIcon icon={Note01Icon} className="size-5" />
               </span>
               <div>
@@ -109,7 +109,7 @@ export function DocumentTypeView() {
 
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+              <span className="grid size-11 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                 <HugeiconsIcon icon={Note01Icon} className="size-5" />
               </span>
               <div>
@@ -119,10 +119,10 @@ export function DocumentTypeView() {
             </div>
             <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
               {type.formFields.map((field) => (
-                <li key={field.key} className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
+                <li key={field.key} className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[13.5px] font-semibold">{field.label}</span>
-                    <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
+                    <span className="rounded-none bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
                       {field.required ? 'Obligatoire' : 'Facultatif'}
                     </span>
                   </div>
@@ -144,7 +144,7 @@ export function DocumentTypeView() {
 
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+              <span className="grid size-11 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                 <HugeiconsIcon icon={Attachment01Icon} className="size-5" />
               </span>
               <div>
@@ -156,7 +156,7 @@ export function DocumentTypeView() {
             </div>
             <ul className="mt-4 flex flex-col gap-2.5">
               {type.requiredDocuments.map((doc) => (
-                <li key={doc.code} className="flex flex-col gap-1 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <li key={doc.code} className="flex flex-col gap-1 rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <div className="min-w-0">
                     <p className="text-[13.5px] font-semibold">
                       {doc.label}
@@ -166,7 +166,7 @@ export function DocumentTypeView() {
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-1.5">
                     {doc.accept.map((ext) => (
-                      <span key={ext} className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold uppercase">
+                      <span key={ext} className="rounded-none border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold uppercase">
                         .{ext}
                       </span>
                     ))}
@@ -185,7 +185,7 @@ export function DocumentTypeView() {
         <div className="flex flex-col gap-5">
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
-              <span className="grid size-14 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+              <span className="grid size-14 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                 <DocumentTypeIcon icon={type.icon} className="size-7" />
               </span>
               <div>
@@ -220,13 +220,13 @@ export function DocumentTypeView() {
                 return (
                   <li
                     key={method}
-                    className={`rounded-2xl border px-4 py-3 ${
+                    className={`rounded-none border px-4 py-3 ${
                       allowed ? 'border-[var(--line)] bg-[var(--soft)]' : 'border-dashed border-[var(--line)] opacity-70'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[13.5px] font-semibold">{RETRIEVAL_LABELS[method]}</span>
-                      <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
+                      <span className="rounded-none bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
                         {!allowed ? 'Non proposé' : method === 'digital' ? 'Disponible' : 'Indisponible'}
                       </span>
                     </div>
@@ -237,7 +237,7 @@ export function DocumentTypeView() {
             </ul>
           </Panel>
 
-          <div className="rounded-3xl border border-[var(--line)] bg-[var(--soft)] p-5">
+          <div className="rounded-none border border-[var(--line)] bg-[var(--soft)] p-5">
             <p className="text-[13px] leading-relaxed text-[var(--muted)]">
               Le document remis à l’issue du parcours est un PDF téléchargeable depuis votre espace citoyen.
             </p>

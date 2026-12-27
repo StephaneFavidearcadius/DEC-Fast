@@ -54,7 +54,7 @@ export function StaffAuthView() {
   return (
     <section className="dec-panel p-6 sm:p-8">
       <p className={authEyebrowClass}>
-        <span aria-hidden className="size-1.5 rounded-full bg-[var(--brand)]" />
+        <span aria-hidden className="size-1.5 rounded-none bg-[var(--brand)]" />
         Espace agent et administration
       </p>
       <h1 className={authTitleClass}>Connexion au back-office</h1>

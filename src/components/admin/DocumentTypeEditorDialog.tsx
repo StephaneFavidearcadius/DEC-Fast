@@ -488,7 +488,7 @@ export function DocumentTypeEditorDialog({
             {errorFor('formFields') ? <p className={errorTextClass}>{errorFor('formFields')}</p> : null}
             <div className="mt-3 flex flex-col gap-2.5">
               {draft.formFields.map((field, index) => (
-                <div key={index} className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5">
+                <div key={index} className="rounded-none border border-[var(--line)] bg-[var(--soft)] p-3.5">
                   <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_150px_120px_40px] sm:items-end">
                     <div>
                       <label htmlFor={`dt-field-key-${index}`} className={labelClass}>Clé technique</label>
@@ -629,7 +629,7 @@ export function DocumentTypeEditorDialog({
             {errorFor('requiredDocuments') ? <p className={errorTextClass}>{errorFor('requiredDocuments')}</p> : null}
             <div className="mt-3 flex flex-col gap-2.5">
               {draft.requiredDocuments.map((document, index) => (
-                <div key={index} className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5">
+                <div key={index} className="rounded-none border border-[var(--line)] bg-[var(--soft)] p-3.5">
                   <div className="grid gap-2.5 sm:grid-cols-[170px_minmax(0,1fr)_minmax(0,1.2fr)_40px] sm:items-end">
                     <div>
                       <label htmlFor={`dt-doc-code-${index}`} className={labelClass}>Code de la pièce</label>

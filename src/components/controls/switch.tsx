@@ -37,7 +37,7 @@ export function Switch({
 
   return (
     <label
-      className={`flex max-w-full items-start gap-3 rounded-xl text-left ${
+      className={`flex min-h-11 max-w-full items-start gap-3 rounded-none py-2 text-left ${
         disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
       } ${labelSide === 'left' ? 'flex-row-reverse justify-end text-right' : ''}`}
     >
@@ -48,10 +48,10 @@ export function Switch({
         name={name}
         aria-label={label || undefined}
         style={activeStyle}
-        className={`relative mt-0.5 inline-flex shrink-0 cursor-pointer items-center rounded-full border p-0.5 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:outline-none data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[unchecked]:border-[var(--line-strong)] data-[unchecked]:bg-[var(--soft-strong)] disabled:cursor-not-allowed ${sizing.track}`}
+        className={`relative mt-0.5 inline-flex shrink-0 cursor-pointer items-center rounded-none border p-0.5 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:outline-none data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[unchecked]:border-[var(--control-line)] data-[unchecked]:bg-[var(--soft-strong)] disabled:cursor-not-allowed ${sizing.track}`}
       >
         <SwitchThumb
-          className={`block rounded-full bg-[var(--surface)] shadow-[var(--knob-shadow)] transition-transform data-[unchecked]:translate-x-0 ${sizing.knob} ${sizing.on}`}
+          className={`block rounded-none bg-[var(--surface)] shadow-[var(--knob-shadow)] transition-transform data-[unchecked]:translate-x-0 ${sizing.knob} ${sizing.on}`}
         />
       </SwitchPrimitive>
       <span className="min-w-0">

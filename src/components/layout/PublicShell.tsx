@@ -18,15 +18,27 @@ const PUBLIC_NAV = [
   { href: '/verification-document', label: 'Vérifier un document' },
 ]
 
+const FOOTER_LINK_CLASS =
+  'inline-flex min-h-11 min-w-11 items-center rounded-none font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
+
 export function PublicShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/'
   const { session, state } = useApp()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
 
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [pathname])
+
+  const overlay = pathname === '/' && !scrolled && !menuOpen
   const account = state && session ? state.accounts.find((item) => item.id === session.userId) : undefined
   const spaceHref = session ? (session.role === 'citizen' ? '/citoyen' : '/admin') : '/connexion'
   const spaceLabel = session
@@ -35,35 +47,49 @@ export function PublicShell({ children }: { children: ReactNode }) {
       : 'Administration'
     : 'Espace citoyen'
 
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`))
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)]">
       <a
         href="#contenu"
-        className="sr-only z-50 rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-none bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:inline-flex focus:min-h-11 focus:items-center focus:outline-2 focus:outline-offset-2 focus:outline-[var(--brand)]"
       >
         Aller au contenu
       </a>
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--header)]">
-        <div className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <header
+        className={`dec-public-header sticky top-0 z-40 ${overlay ? 'text-[var(--on-brand)]' : 'text-[var(--ink)]'}`}
+        data-overlay={overlay ? 'true' : 'false'}
+      >
+        <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="DEC Fast, accueil"
-            className="rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
+            className={`flex min-h-11 items-center rounded-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
+              overlay
+                ? 'focus-visible:ring-[#ffffff] focus-visible:ring-offset-[#0f1f4b]'
+                : 'focus-visible:ring-[var(--brand)] focus-visible:ring-offset-[var(--surface)]'
+            }`}
           >
-            <Brand />
+            <Brand tone={overlay ? 'on-brand' : 'default'} />
           </Link>
 
           <nav aria-label="Navigation du site" className="hidden items-center gap-1 lg:flex">
             {PUBLIC_NAV.map((item) => {
-              const active = item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`)
+              const active = isActive(item.href)
+              const tone = overlay
+                ? active
+                  ? 'bg-[rgba(255,255,255,0.15)] text-white ring-1 ring-[rgba(255,255,255,0.45)] ring-inset focus-visible:ring-[#ffffff] focus-visible:ring-offset-[#0f1f4b]'
+                  : 'text-[var(--on-brand-muted)] hover:bg-[rgba(255,255,255,0.1)] hover:text-white focus-visible:ring-[#ffffff] focus-visible:ring-offset-[#0f1f4b]'
+                : active
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] focus-visible:ring-[var(--brand)] focus-visible:ring-offset-[var(--surface)]'
+                  : 'text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--ink)] focus-visible:ring-[var(--brand)] focus-visible:ring-offset-[var(--surface)]'
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
-                    active ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)]' : 'text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--ink)]'
-                  }`}
+                  className={`inline-flex min-h-11 items-center rounded-none px-3.5 text-[13.5px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${tone}`}
                 >
                   {item.label}
                 </Link>
@@ -72,7 +98,10 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href={spaceHref} className={`${primaryButtonClass} hidden sm:inline-flex`}>
+            <Link
+              href={spaceHref}
+              className={`${overlay ? 'dec-btn dec-btn-on-brand' : primaryButtonClass} hidden sm:inline-flex`}
+            >
               {spaceLabel}
             </Link>
             <Button
@@ -80,7 +109,11 @@ export function PublicShell({ children }: { children: ReactNode }) {
               aria-expanded={menuOpen}
               aria-controls="menu-public-mobile"
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              className="grid size-10 place-items-center rounded-xl border border-[var(--line)] text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none lg:hidden"
+              className={`grid size-11 place-items-center rounded-none border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden ${
+                overlay
+                  ? 'border-[rgba(255,255,255,0.7)] text-white hover:bg-[rgba(255,255,255,0.1)] focus-visible:ring-[#ffffff] focus-visible:ring-offset-[#0f1f4b]'
+                  : 'border-[var(--control-line)] text-[var(--ink)] hover:bg-[var(--soft-strong)] focus-visible:ring-[var(--brand)] focus-visible:ring-offset-[var(--surface)]'
+              }`}
             >
               <HugeiconsIcon icon={menuOpen ? Cancel01Icon : Menu01Icon} className="size-5" />
             </Button>
@@ -88,17 +121,25 @@ export function PublicShell({ children }: { children: ReactNode }) {
         </div>
 
         {menuOpen ? (
-          <div id="menu-public-mobile" className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-4 lg:hidden">
+          <div id="menu-public-mobile" className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-4 text-[var(--ink)] lg:hidden">
             <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
-              {PUBLIC_NAV.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-xl px-3 py-2.5 text-[14px] font-semibold text-[var(--ink)] hover:bg-[var(--soft)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {PUBLIC_NAV.map((item) => {
+                const active = isActive(item.href)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={`inline-flex min-h-11 items-center rounded-none px-3 text-[14px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none ${
+                      active
+                        ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'
+                        : 'text-[var(--ink)] hover:bg-[var(--soft)]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
             </nav>
             <div className="mt-4 flex flex-col gap-2 border-t border-[var(--line)] pt-4">
               <Link href={spaceHref} className={primaryButtonClass}>
@@ -114,7 +155,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         ) : null}
       </header>
 
-      <main id="contenu" className="flex-1 bg-[var(--surface)]">
+      <main id="contenu" tabIndex={-1} className="flex-1 bg-[var(--surface)] focus:outline-none">
         {children}
       </main>
 
@@ -129,17 +170,14 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2 className="text-[12px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">Découvrir</h2>
-            <ul className="mt-3 flex flex-col text-[13.5px]">
+            <ul className="mt-2 flex flex-col text-[13.5px]">
               {[
                 { href: '/', label: 'Accueil' },
                 { href: '/documents', label: 'Catalogue des documents' },
                 { href: '/verification-document', label: 'Vérifier un document' },
               ].map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex rounded-md py-1 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-                  >
+                  <Link href={item.href} className={FOOTER_LINK_CLASS}>
                     {item.label}
                   </Link>
                 </li>
@@ -148,17 +186,14 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2 className="text-[12px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">Espaces</h2>
-            <ul className="mt-3 flex flex-col text-[13.5px]">
+            <ul className="mt-2 flex flex-col text-[13.5px]">
               {[
                 { href: '/connexion', label: 'Espace citoyen' },
                 { href: '/connexion/agent', label: 'Espace agent' },
                 { href: '/admin', label: 'Back-office' },
               ].map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex rounded-md py-1 font-medium text-[var(--ink)] transition-colors hover:text-[var(--brand-ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
-                  >
+                  <Link href={item.href} className={FOOTER_LINK_CLASS}>
                     {item.label}
                   </Link>
                 </li>
@@ -167,13 +202,13 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="border-t border-[var(--line)]">
-          <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[12px] text-[var(--faint)] sm:px-6 lg:px-8">
+          <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-2 text-[12px] text-[var(--faint)] sm:px-6 lg:px-8">
             <span>DEC Fast · Diplômes et attestations</span>
             <Collapsible className="relative">
-              <CollapsibleTrigger className="cursor-pointer rounded-full px-2 py-1 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none">
+              <CollapsibleTrigger className="inline-flex min-h-11 cursor-pointer items-center rounded-none px-2 font-semibold text-[var(--faint)] transition-colors hover:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none">
                 Accès test
               </CollapsibleTrigger>
-              <CollapsiblePanel className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[var(--popover-shadow)]">
+              <CollapsiblePanel className="absolute right-0 bottom-full z-50 mb-2 w-[min(21rem,calc(100vw-2rem))] rounded-none border border-[var(--control-line)] bg-[var(--surface)] p-4 text-[12px] leading-relaxed text-[var(--muted)] shadow-[var(--popover-shadow)]">
                 <p className="font-semibold text-[var(--ink)]">Accès test</p>
                 <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
                   <dt>Citoyen</dt>

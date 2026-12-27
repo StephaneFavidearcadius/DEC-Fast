@@ -73,10 +73,10 @@ export function CatalogView() {
           {filtered.map((type) => (
             <Panel key={type.id} className="flex flex-col p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                <span className="grid size-12 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                   <DocumentTypeIcon icon={type.icon} className="size-6" />
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--soft)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--muted)]">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-[var(--line)] bg-[var(--soft)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--muted)]">
                   <HugeiconsIcon icon={Clock01Icon} className="size-3.5" />
                   {type.processingDays} jours (indicatif)
                 </span>

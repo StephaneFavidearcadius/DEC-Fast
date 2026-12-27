@@ -74,7 +74,7 @@ function SidebarBody({
 
   const identity = (
     <>
-      <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--soft-strong)] text-[11px] font-bold text-[var(--ink)]">
+      <span className="grid size-9 shrink-0 place-items-center rounded-none border border-[var(--line)] bg-[var(--soft-strong)] text-[11px] font-bold text-[var(--ink)]">
         {initialsOf(account.firstName, account.lastName)}
       </span>
       {!collapsed ? (
@@ -95,7 +95,7 @@ function SidebarBody({
           href={area === 'citizen' ? '/citoyen' : '/admin'}
           onClick={onNavigate}
           aria-label="DEC Fast, accueil de l’espace"
-          className={`min-w-0 rounded-xl ${FOCUS_RING}`}
+          className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-none ${FOCUS_RING}`}
         >
           <Brand compact={collapsed} />
         </Link>
@@ -103,7 +103,7 @@ function SidebarBody({
           <Button
             onClick={onCloseMobile}
             aria-label="Fermer la navigation"
-            className={`grid size-8 shrink-0 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
+            className={`grid size-11 shrink-0 place-items-center rounded-none text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
             <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
           </Button>
@@ -113,7 +113,7 @@ function SidebarBody({
             aria-label={collapsed ? 'Déployer la barre latérale' : 'Réduire la barre latérale'}
             aria-expanded={!collapsed}
             title={collapsed ? 'Déployer la barre latérale' : 'Réduire la barre latérale'}
-            className={`grid size-8 shrink-0 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
+            className={`grid size-11 shrink-0 place-items-center rounded-none text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
             <HugeiconsIcon icon={collapsed ? ArrowRight01Icon : ArrowLeft01Icon} className="size-4" />
           </Button>
@@ -138,7 +138,7 @@ function SidebarBody({
               aria-label={item.label}
               aria-current={active ? 'page' : undefined}
               title={collapsed ? item.label : undefined}
-              className={`relative flex h-10 items-center rounded-xl text-[14px] font-medium transition-colors ${FOCUS_RING} ${
+              className={`relative flex h-11 items-center rounded-none text-[14px] font-medium transition-colors ${FOCUS_RING} ${
                 collapsed ? 'justify-center px-0' : 'gap-3 px-3'
               } ${
                 active
@@ -147,18 +147,18 @@ function SidebarBody({
               }`}
             >
               {active && !collapsed ? (
-                <span aria-hidden className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--brand)]" />
+                <span aria-hidden className="absolute top-2 bottom-2 left-0 w-[3px] rounded-none bg-[var(--brand)]" />
               ) : null}
               <span className="relative">
                 <HugeiconsIcon icon={item.icon} className={`size-[18px] shrink-0 ${active ? 'text-[var(--brand)]' : ''}`} />
                 {collapsed && count !== undefined && count > 0 ? (
-                  <span aria-hidden className="absolute -top-1 -right-1 size-2 rounded-full bg-[var(--brand)] ring-2 ring-[var(--sidebar)]" />
+                  <span aria-hidden className="absolute -top-1 -right-1 size-2 rounded-none bg-[var(--brand)] ring-2 ring-[var(--sidebar)]" />
                 ) : null}
               </span>
               {!collapsed && <span className="truncate">{item.label}</span>}
               {!collapsed && count !== undefined && count > 0 ? (
                 <span
-                  className={`ml-auto rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+                  className={`ml-auto rounded-none px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
                     active ? 'bg-[var(--surface)] text-[var(--brand-ink)]' : 'bg-[var(--soft-strong)] text-[var(--muted)]'
                   }`}
                 >
@@ -177,7 +177,7 @@ function SidebarBody({
           onClick={onNavigate}
           aria-label="Retour au site public"
           title={collapsed ? 'Retour au site public' : undefined}
-          className={`flex h-9 items-center rounded-xl text-[13px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--soft)] hover:text-[var(--ink)] ${FOCUS_RING} ${
+          className={`flex h-11 items-center rounded-none text-[13px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--soft)] hover:text-[var(--ink)] ${FOCUS_RING} ${
             collapsed ? 'justify-center px-0' : 'gap-3 px-3'
           }`}
         >
@@ -185,7 +185,7 @@ function SidebarBody({
           {!collapsed ? <span>Retour au site public</span> : null}
         </Link>
 
-        <div className={`flex items-center rounded-2xl py-1.5 ${collapsed ? 'flex-col gap-2 px-0' : 'gap-2 px-1.5'}`}>
+        <div className={`flex items-center rounded-none py-1.5 ${collapsed ? 'flex-col gap-2 px-0' : 'gap-2 px-1.5'}`}>
           {profileHref ? (
             <Link
               href={profileHref}
@@ -193,7 +193,7 @@ function SidebarBody({
               aria-label={`Profil de ${fullName}`}
               aria-current={profileActive ? 'page' : undefined}
               title={collapsed ? fullName : undefined}
-              className={`flex min-w-0 flex-1 items-center rounded-xl py-1 transition-colors ${FOCUS_RING} ${
+              className={`flex min-h-11 min-w-0 flex-1 items-center rounded-none py-1 transition-colors ${FOCUS_RING} ${
                 collapsed ? 'justify-center' : 'gap-3'
               } ${profileActive ? 'bg-[var(--soft-strong)]' : 'hover:bg-[var(--soft)]'}`}
             >
@@ -206,7 +206,7 @@ function SidebarBody({
             onClick={onSignOut}
             aria-label="Se déconnecter"
             title="Se déconnecter"
-            className={`grid size-8 shrink-0 place-items-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
+            className={`grid size-11 shrink-0 place-items-center rounded-none text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
             <HugeiconsIcon icon={Logout01Icon} className="size-4" />
           </Button>
@@ -324,7 +324,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
     <div className="flex min-h-screen bg-[var(--canvas)] text-[var(--ink)]">
       <a
         href="#contenu-espace"
-        className="sr-only z-50 rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-none bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:inline-flex focus:min-h-11 focus:items-center focus:outline-2 focus:outline-offset-2 focus:outline-[var(--brand)]"
       >
         Aller au contenu
       </a>
@@ -354,7 +354,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
             onClick={closeMobile}
             className="absolute inset-0 cursor-default bg-[var(--overlay)]"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-[var(--line)] bg-[var(--sidebar)] p-4 py-5 text-[var(--ink)] shadow-2xl">
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-[var(--line)] bg-[var(--sidebar)] p-4 py-5 text-[var(--ink)] shadow-[var(--dialog-shadow)]">
             <SidebarBody
               area={area}
               items={items}
@@ -380,7 +380,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
                 onClick={() => setMobileOpen(true)}
                 aria-label="Ouvrir la navigation"
                 aria-expanded={mobileOpen}
-                className="grid size-10 shrink-0 place-items-center rounded-xl border border-[var(--line)] text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none lg:hidden"
+                className="grid size-11 shrink-0 place-items-center rounded-none border border-[var(--control-line)] text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none lg:hidden"
               >
                 <HugeiconsIcon icon={Menu01Icon} className="size-5" />
               </Button>
@@ -398,7 +398,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <NotificationsBell />
               <DropdownMenu>
-                <DropdownMenuTrigger aria-label={`Menu du compte de ${account.firstName} ${account.lastName}`} className="!h-10 !gap-2 !px-1.5 sm:!pr-3">
+                <DropdownMenuTrigger aria-label={`Menu du compte de ${account.firstName} ${account.lastName}`} className="!h-11 !min-w-11 !gap-2 !px-1.5 sm:!pr-3">
                   <AvatarBubble firstName={account.firstName} lastName={account.lastName} className="!size-7 !border-0 !bg-transparent !text-[11px]" />
                   <span className="hidden max-w-[130px] truncate text-[13px] font-semibold sm:inline">{account.firstName}</span>
                 </DropdownMenuTrigger>
@@ -410,7 +410,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
                     <p className="mt-0.5 truncate text-[12px] text-[var(--muted)]">
                       {account.role === 'citizen' ? `NPI ${account.npiDemo}` : account.email}
                     </p>
-                    <p className="mt-1 inline-flex rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--brand-ink)]">
+                    <p className="mt-1 inline-flex rounded-none bg-[var(--brand-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--brand-ink)]">
                       {ROLE_LABELS[account.role]}
                     </p>
                   </div>

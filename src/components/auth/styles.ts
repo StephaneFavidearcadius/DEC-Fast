@@ -1,10 +1,10 @@
 export const authLabelClass = 'dec-label'
 
 export const authInlineLinkClass =
-  'rounded-sm text-[13px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]'
+  'rounded-none text-[13px] font-semibold text-[var(--brand-ink)] underline decoration-1 underline-offset-4 transition hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]'
 
 export const authHintClass =
-  'rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3 text-[12px] leading-relaxed text-[var(--muted)]'
+  'rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3 text-[12px] leading-relaxed text-[var(--muted)]'
 
 export const authEyebrowClass =
   'flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase'

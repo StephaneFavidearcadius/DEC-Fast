@@ -11,7 +11,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import Link from 'next/link'
 
-import { EmptyState, PageLead, PageLoading, Panel, StatCard, linkClass, primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
+import { EmptyState, PageLead, PageLoading, Panel, StatCard, primaryButtonClass, secondaryButtonClass, textActionClass } from '@/components/layout/ui'
 import { useApp } from '@/components/providers/AppProvider'
 import { DocumentTypeIcon } from '@/components/shared/document-type-icon'
 import { DownloadPdfButton, RequestStatusPill } from '@/components/shared/request-parts'
@@ -109,9 +109,9 @@ export function CitizenHomeView() {
                   <li key={request.id}>
                     <Link
                       href={`/citoyen/demandes/${request.id}`}
-                      className="group flex items-center gap-3.5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
+                      className="group flex items-center gap-3.5 rounded-none border border-[var(--line)] bg-[var(--surface)] px-4 py-3.5 transition-colors hover:border-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
                     >
-                      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                         <DocumentTypeIcon icon={type?.icon ?? 'diploma'} />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -138,7 +138,7 @@ export function CitizenHomeView() {
             <h2 className="text-[19px] font-semibold tracking-[-0.02em]">Documents</h2>
             <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">PDF prêts à télécharger et vérifiables par QR code.</p>
             {documents.length === 0 ? (
-              <p className="mt-4 rounded-2xl border border-dashed border-[var(--line-strong)] px-4 py-5 text-center text-[12.5px] leading-relaxed text-[var(--muted)]">
+              <p className="mt-4 rounded-none border border-dashed border-[var(--line-strong)] px-4 py-5 text-center text-[12.5px] leading-relaxed text-[var(--muted)]">
                 Aucun document disponible pour l’instant. Vous serez notifié dès qu’un agent rendra un document disponible.
               </p>
             ) : (
@@ -146,14 +146,14 @@ export function CitizenHomeView() {
                 {documents.slice(0, 3).map(({ request, issued }) => {
                   const type = typeOfRequest(state, request)
                   return (
-                    <li key={request.id} className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5">
+                    <li key={request.id} className="rounded-none border border-[var(--line)] bg-[var(--soft)] p-3.5">
                       <p className="text-[13.5px] font-semibold">{type?.name}</p>
                       <p className="mt-0.5 text-[12px] text-[var(--muted)]">
                         Réf. <span className="font-semibold text-[var(--ink)] tabular-nums">{issued!.documentReference}</span>
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-2">
                         <DownloadPdfButton request={request} issued={issued!} compact />
-                        <Link href={`/citoyen/demandes/${request.id}`} className={linkClass + ' text-[12.5px]'}>
+                        <Link href={`/citoyen/demandes/${request.id}`} className={textActionClass}>
                           Ouvrir le dossier
                         </Link>
                       </div>
@@ -168,15 +168,15 @@ export function CitizenHomeView() {
             <h2 className="text-[16px] font-semibold tracking-[-0.02em]">Besoin d’aide ?</h2>
             <ul className="mt-3 flex flex-col gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
               <li className="flex items-start gap-2">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
+                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-none bg-[var(--brand)]" />
                 <span>Une pièce est refusée ou illisible ? Remplacez-la depuis le dossier concerné.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
+                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-none bg-[var(--brand)]" />
                 <span>Un document est disponible ? Téléchargez-le, puis vérifiez-le depuis la page publique.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
+                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-none bg-[var(--brand)]" />
                 <span>Vos informations et vos pièces doivent être exactes et lisibles.</span>
               </li>
             </ul>

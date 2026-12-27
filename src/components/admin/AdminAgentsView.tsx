@@ -194,7 +194,7 @@ export function AdminAgentsView() {
                 <div className="flex min-w-0 items-start gap-3.5">
                   <span
                     aria-hidden
-                    className={`grid size-12 shrink-0 place-items-center rounded-2xl text-[14px] font-bold ${
+                    className={`grid size-12 shrink-0 place-items-center rounded-none text-[14px] font-bold ${
                       account.isActive
                         ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'
                         : 'bg-[var(--soft-strong)] text-[var(--muted)]'
@@ -305,7 +305,7 @@ export function AdminAgentsView() {
           </DialogDescription>
           <form onSubmit={(event) => void submitCreate(event)} className="mt-4 flex flex-col gap-3.5" noValidate>
             {formError ? (
-              <p role="alert" className="flex items-start gap-2 rounded-2xl border border-[var(--danger-line)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-[var(--danger-ink)]">
+              <p role="alert" className="flex items-start gap-2 rounded-none border border-[var(--danger-line)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-[var(--danger-ink)]">
                 <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                 {formError}
               </p>
@@ -459,7 +459,7 @@ export function AdminAgentsView() {
               </InfoNote>
             ) : null}
             {editError ? (
-              <p role="alert" className="flex items-start gap-2 rounded-2xl border border-[var(--danger-line)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-[var(--danger-ink)]">
+              <p role="alert" className="flex items-start gap-2 rounded-none border border-[var(--danger-line)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed font-medium text-[var(--danger-ink)]">
                 <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
                 {editError}
               </p>

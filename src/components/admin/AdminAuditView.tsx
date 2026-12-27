@@ -240,7 +240,7 @@ export function AdminAuditView() {
                         </td>
                         <td className="px-4 py-3.5">
                           <p className="text-[12.5px] font-medium text-[var(--ink)]">{ACTION_LABELS[entry.action] ?? entry.action}</p>
-                          <code className="mt-1 inline-block rounded-md bg-[var(--soft-strong)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">
+                          <code className="mt-1 inline-block rounded-none bg-[var(--soft-strong)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">
                             {entry.action}
                           </code>
                         </td>

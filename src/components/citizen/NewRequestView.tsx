@@ -371,7 +371,7 @@ export function NewRequestView() {
                   }
                 }}
                 aria-current={current ? 'step' : undefined}
-                className={`flex h-full w-full items-start gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none disabled:cursor-not-allowed ${
+                className={`flex h-full w-full items-start gap-3 rounded-none border px-3.5 py-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none disabled:cursor-not-allowed ${
                   current
                     ? 'border-[var(--brand)] bg-[var(--brand-soft)]'
                     : done
@@ -380,7 +380,7 @@ export function NewRequestView() {
                 }`}
               >
                 <span
-                  className={`grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold tabular-nums ${
+                  className={`grid size-7 shrink-0 place-items-center rounded-none text-[12px] font-semibold tabular-nums ${
                     current
                       ? 'bg-[var(--brand)] text-white'
                       : done
@@ -425,21 +425,21 @@ export function NewRequestView() {
                       key={item.id}
                       onClick={() => chooseType(item)}
                       aria-pressed={selected}
-                      className={`flex h-full flex-col rounded-2xl border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
+                      className={`flex h-full flex-col rounded-none border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none ${
                         selected
                           ? 'border-[var(--brand)] bg-[var(--brand-soft)] ring-1 ring-[var(--brand)]'
                           : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--brand)] hover:bg-[var(--soft)]'
                       }`}
                     >
                       <span className="flex items-start gap-3">
-                        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-none bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
                           <DocumentTypeIcon icon={item.icon} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[14.5px] leading-snug font-semibold">{item.name}</span>
                           <span className="mt-1 flex flex-wrap items-center gap-1.5">
                             <CategoryLabel>{item.category}</CategoryLabel>
-                            <span className="rounded-full bg-[var(--soft-strong)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted)]">
+                            <span className="rounded-none bg-[var(--soft-strong)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted)]">
                               {item.processingDays} j indicatifs
                             </span>
                           </span>
@@ -514,7 +514,7 @@ export function NewRequestView() {
                     return (
                       <label
                         key={method}
-                        className={`flex items-start gap-3 rounded-2xl border px-4 py-3 ${
+                        className={`flex items-start gap-3 rounded-none border px-4 py-3 ${
                           checked ? 'border-[var(--brand)] bg-[var(--brand-soft)]' : 'border-[var(--line)] bg-[var(--surface)]'
                         } ${operational ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'}`}
                       >
@@ -525,7 +525,7 @@ export function NewRequestView() {
                           <span className="block text-[13.5px] font-semibold text-[var(--ink)]">
                             {RETRIEVAL_LABELS[method]}
                             {operational ? null : (
-                              <span className="ml-2 rounded-full bg-[var(--soft-strong)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted)]">
+                              <span className="ml-2 rounded-none bg-[var(--soft-strong)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted)]">
                                 Bientôt disponible
                               </span>
                             )}
@@ -562,24 +562,24 @@ export function NewRequestView() {
                             <p className="text-[13.5px] font-semibold text-[var(--ink)]">
                               {requirement.label}{' '}
                               {requirement.required ? (
-                                <span className="ml-1 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--brand-ink)]">
+                                <span className="ml-1 rounded-none bg-[var(--brand-soft)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--brand-ink)]">
                                   Obligatoire
                                 </span>
                               ) : (
-                                <span className="ml-1 rounded-full bg-[var(--soft-strong)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted)]">
+                                <span className="ml-1 rounded-none bg-[var(--soft-strong)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted)]">
                                   Optionnel
                                 </span>
                               )}
                             </p>
                             <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">{requirement.description}</p>
                           </div>
-                          <span className="shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted)]">
+                          <span className="shrink-0 rounded-none border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted)]">
                             {requirement.accept.map((extension) => `.${extension}`).join(' ')}
                           </span>
                         </div>
 
                         {picked ? (
-                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5">
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-none border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5">
                             <span className="flex min-w-0 items-center gap-2">
                               <HugeiconsIcon icon={Attachment01Icon} className="size-4 shrink-0 text-[var(--brand-ink)]" />
                               <span className="min-w-0">
@@ -643,8 +643,8 @@ export function NewRequestView() {
 
               <section className="mt-5">
                 <h3 className="text-[12.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Document demandé</h3>
-                <div className="mt-2 flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                <div className="mt-2 flex items-start gap-3 rounded-none border border-[var(--line)] bg-[var(--soft)] p-4">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-none bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
                     <DocumentTypeIcon icon={type.icon} />
                   </span>
                   <div className="min-w-0">
@@ -681,7 +681,7 @@ export function NewRequestView() {
                     return (
                       <li
                         key={requirement.code}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-none border border-[var(--line)] bg-[var(--surface)] px-4 py-3"
                       >
                         <span className="min-w-0">
                           <span className="block text-[12.5px] font-semibold text-[var(--ink)]">{requirement.label}</span>
@@ -758,7 +758,7 @@ export function NewRequestView() {
             {type ? (
               <div className="mt-3">
                 <div className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                     <DocumentTypeIcon icon={type.icon} />
                   </span>
                   <div className="min-w-0">
@@ -797,7 +797,7 @@ export function NewRequestView() {
               <ul className="mt-3 flex flex-col gap-2">
                 {type.conditions.map((condition) => (
                   <li key={condition} className="flex items-start gap-2 text-[12px] leading-relaxed text-[var(--muted)]">
-                    <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand)]" />
+                    <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-none bg-[var(--brand)]" />
                     {condition}
                   </li>
                 ))}

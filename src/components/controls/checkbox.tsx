@@ -9,7 +9,6 @@ export type CheckboxProps = {
   description?: string
   theme?: 'light' | 'dark'
   color?: string
-  shape?: 'rounded' | 'circle'
   size?: 'sm' | 'md' | 'lg'
   disabled?: boolean
   name?: string
@@ -35,7 +34,6 @@ export function Checkbox({
   label = '',
   description,
   color,
-  shape = 'rounded',
   size = 'sm',
   disabled = false,
   name,
@@ -44,7 +42,7 @@ export function Checkbox({
 
   return (
     <label
-      className={`inline-flex cursor-pointer items-start gap-2.5 select-none ${
+      className={`inline-flex min-h-11 cursor-pointer items-start gap-2.5 py-2 select-none ${
         disabled ? 'cursor-not-allowed opacity-55' : ''
       }`}
     >
@@ -54,9 +52,7 @@ export function Checkbox({
         disabled={disabled}
         name={name}
         style={activeStyle}
-        className={`mt-px grid shrink-0 cursor-pointer place-items-center border transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[checked]:text-white data-[unchecked]:border-[var(--line-strong)] data-[unchecked]:bg-[var(--surface)] data-[unchecked]:text-transparent disabled:cursor-not-allowed ${BOX[size]} ${
-          shape === 'circle' ? 'rounded-full' : 'rounded-[5px]'
-        }`}
+        className={`mt-px grid shrink-0 cursor-pointer place-items-center rounded-none border transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 data-[checked]:border-[var(--brand)] data-[checked]:bg-[var(--brand)] data-[checked]:text-white data-[unchecked]:border-[var(--control-line)] data-[unchecked]:bg-[var(--surface)] data-[unchecked]:text-transparent disabled:cursor-not-allowed ${BOX[size]}`}
       >
         <CheckboxIndicator keepMounted className="grid place-items-center">
           <CheckMark />

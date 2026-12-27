@@ -24,9 +24,13 @@
     --header: #ffffff;
     --ink: #0b0f19;
     --muted: #5b6472;
-    --faint: #8b93a1;
+    --faint: #636b79;
     --line: rgba(11, 15, 25, 0.08);
     --line-strong: rgba(11, 15, 25, 0.15);
+    --control-line: #7c8492;
+    --on-brand: #ffffff;
+    --on-brand-muted: #eff4ff;
+    --on-brand-accent: #bfdbfe;
     --soft: rgba(11, 15, 25, 0.035);
     --soft-strong: rgba(11, 15, 25, 0.07);
     --green-ink: #1d4ed8;
@@ -49,10 +53,10 @@
     --knob-shadow: 0 1px 3px rgba(11, 15, 25, 0.22);
     --popover-shadow: 0 18px 50px rgba(11, 15, 25, 0.16);
     --dialog-shadow: 0 24px 64px rgba(11, 15, 25, 0.2);
-    --panel-radius: 1.5rem;
-    --card-radius: 1rem;
-    --control-radius: 0.75rem;
-    --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    --panel-radius: 0px;
+    --card-radius: 0px;
+    --control-radius: 0px;
+    --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
   }
 
   html {
@@ -124,9 +128,9 @@
   .dec-field {
     display: block;
     width: 100%;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     border-radius: var(--control-radius);
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--control-line);
     background-color: var(--surface);
     color: var(--ink);
     padding: 0.5rem 0.75rem;
@@ -144,7 +148,7 @@
   }
 
   .dec-field:hover {
-    border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 52%, transparent);
   }
 
   .dec-field:focus-visible {
@@ -157,7 +161,7 @@
   }
 
   .dec-field[aria-invalid="true"]:focus-visible {
-    box-shadow: 0 0 0 3px var(--danger-soft);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--danger);
   }
 
   .dec-field:disabled {
@@ -167,8 +171,8 @@
 
   .dec-select {
     appearance: none;
-    height: 2.5rem;
-    min-height: 2.5rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
     padding-top: 0;
     padding-bottom: 0;
     padding-right: 2.25rem;
@@ -208,10 +212,10 @@
     justify-content: center;
     gap: 0.5rem;
     flex-shrink: 0;
-    height: 2.5rem;
+    height: 2.75rem;
     padding: 0 1.25rem;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: 0px;
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 600;
@@ -242,14 +246,14 @@
   }
 
   .dec-btn-secondary {
-    border-color: var(--line-strong);
+    border-color: var(--control-line);
     background-color: var(--surface);
     color: var(--ink);
   }
 
   .dec-btn-secondary:hover:not(:disabled) {
     background-color: var(--soft-strong);
-    border-color: color-mix(in srgb, var(--ink) 24%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 48%, transparent);
   }
 
   .dec-btn-ghost {
@@ -317,6 +321,21 @@
     box-shadow: 0 0 0 2px var(--brand), 0 0 0 4px var(--surface);
   }
 
+  .dec-btn-on-brand-outline {
+    border-color: rgba(255, 255, 255, 0.78);
+    background-color: transparent;
+    color: var(--on-brand);
+  }
+
+  .dec-btn-on-brand-outline:hover:not(:disabled) {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .dec-btn-on-brand-outline:focus-visible {
+    box-shadow: 0 0 0 2px #0f1f4b, 0 0 0 4px #ffffff;
+  }
+
   .dec-btn-outline-warning {
     border-color: var(--warning-line);
     background-color: var(--surface);
@@ -333,7 +352,7 @@
   }
 
   .dec-btn-sm {
-    height: 2.25rem;
+    height: 2.75rem;
     padding: 0 1rem;
     font-size: 0.8125rem;
   }
@@ -345,22 +364,23 @@
   }
 
   .dec-btn-icon {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
   }
 
   .dec-btn-icon-sm {
-    width: 2rem;
-    height: 2rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   /* Lien d'action discret */
   .dec-text-action {
     display: inline-flex;
     align-items: center;
+    min-height: 2.75rem;
     gap: 0.375rem;
-    border-radius: 0.25rem;
+    border-radius: 0px;
     font-size: 12.5px;
     font-weight: 600;
     color: var(--brand-ink);
@@ -413,10 +433,11 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    min-height: 2.75rem;
+    border: 1px solid var(--control-line);
+    border-radius: 0px;
     background-color: var(--soft);
-    padding: 0.25rem 0.625rem;
+    padding: 0.25rem 0.75rem;
     font-size: 12px;
     font-weight: 600;
     color: var(--ink);
@@ -495,7 +516,33 @@
   }
 
   .dec-table-scroll::-webkit-scrollbar-thumb {
-    border-radius: 999px;
+    border-radius: 0px;
     background: var(--line-strong);
+  }
+
+  /* Landing et navigation publique */
+  .dec-hero {
+    background-color: #1d4ed8;
+    background-image:
+      radial-gradient(50% 52% at 80% 64%, rgba(147, 197, 253, 0.3) 0%, rgba(147, 197, 253, 0) 72%),
+      linear-gradient(135deg, #0f1f4b 0%, #1e3a8a 42%, #1d4ed8 80%, #2563eb 100%);
+    color: var(--on-brand);
+  }
+
+  .dec-public-header {
+    background-color: var(--surface);
+    box-shadow: 0 1px 0 0 var(--line);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .dec-public-header[data-overlay='true'] {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dec-public-header {
+      transition: none;
+    }
   }
 }

@@ -253,7 +253,7 @@ export function AdminRequestsView() {
                         </td>
                         <td className="px-4 py-3.5 text-[12px] text-[var(--muted)]">{formatDateTime(request.submittedAt)}</td>
                         <td className="px-5 py-3.5 text-right">
-                          <Link href={`/admin/demandes/${request.id}`} className={`${linkClass} text-[12.5px]`}>
+                          <Link href={`/admin/demandes/${request.id}`} className={`${linkClass} inline-flex min-h-11 items-center text-[12.5px]`}>
                             Ouvrir
                           </Link>
                         </td>

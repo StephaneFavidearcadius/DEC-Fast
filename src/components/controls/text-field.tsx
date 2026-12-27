@@ -33,8 +33,8 @@ export type TextFieldProps = {
 } & Omit<ComponentProps<'input'>, 'className' | 'size' | 'value' | 'defaultValue'>
 
 const HEIGHTS: Record<TextFieldSize, string> = {
-  sm: 'h-10 px-3 text-[16px] sm:text-[13px] [&_svg]:size-4',
-  md: 'h-10 px-3.5 text-[16px] sm:text-[13.5px] [&_svg]:size-4',
+  sm: 'h-11 px-3 text-[16px] sm:text-[13px] [&_svg]:size-4',
+  md: 'h-11 px-3.5 text-[16px] sm:text-[13.5px] [&_svg]:size-4',
   lg: 'h-12 px-4 text-[16px] sm:text-[15px] [&_svg]:size-[18px]',
 }
 
@@ -65,10 +65,10 @@ export function TextField({
 
   return (
     <InputGroup
-      className={`group relative inline-flex min-w-0 items-center gap-2 rounded-xl border bg-[var(--surface)] text-[var(--ink)] transition-colors focus-within:border-[var(--brand)] focus-within:ring-[3px] focus-within:ring-[var(--brand-soft)] ${
+      className={`group relative inline-flex min-w-0 items-center gap-2 rounded-none border bg-[var(--surface)] text-[var(--ink)] transition-colors focus-within:border-[var(--brand)] focus-within:ring-2 focus-within:ring-[var(--brand)] ${
         invalid
           ? 'border-[var(--danger)]'
-          : 'border-[var(--line-strong)] hover:border-[color-mix(in_srgb,var(--ink)_28%,transparent)]'
+          : 'border-[var(--control-line)] hover:border-[color-mix(in_srgb,var(--ink)_52%,transparent)]'
       } ${HEIGHTS[size]} ${className}`}
     >
       {start ? <span className="flex shrink-0 items-center text-[var(--muted)] select-none">{start}</span> : null}
@@ -87,7 +87,7 @@ export function TextField({
       {clearable ? (
         <InputClear
           aria-label={clearLabel}
-          className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-3.5"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-none text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-3.5"
         >
           <Cross />
         </InputClear>

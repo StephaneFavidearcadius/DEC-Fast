@@ -174,7 +174,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
       <Panel className="p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 items-start gap-4">
-            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+            <span className="grid size-14 shrink-0 place-items-center rounded-none bg-[var(--brand-soft)] text-[var(--brand-ink)]">
               <DocumentTypeIcon icon={type?.icon ?? 'diploma'} className="size-6" />
             </span>
             <div className="min-w-0">
@@ -264,15 +264,15 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
               </div>
             ) : null}
             <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3">
+              <div className="rounded-none border border-[var(--line)] bg-[var(--surface)] px-4 py-3">
                 <dt className="text-[11px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Soumise le</dt>
                 <dd className="mt-1 text-[13px] font-medium">{formatDateTime(request.submittedAt)}</dd>
               </div>
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3">
+              <div className="rounded-none border border-[var(--line)] bg-[var(--surface)] px-4 py-3">
                 <dt className="text-[11px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Récupération</dt>
                 <dd className="mt-1 text-[13px] font-medium">{RETRIEVAL_LABELS[request.retrievalMethod]}</dd>
               </div>
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3">
+              <div className="rounded-none border border-[var(--line)] bg-[var(--surface)] px-4 py-3">
                 <dt className="text-[11px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Agent référent</dt>
                 <dd className="mt-1 text-[13px] font-medium">
                   {agent ? `${agent.firstName} ${agent.lastName}` : 'Non assigné'}
@@ -292,10 +292,10 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
               {request.documents.map((document) => (
                 <li
                   key={document.id}
-                  className="flex flex-col gap-2 rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex min-w-0 items-start gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-none bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
                       <HugeiconsIcon icon={Attachment01Icon} className="size-4" />
                     </span>
                     <div className="min-w-0">
@@ -304,7 +304,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                         {document.requirementLabel} · {formatBytes(document.fileSize)} · transmise {formatDateTime(document.uploadedAt)}
                       </p>
                       {document.reviewNote ? (
-                        <p className="mt-1.5 rounded-lg bg-[var(--surface)] px-2.5 py-1.5 text-[12px] leading-relaxed text-[var(--ink)] ring-1 ring-[var(--line)]">
+                        <p className="mt-1.5 rounded-none bg-[var(--surface)] px-2.5 py-1.5 text-[12px] leading-relaxed text-[var(--ink)] ring-1 ring-[var(--line)]">
                           Observation : {document.reviewNote}
                         </p>
                       ) : null}
@@ -318,7 +318,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
             </ul>
 
             {canAddFiles && type ? (
-              <form onSubmit={(event) => void submitFiles(event)} className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
+              <form onSubmit={(event) => void submitFiles(event)} className="mt-5 rounded-none border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
                 <h3 className="text-[14px] font-semibold tracking-[-0.01em]">Ajouter ou remplacer une pièce</h3>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
                   La demande est encore modifiable. Choisissez un nouveau fichier pour l’emplacement concerné : il
@@ -336,7 +336,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                     const file = picked[requirement.code]
                     const error = errors[`files.${requirement.code}`]
                     return (
-                      <div key={requirement.code} className="rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3.5 py-3">
+                      <div key={requirement.code} className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-3.5 py-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="min-w-0">
                             <p className="text-[12.5px] font-semibold">
@@ -425,7 +425,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                       {index < list.length - 1 ? (
                         <span aria-hidden className="absolute top-7 bottom-0 left-[13px] w-px bg-[var(--line-strong)]" />
                       ) : null}
-                      <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-full bg-[var(--soft-strong)] text-[var(--brand-ink)]">
+                      <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-none bg-[var(--soft-strong)] text-[var(--brand-ink)]">
                         <HugeiconsIcon icon={index === 0 ? Clock01Icon : CheckmarkCircle02Icon} className="size-3.5" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -438,7 +438,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                           {entry.fromStatus ? ` · depuis « ${STATUS_META[entry.fromStatus].label} »` : ' · demande créée'}
                         </p>
                         {entry.comment ? (
-                          <p className="mt-2 rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--ink)]">
+                          <p className="mt-2 rounded-none border border-[var(--line)] bg-[var(--soft)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--ink)]">
                             {entry.comment}
                           </p>
                         ) : null}
@@ -459,7 +459,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
 
             {documentReady && issued ? (
               <div className="mt-3">
-                <div className="rounded-2xl border border-[var(--brand-soft)] bg-[var(--brand-soft)] p-4">
+                <div className="rounded-none border border-[var(--brand-soft)] bg-[var(--brand-soft)] p-4">
                   <p className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--brand-ink)]">
                     <HugeiconsIcon icon={ShieldCheckIcon} className="size-4" />
                     PDF disponible au téléchargement
@@ -539,7 +539,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                   .slice()
                   .reverse()
                   .map((comment) => (
-                    <li key={comment.id} className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
+                    <li key={comment.id} className="rounded-none border border-[var(--line)] bg-[var(--soft)] px-4 py-3">
                       <p className="text-[12px] font-semibold text-[var(--ink)]">
                         {comment.authorName}
                         <span className="ml-1.5 font-normal text-[var(--muted)]">

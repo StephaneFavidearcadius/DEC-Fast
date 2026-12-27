@@ -20,9 +20,9 @@ export type TabsProps<T extends string> = {
 }
 
 const SIZES: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'h-8 px-3 text-[12px] [&_svg]:size-3.5',
-  md: 'h-9 px-3.5 text-[13px] [&_svg]:size-4',
-  lg: 'h-10 px-4 text-[13.5px] [&_svg]:size-4',
+  sm: 'h-11 px-3 text-[12px] [&_svg]:size-3.5',
+  md: 'h-11 px-3.5 text-[13px] [&_svg]:size-4',
+  lg: 'h-12 px-4 text-[13.5px] [&_svg]:size-4',
 }
 
 export function Tabs<T extends string>({
@@ -43,14 +43,14 @@ export function Tabs<T extends string>({
     >
       <TabsList
         aria-label={ariaLabel}
-        className={`inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-[var(--soft-strong)] p-1 ${className}`}
+        className={`inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-none bg-[var(--soft-strong)] p-1 ${className}`}
       >
         {options.map((option) => (
           <TabsTab
             key={option.value}
             value={option.value}
             aria-label={option['aria-label']}
-            className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[selected]:bg-[var(--surface)] data-[selected]:text-[var(--ink)] data-[selected]:shadow-[var(--control-shadow)] data-[unselected]:text-[var(--muted)] data-[unselected]:hover:text-[var(--ink)] ${SIZES[size]}`}
+            className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-none font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[selected]:bg-[var(--surface)] data-[selected]:text-[var(--ink)] data-[selected]:shadow-[var(--control-shadow)] data-[unselected]:text-[var(--muted)] data-[unselected]:hover:text-[var(--ink)] ${SIZES[size]}`}
           >
             {option.icon ? <TabsTabIcon className="inline-flex shrink-0 items-center">{option.icon}</TabsTabIcon> : null}
             <span>{option.label}</span>
