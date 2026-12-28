@@ -1,14 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  ArrowRight01Icon,
-  IdentityCardIcon,
-  Mail01Icon,
-  ShieldCheckIcon,
-  SmartPhone01Icon,
-  UserIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowRight, IdCard, Mail, ShieldCheck, Smartphone, User } from 'lucide-react'
 import Link from 'next/link'
 
 import { PageLead, PageLoading, Panel, StatusPill, primaryButtonClass, secondaryButtonClass, textActionClass } from '@/components/layout/ui'
@@ -41,7 +33,7 @@ export function CitizenProfileView() {
       >
         <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
           Nouvelle demande
-          <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+          <ArrowRight className="size-4" />
         </Link>
       </PageLead>
 
@@ -69,7 +61,7 @@ export function CitizenProfileView() {
           <dl className="mt-6 grid gap-3 sm:grid-cols-2">
             <div className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
-                <HugeiconsIcon icon={IdentityCardIcon} className="size-4 text-[var(--brand-ink)]" />
+                <IdCard className="size-4 text-[var(--brand-ink)]" />
                 NPI
               </dt>
               <dd className="mt-1.5 font-mono text-[15px] font-semibold tracking-[0.06em] tabular-nums">{account.npiDemo}</dd>
@@ -77,14 +69,14 @@ export function CitizenProfileView() {
             </div>
             <div className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
-                <HugeiconsIcon icon={Mail01Icon} className="size-4 text-[var(--brand-ink)]" />
+                <Mail className="size-4 text-[var(--brand-ink)]" />
                 Adresse e-mail
               </dt>
               <dd className="mt-1.5 text-[13.5px] font-medium break-all">{account.email}</dd>
                           </div>
             <div className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
-                <HugeiconsIcon icon={SmartPhone01Icon} className="size-4 text-[var(--brand-ink)]" />
+                <Smartphone className="size-4 text-[var(--brand-ink)]" />
                 Téléphone masqué
               </dt>
               <dd className="mt-1.5 text-[13.5px] font-medium tabular-nums">{maskPhone(account.phoneMasked)}</dd>
@@ -92,7 +84,7 @@ export function CitizenProfileView() {
             </div>
             <div className="rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5">
               <dt className="flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">
-                <HugeiconsIcon icon={UserIcon} className="size-4 text-[var(--brand-ink)]" />
+                <User className="size-4 text-[var(--brand-ink)]" />
                 Année de naissance
               </dt>
               <dd className="mt-1.5 text-[13.5px] font-medium tabular-nums">{account.birthYearDemo}</dd>
@@ -131,7 +123,7 @@ export function CitizenProfileView() {
 
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
-              <HugeiconsIcon icon={ShieldCheckIcon} className="size-4 text-[var(--brand-ink)]" />
+              <ShieldCheck className="size-4 text-[var(--brand-ink)]" />
               Comment fonctionne votre compte
             </h2>
             <ul className="mt-3 flex flex-col gap-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">

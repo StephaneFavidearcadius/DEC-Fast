@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight01Icon, Clock01Icon, FileValidationIcon, Search01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight, Clock, FileCheck2, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
@@ -40,7 +39,7 @@ export function CatalogView() {
         description="Chaque fiche détaille les conditions, les champs du formulaire et les pièces à transmettre."
       >
         <Link href="/verification-document" className={secondaryButtonClass}>
-          <HugeiconsIcon icon={FileValidationIcon} className="size-4" />
+          <FileCheck2 className="size-4" />
           Vérifier un document
         </Link>
       </PageLead>
@@ -60,7 +59,7 @@ export function CatalogView() {
 
       {filtered.length === 0 ? (
         <EmptyState
-          icon={<HugeiconsIcon icon={Search01Icon} className="size-5" />}
+          icon={<Search className="size-5" />}
           title="Aucun document dans cette catégorie"
           description="Un administrateur peut activer ou configurer les types de documents depuis le back-office."
         >
@@ -77,7 +76,7 @@ export function CatalogView() {
                   <DocumentTypeIcon icon={type.icon} className="size-6" />
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--muted)]">
-                  <HugeiconsIcon icon={Clock01Icon} className="size-3.5" />
+                  <Clock className="size-3.5" />
                   {type.processingDays} jours (indicatif)
                 </span>
               </div>
@@ -97,7 +96,7 @@ export function CatalogView() {
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <Link href={`/documents/${type.code}`} className={primaryButtonClass}>
                   Voir les conditions
-                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+                  <ArrowRight className="size-4" />
                 </Link>
                 <Link href={`/documents/${type.code}`} className={textActionClass}>
                   Détail du document

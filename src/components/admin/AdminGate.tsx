@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowLeft01Icon, LockPasswordIcon } from '@hugeicons/core-free-icons'
+import { ArrowLeft, LockKeyhole } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
@@ -19,12 +18,12 @@ export function AdminGate({ permission, children }: { permission: Permission; ch
     return (
       <Panel className="p-6">
         <EmptyState
-          icon={<HugeiconsIcon icon={LockPasswordIcon} className="size-5" />}
+          icon={<LockKeyhole className="size-5" />}
           title="Accès réservé aux administrateurs"
           description="Votre rôle ne dispose pas de cette permission. Vous pouvez continuer à traiter les demandes depuis la file de traitement."
         >
           <Link href="/admin/demandes" className={primaryButtonClass}>
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+            <ArrowLeft className="size-4" />
             Retour à la file de traitement
           </Link>
         </EmptyState>

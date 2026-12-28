@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { File01Icon, Search01Icon } from '@hugeicons/core-free-icons'
+import { FileText, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
@@ -120,7 +119,7 @@ export function AdminRequestsView() {
               placeholder="Référence, citoyen, NPI ou document"
               value={query}
               onValueChange={setQuery}
-              start={<HugeiconsIcon icon={Search01Icon} />}
+              start={<Search />}
               clearLabel="Effacer la recherche"
               className="w-full"
             />
@@ -174,7 +173,7 @@ export function AdminRequestsView() {
       {filtered.length === 0 ? (
         <Panel className="p-6">
           <EmptyState
-            icon={<HugeiconsIcon icon={hasActiveFilters ? Search01Icon : File01Icon} className="size-5" />}
+            icon={hasActiveFilters ? <Search className="size-5" /> : <FileText className="size-5" />}
             title={hasActiveFilters ? 'Aucune demande ne correspond à ces critères' : 'Aucune demande dans la file'}
             description={
               hasActiveFilters

@@ -1,15 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  AlertCircleIcon,
-  ArrowLeft01Icon,
-  CheckmarkCircle02Icon,
-  FileValidationIcon,
-  QrCode01Icon,
-  Search01Icon,
-  ShieldCheckIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft, CircleAlert, CircleCheck, FileCheck2, QrCode, Search, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -77,7 +68,7 @@ export function VerificationSearchView() {
                   setQuery(next)
                   if (error) setError('')
                 }}
-                start={<HugeiconsIcon icon={QrCode01Icon} />}
+                start={<QrCode />}
                 clearLabel="Effacer la recherche"
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? 'verification-error' : undefined}
@@ -98,7 +89,7 @@ export function VerificationSearchView() {
           </div>
           {error ? (
             <p id="verification-error" role="alert" className={`${errorTextClass} flex items-start gap-2`}>
-              <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+              <CircleAlert className="mt-0.5 size-4 shrink-0" />
               {error}
             </p>
           ) : null}
@@ -111,17 +102,17 @@ export function VerificationSearchView() {
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           {
-            icon: <HugeiconsIcon icon={ShieldCheckIcon} className="size-5" />,
+            icon: <ShieldCheck className="size-5" />,
             title: 'Aucune donnée personnelle',
             text: 'La page publique affiche uniquement la référence, le type générique, la date d’émission et l’état de validité.',
           },
           {
-            icon: <HugeiconsIcon icon={QrCode01Icon} className="size-5" />,
+            icon: <QrCode className="size-5" />,
             title: 'QR code indicatif',
             text: 'Le QR code pointe vers cette page de vérification. Il ne constitue ni une signature électronique ni une preuve juridique.',
           },
           {
-            icon: <HugeiconsIcon icon={FileValidationIcon} className="size-5" />,
+            icon: <FileCheck2 className="size-5" />,
             title: 'État du document',
             text: 'Un document peut être valide, révoqué ou introuvable. Un document révoqué est signalé clairement.',
           },
@@ -160,13 +151,13 @@ export function VerificationResultView() {
         href="/verification-document"
         className={backLinkClass}
       >
-        <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+        <ArrowLeft className="size-4" />
         Nouvelle vérification
       </Link>
 
       {outcome.status === 'not_found' ? (
         <EmptyState
-          icon={<HugeiconsIcon icon={AlertCircleIcon} className="size-5" />}
+          icon={<CircleAlert className="size-5" />}
           title="Document introuvable"
           description="Ce jeton de vérification ne correspond à aucun document émis. Vérifiez la référence ou le QR code, ou contactez le service."
         >
@@ -179,7 +170,7 @@ export function VerificationResultView() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
               <span className="grid size-12 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--danger-soft)] text-[var(--danger-ink)]">
-                <HugeiconsIcon icon={AlertCircleIcon} className="size-6" />
+                <CircleAlert className="size-6" />
               </span>
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">Vérification publique</p>
@@ -221,7 +212,7 @@ export function VerificationResultView() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
               <span className="grid size-12 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
-                <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-6" />
+                <CircleCheck className="size-6" />
               </span>
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--muted)] uppercase">Vérification publique</p>
@@ -263,7 +254,7 @@ export function VerificationResultView() {
 
       <div className="flex flex-wrap gap-2">
         <Link href="/verification-document" className={secondaryButtonClass}>
-          <HugeiconsIcon icon={Search01Icon} className="size-4" />
+          <Search className="size-4" />
           Vérifier un autre document
         </Link>
         <Link href="/" className={secondaryButtonClass}>

@@ -1,17 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  AlertCircleIcon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  DocumentValidationIcon,
-  InformationCircleIcon,
-  Notification01Icon,
-  Note01Icon,
-  CancelCircleIcon,
-  InboxIcon,
-} from '@hugeicons/core-free-icons'
+import { Bell, CircleAlert, CircleCheck, CircleX, Clock, FileCheck, Inbox, Info, StickyNote, type LucideIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
@@ -31,20 +20,20 @@ import { notificationsFor } from '@/lib/decfast/service'
 import type { AppNotification, NotificationType } from '@/lib/decfast/types'
 import { timeAgo } from '@/lib/decfast/format'
 
-const NOTIFICATION_ICONS: Record<NotificationType, typeof Notification01Icon> = {
-  request_submitted: DocumentValidationIcon,
-  request_taken: Clock01Icon,
-  additional_info_required: AlertCircleIcon,
-  request_accepted: CheckmarkCircle02Icon,
-  request_rejected: CancelCircleIcon,
-  document_available: DocumentValidationIcon,
-  request_completed: CheckmarkCircle02Icon,
-  document_revoked: AlertCircleIcon,
-  staff_message: Note01Icon,
+const NOTIFICATION_ICONS: Record<NotificationType, LucideIcon> = {
+  request_submitted: FileCheck,
+  request_taken: Clock,
+  additional_info_required: CircleAlert,
+  request_accepted: CircleCheck,
+  request_rejected: CircleX,
+  document_available: FileCheck,
+  request_completed: CircleCheck,
+  document_revoked: CircleAlert,
+  staff_message: StickyNote,
 }
 
-export function notificationIcon(type: NotificationType) {
-  return NOTIFICATION_ICONS[type] ?? InformationCircleIcon
+export function notificationIcon(type: NotificationType): LucideIcon {
+  return NOTIFICATION_ICONS[type] ?? Info
 }
 
 export function NotificationsBell() {
@@ -88,7 +77,7 @@ export function NotificationsBell() {
     <Popover>
       <PopoverTrigger aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} non lue${unreadCount > 1 ? 's' : ''}` : 'Notifications'} className="shrink-0 !px-0">
         <span className="relative flex items-center justify-center">
-          <HugeiconsIcon icon={Notification01Icon} />
+          <Bell />
           {unreadCount > 0 ? (
             <span
               aria-hidden
@@ -119,7 +108,7 @@ export function NotificationsBell() {
         {preview.length === 0 ? (
           <div className="mt-4 flex flex-col items-center gap-2 rounded-[var(--control-radius)] border border-dashed border-[var(--control-line)] px-4 py-7 text-center">
             <span className="grid size-10 place-items-center rounded-[var(--control-radius)] bg-[var(--soft-strong)] text-[var(--muted)]">
-              <HugeiconsIcon icon={InboxIcon} className="size-5" />
+              <Inbox className="size-5" />
             </span>
             <p className="text-[13px] font-semibold text-[var(--ink)]">Aucune notification</p>
             <p className="max-w-[230px] text-[12px] leading-relaxed text-[var(--muted)]">
@@ -130,7 +119,9 @@ export function NotificationsBell() {
           </div>
         ) : (
           <ul className="mt-4 flex max-h-[360px] flex-col gap-2 overflow-y-auto pr-0.5">
-            {preview.map((notification) => (
+            {preview.map((notification) => {
+              const Icon = notificationIcon(notification.type)
+              return (
               <li key={notification.id}>
                 <Button
                   disabled={busyId === notification.id}
@@ -140,7 +131,7 @@ export function NotificationsBell() {
                   }`}
                 >
                   <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
-                    <HugeiconsIcon icon={notificationIcon(notification.type)} className="size-4" />
+                    <Icon className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-start justify-between gap-2">
@@ -152,7 +143,8 @@ export function NotificationsBell() {
                   </span>
                 </Button>
               </li>
-            ))}
+              )
+            })}
           </ul>
         )}
 

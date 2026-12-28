@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Audit01Icon, Search01Icon } from '@hugeicons/core-free-icons'
+import { ClipboardList, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 
 import { Button } from '@/components/controls'
@@ -155,7 +154,7 @@ export function AdminAuditView() {
               placeholder="Acteur, action, ressource ou détail"
               value={query}
               onValueChange={setQuery}
-              start={<HugeiconsIcon icon={Search01Icon} />}
+              start={<Search />}
               clearLabel="Effacer la recherche"
               className="w-full"
             />
@@ -194,7 +193,7 @@ export function AdminAuditView() {
       {logs.length === 0 ? (
         <Panel className="p-6">
           <EmptyState
-            icon={<HugeiconsIcon icon={Audit01Icon} className="size-5" />}
+            icon={<ClipboardList className="size-5" />}
             title="Le journal d’audit est vide"
             description="Les actions réalisées apparaîtront ici automatiquement."
           />
@@ -202,7 +201,7 @@ export function AdminAuditView() {
       ) : filtered.length === 0 ? (
         <Panel className="p-6">
           <EmptyState
-            icon={<HugeiconsIcon icon={Search01Icon} className="size-5" />}
+            icon={<Search className="size-5" />}
             title="Aucune entrée ne correspond à ces critères"
             description="Modifiez la ressource, l’action ou la recherche pour élargir les résultats."
           >

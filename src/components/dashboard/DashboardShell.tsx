@@ -1,15 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  Cancel01Icon,
-  Home01Icon,
-  Logout01Icon,
-  Menu01Icon,
-  UserIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft, ArrowRight, House, LogOut, Menu, User, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
@@ -105,7 +96,7 @@ function SidebarBody({
             aria-label="Fermer la navigation"
             className={`grid size-11 shrink-0 place-items-center rounded-[var(--control-radius)] text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
-            <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
+            <X className="size-4" />
           </Button>
         ) : (
           <Button
@@ -115,7 +106,7 @@ function SidebarBody({
             title={collapsed ? 'Déployer la barre latérale' : 'Réduire la barre latérale'}
             className={`grid size-11 shrink-0 place-items-center rounded-[var(--control-radius)] text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
-            <HugeiconsIcon icon={collapsed ? ArrowRight01Icon : ArrowLeft01Icon} className="size-4" />
+            {collapsed ? <ArrowRight className="size-4" /> : <ArrowLeft className="size-4" />}
           </Button>
         )}
       </div>
@@ -130,6 +121,7 @@ function SidebarBody({
         {items.map((item) => {
           const active = activeHref === item.href
           const count = item.badge ? badges[item.badge] : undefined
+          const ItemIcon = item.icon
           return (
             <Link
               key={item.href}
@@ -150,7 +142,7 @@ function SidebarBody({
                 <span aria-hidden className="absolute top-2 bottom-2 left-0 w-[3px] rounded-[var(--control-radius)] bg-[var(--brand)]" />
               ) : null}
               <span className="relative">
-                <HugeiconsIcon icon={item.icon} className={`size-[18px] shrink-0 ${active ? 'text-[var(--brand)]' : ''}`} />
+                <ItemIcon className={`size-[18px] shrink-0 ${active ? 'text-[var(--brand)]' : ''}`} />
                 {collapsed && count !== undefined && count > 0 ? (
                   <span aria-hidden className="absolute -top-1 -right-1 size-2 rounded-[var(--control-radius)] bg-[var(--brand)] ring-2 ring-[var(--sidebar)]" />
                 ) : null}
@@ -181,7 +173,7 @@ function SidebarBody({
             collapsed ? 'justify-center px-0' : 'gap-3 px-3'
           }`}
         >
-          <HugeiconsIcon icon={Home01Icon} className="size-[17px] shrink-0" />
+          <House className="size-[17px] shrink-0" />
           {!collapsed ? <span>Retour au site public</span> : null}
         </Link>
 
@@ -208,7 +200,7 @@ function SidebarBody({
             title="Se déconnecter"
             className={`grid size-11 shrink-0 place-items-center rounded-[var(--control-radius)] text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] ${FOCUS_RING}`}
           >
-            <HugeiconsIcon icon={Logout01Icon} className="size-4" />
+            <LogOut className="size-4" />
           </Button>
         </div>
       </div>
@@ -382,7 +374,7 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
                 aria-expanded={mobileOpen}
                 className="grid size-11 shrink-0 place-items-center rounded-[var(--control-radius)] border border-[var(--control-line)] text-[var(--ink)] transition-colors hover:bg-[var(--soft-strong)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none lg:hidden"
               >
-                <HugeiconsIcon icon={Menu01Icon} className="size-5" />
+                <Menu className="size-5" />
               </Button>
               <div className="min-w-0">
                 <p className="hidden text-[10.5px] font-semibold tracking-[0.14em] text-[var(--muted)] uppercase sm:block">
@@ -417,17 +409,17 @@ export function DashboardShell({ area, children }: { area: 'citizen' | 'staff'; 
                   <DropdownMenuSeparator />
                   {area === 'citizen' ? (
                     <DropdownMenuItem onClick={() => router.push('/citoyen/profil')}>
-                      <HugeiconsIcon icon={UserIcon} />
+                      <User />
                       Mon profil
                     </DropdownMenuItem>
                   ) : null}
                   <DropdownMenuItem onClick={() => router.push('/')}>
-                    <HugeiconsIcon icon={Home01Icon} />
+                    <House />
                     Retour au site public
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem destructive onClick={() => void handleSignOut()}>
-                    <HugeiconsIcon icon={Logout01Icon} />
+                    <LogOut />
                     Se déconnecter
                   </DropdownMenuItem>
                 </DropdownMenuContent>

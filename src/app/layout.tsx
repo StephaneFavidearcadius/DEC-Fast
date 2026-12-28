@@ -4,6 +4,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
+import { RevealMotion } from '@/components/motion/RevealMotion'
 import { AppProvider } from '@/components/providers/AppProvider'
 
 export const metadata: Metadata = {
@@ -27,7 +28,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
       <body>
-        <AppProvider>{children}</AppProvider>
+        <AppProvider>
+          {children}
+          <RevealMotion />
+        </AppProvider>
       </body>
     </html>
   )

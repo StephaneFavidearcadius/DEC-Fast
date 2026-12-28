@@ -1,24 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  AlertCircleIcon,
-  ArrowLeft01Icon,
-  Attachment01Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  Copy01Icon,
-  File01Icon,
-  InformationCircleIcon,
-  Message01Icon,
-  Note01Icon,
-  QrCode01Icon,
-  SecurityCheckIcon,
-  ShieldCheckIcon,
-  UserIcon,
-  WorkflowSquare01Icon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft, BadgeCheck, CircleAlert, CircleCheck, Clock, Copy, FileText, Info, MessageSquare, Paperclip, QrCode, ShieldCheck, StickyNote, User, Workflow, X } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo, useState, type FormEvent } from 'react'
 
@@ -135,12 +117,12 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
     return (
       <Panel className="p-6">
         <EmptyState
-          icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
+          icon={<FileText className="size-5" />}
           title="Demande introuvable"
           description="Cette demande n’existe pas ou votre rôle ne permet pas d’y accéder."
         >
           <Link href="/admin/demandes" className={primaryButtonClass}>
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+            <ArrowLeft className="size-4" />
             Retour à la file
           </Link>
         </EmptyState>
@@ -285,7 +267,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/admin/demandes" className={backLinkClass}>
-          <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+          <ArrowLeft className="size-4" />
           File de traitement
         </Link>
         <span className="text-[12px] text-[var(--faint)]">Dernière mise à jour {timeAgo(request.updatedAt)}</span>
@@ -313,7 +295,11 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                   title="Copier la référence de demande"
                 >
                   <span className="font-mono tabular-nums">{request.reference}</span>
-                  <HugeiconsIcon icon={copied ? CheckmarkCircle02Icon : Copy01Icon} className="size-3.5 text-[var(--brand-ink)]" />
+                  {copied ? (
+                    <CircleCheck className="size-3.5 text-[var(--brand-ink)]" />
+                  ) : (
+                    <Copy className="size-3.5 text-[var(--brand-ink)]" />
+                  )}
                 </Button>
               </div>
             </div>
@@ -337,7 +323,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
       {request.status === 'additional_info_required' ? (
         <div className="dec-alert dec-alert-warning">
-          <HugeiconsIcon icon={Clock01Icon} className="mt-0.5 size-4 shrink-0" />
+          <Clock className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Complément demandé au citoyen : le dossier est suspendu en attente de sa réponse.</p>
             <p className="mt-0.5">
@@ -349,7 +335,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
       {flaggedDocuments.length > 0 && request.status !== 'rejected' && request.status !== 'completed' ? (
         <div className="dec-alert dec-alert-warning">
-          <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+          <CircleAlert className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">
               {flaggedDocuments.length} pièce{flaggedDocuments.length > 1 ? 's' : ''} signalée{flaggedDocuments.length > 1 ? 's' : ''} à remplacer ou non conforme
@@ -401,7 +387,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex min-w-0 items-start gap-3">
                         <span className="grid size-9 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
-                          <HugeiconsIcon icon={Attachment01Icon} className="size-4" />
+                          <Paperclip className="size-4" />
                         </span>
                         <div className="min-w-0">
                           <p className="truncate text-[13.5px] font-semibold">{document.originalFilename}</p>
@@ -461,7 +447,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
-              <HugeiconsIcon icon={Message01Icon} className="size-4 text-[var(--brand-ink)]" />
+              <MessageSquare className="size-4 text-[var(--brand-ink)]" />
               Échanges et notes
             </h2>
             <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">
@@ -540,7 +526,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                     </div>
                   </div>
                   <Button type="submit" disabled={commentBusy || commentBody.trim().length < 3} className={primaryButtonClass}>
-                    <HugeiconsIcon icon={Note01Icon} className="size-4" />
+                    <StickyNote className="size-4" />
                     {commentBusy ? 'Enregistrement' : 'Publier le commentaire'}
                   </Button>
                 </div>
@@ -560,7 +546,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       <span aria-hidden className="absolute top-7 bottom-0 left-[13px] w-px bg-[var(--line-strong)]" />
                     ) : null}
                     <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--soft-strong)] text-[var(--brand-ink)]">
-                      <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5" />
+                      <CircleCheck className="size-3.5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -586,7 +572,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
         <aside className="flex min-w-0 flex-col gap-5">
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
-              <HugeiconsIcon icon={WorkflowSquare01Icon} className="size-4 text-[var(--brand-ink)]" />
+              <Workflow className="size-4 text-[var(--brand-ink)]" />
               Actions de traitement
             </h2>
             <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
@@ -618,7 +604,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
             <div className="mt-4 border-t border-[var(--line)] pt-3">
               <p className="flex items-start gap-2 text-[11.5px] leading-relaxed text-[var(--muted)]">
-                <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-3.5 shrink-0 text-[var(--brand-ink)]" />
+                <Info className="mt-0.5 size-3.5 shrink-0 text-[var(--brand-ink)]" />
                 Chaque transition est contrôlée par les règles de workflow et tracée dans le journal d’audit.
               </p>
             </div>
@@ -626,7 +612,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
-              <HugeiconsIcon icon={QrCode01Icon} className="size-4 text-[var(--brand-ink)]" />
+              <QrCode className="size-4 text-[var(--brand-ink)]" />
               Document
             </h2>
 
@@ -656,7 +642,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                         title="Copier le jeton"
                         className="dec-btn dec-btn-secondary dec-btn-icon dec-btn-icon-sm"
                       >
-                        <HugeiconsIcon icon={Copy01Icon} className="size-3.5" />
+                        <Copy className="size-3.5" />
                       </Button>
                     </div>
                   </div>
@@ -666,7 +652,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                   <div className="dec-alert dec-alert-danger mt-3">
                     <div>
                       <p className="flex items-center gap-2 font-semibold">
-                        <HugeiconsIcon icon={Cancel01Icon} className="size-4 shrink-0" />
+                        <X className="size-4 shrink-0" />
                         Document révoqué le {formatDateTime(issued.revokedAt)}
                       </p>
                       <p className="mt-1.5">Motif : {issued.revocationReason ?? 'non précisé'}.</p>
@@ -688,7 +674,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                       rel="noreferrer"
                       className={`${secondaryButtonClass} w-full`}
                     >
-                      <HugeiconsIcon icon={QrCode01Icon} className="size-4" />
+                      <QrCode className="size-4" />
                       Page publique de vérification
                     </Link>
                     {canRevoke ? (
@@ -700,7 +686,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
                         }}
                         className={`${ACTION_BUTTON.danger} w-full`}
                       >
-                        <HugeiconsIcon icon={SecurityCheckIcon} className="size-4" />
+                        <BadgeCheck className="size-4" />
                         Révoquer le document
                       </Button>
                     ) : null}
@@ -712,7 +698,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
-              <HugeiconsIcon icon={UserIcon} className="size-4 text-[var(--brand-ink)]" />
+              <User className="size-4 text-[var(--brand-ink)]" />
               Citoyen demandeur
             </h2>
             {citizen ? (
@@ -774,7 +760,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
           {actionDef ? (
             <>
               <DialogIcon className={actionDef.tone === 'danger' ? 'bg-[var(--danger-soft)] text-[var(--danger-ink)]' : 'bg-[var(--brand-soft)] text-[var(--brand-ink)]'}>
-                <HugeiconsIcon icon={actionDef.tone === 'danger' ? AlertCircleIcon : ShieldCheckIcon} />
+                {actionDef.tone === 'danger' ? <CircleAlert /> : <ShieldCheck />}
               </DialogIcon>
               <DialogTitle>{actionDef.label}</DialogTitle>
               <DialogDescription>
@@ -831,7 +817,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
 
                 {actionError ? (
                   <p role="alert" className="dec-alert dec-alert-danger font-medium">
-                    <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+                    <CircleAlert className="mt-0.5 size-4 shrink-0" />
                     {actionError}
                   </p>
                 ) : null}
@@ -866,7 +852,7 @@ export function AdminRequestDetailView({ requestId }: { requestId: string }) {
       >
         <DialogContent>
           <DialogIcon className="bg-[var(--danger-soft)] text-[var(--danger-ink)]">
-            <HugeiconsIcon icon={SecurityCheckIcon} />
+            <BadgeCheck />
           </DialogIcon>
           <DialogTitle>Révoquer le document</DialogTitle>
           <DialogDescription>

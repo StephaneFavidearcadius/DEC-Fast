@@ -2,6 +2,7 @@
 
 import { FieldError } from '@ui-sdk/react/field'
 import { Input, InputClear, InputGroup } from '@ui-sdk/react/input'
+import { X } from 'lucide-react'
 import type { ComponentProps, ReactNode } from 'react'
 
 export type TextFieldErrorProps = {
@@ -37,12 +38,6 @@ const HEIGHTS: Record<TextFieldSize, string> = {
   md: 'h-11 px-3.5 text-[16px] sm:text-[13.5px] [&_svg]:size-4',
   lg: 'h-12 px-4 text-[16px] sm:text-[15px] [&_svg]:size-[18px]',
 }
-
-const Cross = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" aria-hidden>
-    <path d="M7 7l10 10M17 7 7 17" />
-  </svg>
-)
 
 export function TextField({
   size = 'md',
@@ -89,7 +84,7 @@ export function TextField({
           aria-label={clearLabel}
           className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[var(--control-radius)] text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none [&_svg]:size-3.5"
         >
-          <Cross />
+          <X aria-hidden />
         </InputClear>
       ) : null}
     </InputGroup>

@@ -1,22 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  AlertCircleIcon,
-  ArrowLeft01Icon,
-  Attachment01Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  Copy01Icon,
-  File01Icon,
-  FileUploadIcon,
-  InformationCircleIcon,
-  Message01Icon,
-  QrCode01Icon,
-  ShieldCheckIcon,
-  Upload04Icon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft, CircleAlert, CircleCheck, Clock, Copy, FileText, FileUp, Info, MessageSquare, Paperclip, QrCode, ShieldCheck, Upload, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 
@@ -76,12 +60,12 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
     return (
       <Panel className="p-6">
         <EmptyState
-          icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
+          icon={<FileText className="size-5" />}
           title="Demande introuvable"
           description="Cette demande n’existe pas ou n’est pas rattachée à votre compte citoyen."
         >
           <Link href="/citoyen/demandes" className={primaryButtonClass}>
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+            <ArrowLeft className="size-4" />
             Retour à mes demandes
           </Link>
         </EmptyState>
@@ -165,7 +149,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/citoyen/demandes" className={backLinkClass}>
-          <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+          <ArrowLeft className="size-4" />
           Mes demandes
         </Link>
         <span className="text-[12px] text-[var(--faint)]">Dernière mise à jour {timeAgo(request.updatedAt)}</span>
@@ -195,7 +179,11 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                   title="Copier la référence"
                 >
                   <span className="font-mono tabular-nums">{request.reference}</span>
-                  <HugeiconsIcon icon={copied ? CheckmarkCircle02Icon : Copy01Icon} className="size-3.5 text-[var(--brand-ink)]" />
+                  {copied ? (
+                    <CircleCheck className="size-3.5 text-[var(--brand-ink)]" />
+                  ) : (
+                    <Copy className="size-3.5 text-[var(--brand-ink)]" />
+                  )}
                 </Button>
               </div>
             </div>
@@ -212,7 +200,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
 
       {request.status === 'additional_info_required' ? (
         <div className="dec-alert dec-alert-warning">
-          <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+          <CircleAlert className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Un complément est attendu pour poursuivre le traitement.</p>
             <p className="mt-0.5">
@@ -226,7 +214,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
 
       {request.status === 'rejected' ? (
         <div className="dec-alert dec-alert-danger">
-          <HugeiconsIcon icon={Cancel01Icon} className="mt-0.5 size-4 shrink-0" />
+          <X className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Cette demande a été rejetée.</p>
             <p className="mt-0.5">
@@ -296,7 +284,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                 >
                   <div className="flex min-w-0 items-start gap-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
-                      <HugeiconsIcon icon={Attachment01Icon} className="size-4" />
+                      <Paperclip className="size-4" />
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-[13.5px] font-semibold">{document.originalFilename}</p>
@@ -366,14 +354,14 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                             className="inline-flex"
                           >
                             <FileInputTrigger className="dec-btn dec-btn-secondary dec-btn-sm dec-file-trigger">
-                              <HugeiconsIcon icon={file ? Upload04Icon : FileUploadIcon} className="size-3.5" />
+                              {file ? <Upload className="size-3.5" /> : <FileUp className="size-3.5" />}
                               {file ? 'Remplacer' : 'Choisir un fichier'}
                             </FileInputTrigger>
                           </FileInput>
                         </div>
                         {file ? (
                           <p className="mt-2 flex items-center gap-2 text-[12px] text-[var(--ink)]">
-                            <HugeiconsIcon icon={Attachment01Icon} className="size-3.5 text-[var(--brand-ink)]" />
+                            <Paperclip className="size-3.5 text-[var(--brand-ink)]" />
                             <span className="truncate font-medium">{file.originalFilename}</span>
                             <span className="text-[var(--muted)]">({formatBytes(file.fileSize)})</span>
                             <Button
@@ -386,7 +374,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                               }
                               className="dec-btn dec-btn-ghost-danger dec-btn-sm ml-auto"
                             >
-                              <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
+                              <X className="size-3.5" />
                               Annuler
                             </Button>
                           </p>
@@ -405,7 +393,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                   disabled={submitting || Object.keys(picked).length === 0}
                   className={`${primaryButtonClass} mt-4`}
                 >
-                  <HugeiconsIcon icon={Upload04Icon} className="size-4" />
+                  <Upload className="size-4" />
                   {submitting ? 'Transmission en cours' : 'Transmettre les pièces choisies'}
                 </Button>
               </form>
@@ -426,7 +414,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                         <span aria-hidden className="absolute top-7 bottom-0 left-[13px] w-px bg-[var(--line-strong)]" />
                       ) : null}
                       <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--soft-strong)] text-[var(--brand-ink)]">
-                        <HugeiconsIcon icon={index === 0 ? Clock01Icon : CheckmarkCircle02Icon} className="size-3.5" />
+                        {index === 0 ? <Clock className="size-3.5" /> : <CircleCheck className="size-3.5" />}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -453,7 +441,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
         <aside className="flex min-w-0 flex-col gap-5">
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
-              <HugeiconsIcon icon={QrCode01Icon} className="size-4 text-[var(--brand-ink)]" />
+              <QrCode className="size-4 text-[var(--brand-ink)]" />
               Document
             </h2>
 
@@ -461,7 +449,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
               <div className="mt-3">
                 <div className="rounded-[var(--control-radius)] border border-[var(--brand-soft)] bg-[var(--brand-soft)] p-4">
                   <p className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--brand-ink)]">
-                    <HugeiconsIcon icon={ShieldCheckIcon} className="size-4" />
+                    <ShieldCheck className="size-4" />
                     PDF disponible au téléchargement
                   </p>
                   <p className="mt-2 text-[12px] text-[var(--muted)]">Référence du document</p>
@@ -476,12 +464,12 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <HugeiconsIcon icon={QrCode01Icon} className="size-4" />
+                    <QrCode className="size-4" />
                     Ouvrir la page de vérification
                   </Link>
                 </div>
                 <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-[var(--muted)]">
-                  <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
+                  <Info className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
                   Le PDF porte une mention légale et un QR code vers la page
                   publique de vérification, sans aucune donnée personnelle.
                 </p>
@@ -492,7 +480,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
               <div className="dec-alert dec-alert-danger mt-3">
                 <div>
                   <p className="flex items-center gap-2 font-semibold">
-                    <HugeiconsIcon icon={AlertCircleIcon} className="size-4 shrink-0" />
+                    <CircleAlert className="size-4 shrink-0" />
                     Document révoqué
                   </p>
                   <p className="mt-1.5">
@@ -526,7 +514,7 @@ export function CitizenRequestDetailView({ requestId }: { requestId: string }) {
 
           <Panel className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.01em]">
-              <HugeiconsIcon icon={Message01Icon} className="size-4 text-[var(--brand-ink)]" />
+              <MessageSquare className="size-4 text-[var(--brand-ink)]" />
               Observations du service
             </h2>
             {comments.length === 0 ? (

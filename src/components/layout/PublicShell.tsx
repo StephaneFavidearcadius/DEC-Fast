@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons'
+import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -44,6 +43,7 @@ const FOOTER_COLUMNS = [
       { href: '/#parcours', label: 'Le parcours' },
       { href: '/#catalogue', label: 'Documents disponibles' },
       { href: '/#verification', label: 'Vérification publique' },
+      { href: '/#faq', label: 'Questions fréquentes' },
     ],
   },
 ]
@@ -142,7 +142,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
                   : 'border-[var(--control-line)] text-[var(--ink)] hover:bg-[var(--soft-strong)] focus-visible:ring-[var(--brand)] focus-visible:ring-offset-[var(--surface)]'
               }`}
             >
-              <HugeiconsIcon icon={menuOpen ? Cancel01Icon : Menu01Icon} className="size-5" />
+              {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </Button>
           </div>
         </div>

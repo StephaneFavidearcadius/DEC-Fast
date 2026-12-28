@@ -8,6 +8,7 @@ import {
   ToastRegion,
   ToastTitle,
 } from '@ui-sdk/react/toast'
+import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 export type ToastTone = 'default' | 'success' | 'error'
@@ -116,9 +117,7 @@ export function Toaster({ side = 'bottom', align = 'end', 'aria-label': ariaLabe
               aria-label="Fermer la notification"
               className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[var(--control-radius)] text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:outline-none"
             >
-              <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" aria-hidden>
-                <path d="M7 7l10 10M17 7 7 17" />
-              </svg>
+              <X className="size-3.5" aria-hidden />
             </ToastClose>
           </Toast>
         )

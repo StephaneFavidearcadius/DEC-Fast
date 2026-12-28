@@ -1,12 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  ArrowRight01Icon,
-  File01Icon,
-  PlusSignIcon,
-  Search01Icon,
-} from '@hugeicons/core-free-icons'
+import { ArrowRight, FileText, Plus, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
@@ -83,7 +77,7 @@ export function CitizenRequestsView() {
         description="Chaque demande dispose de sa référence, de son historique et des pièces transmises. Filtrez par statut ou recherchez par référence ou type de document."
       >
         <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
-          <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
+          <Plus className="size-4" />
           Nouvelle demande
         </Link>
       </PageLead>
@@ -107,7 +101,7 @@ export function CitizenRequestsView() {
                 placeholder="Rechercher une référence ou un document"
                 value={query}
                 onValueChange={setQuery}
-                start={<HugeiconsIcon icon={Search01Icon} />}
+                start={<Search />}
                 clearLabel="Effacer la recherche"
                 className="w-full"
               />
@@ -132,12 +126,12 @@ export function CitizenRequestsView() {
       {requests.length === 0 ? (
         <Panel className="p-6">
           <EmptyState
-            icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
+            icon={<FileText className="size-5" />}
             title="Aucune demande enregistrée"
             description="Commencez par choisir un document : diplôme, attestation ou relevé de notes."
           >
             <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
-              <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
+              <Plus className="size-4" />
               Déposer une demande
             </Link>
           </EmptyState>
@@ -145,7 +139,7 @@ export function CitizenRequestsView() {
       ) : filtered.length === 0 ? (
         <Panel className="p-6">
           <EmptyState
-            icon={<HugeiconsIcon icon={Search01Icon} className="size-5" />}
+            icon={<Search className="size-5" />}
             title="Aucune demande ne correspond à ces critères"
             description="Modifiez le filtre de statut ou effacez la recherche pour retrouver l’ensemble de vos demandes."
           >
@@ -190,7 +184,7 @@ export function CitizenRequestsView() {
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-[var(--brand-ink)]">
                     Ouvrir le dossier
-                    <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               </li>

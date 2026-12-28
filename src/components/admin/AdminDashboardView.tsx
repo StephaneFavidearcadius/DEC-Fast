@@ -1,18 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  AlertCircleIcon,
-  ArrowRight01Icon,
-  Audit01Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  File01Icon,
-  FileValidationIcon,
-  PlusSignIcon,
-  Settings02Icon,
-  UserGroupIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowRight, CircleAlert, CircleCheck, ClipboardList, Clock, FileCheck2, FileText, Plus, Settings, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo } from 'react'
 
@@ -69,12 +57,12 @@ export function AdminDashboardView() {
         description="Vue d’ensemble de la file de demandes : dossiers à prendre en charge, compléments attendus, documents à rendre disponibles et activité récente."
       >
         <Link href="/admin/demandes?statut=submitted" className={primaryButtonClass}>
-          <HugeiconsIcon icon={File01Icon} className="size-4" />
+          <FileText className="size-4" />
           Traiter les demandes
         </Link>
         {hasPermission(role, 'audit.read') ? (
           <Link href="/admin/audit" className={secondaryButtonClass}>
-            <HugeiconsIcon icon={Audit01Icon} className="size-4" />
+            <ClipboardList className="size-4" />
             Journal d’audit
           </Link>
         ) : null}
@@ -85,25 +73,25 @@ export function AdminDashboardView() {
           label="Demandes ouvertes"
           value={String(open)}
           caption={`${stats.total} demande${stats.total > 1 ? 's' : ''} au total`}
-          icon={<HugeiconsIcon icon={File01Icon} className="size-4" />}
+          icon={<FileText className="size-4" />}
         />
         <StatCard
           label="À prendre en charge"
           value={String(toTake)}
           caption="Demandes soumises en attente de vérification"
-          icon={<HugeiconsIcon icon={Clock01Icon} className="size-4" />}
+          icon={<Clock className="size-4" />}
         />
         <StatCard
           label="Compléments attendus"
           value={String(waitingCitizen)}
           caption="Le citoyen doit fournir une pièce ou une précision"
-          icon={<HugeiconsIcon icon={AlertCircleIcon} className="size-4" />}
+          icon={<CircleAlert className="size-4" />}
         />
         <StatCard
           label="Prêts à rendre disponibles"
           value={String(readyToIssue)}
           caption="Documents en préparation à émettre"
-          icon={<HugeiconsIcon icon={FileValidationIcon} className="size-4" />}
+          icon={<FileCheck2 className="size-4" />}
         />
       </div>
 
@@ -158,9 +146,9 @@ export function AdminDashboardView() {
             >
               <span className="flex items-center justify-between gap-2">
                 <span className={QUICK_ICON_CLASS}>
-                  <HugeiconsIcon icon={File01Icon} className="size-4" />
+                  <FileText className="size-4" />
                 </span>
-                <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
+                <ArrowRight className={QUICK_ARROW_CLASS} />
               </span>
               <span className="mt-2.5 block text-[13px] font-semibold">Prendre en charge</span>
               <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Demandes soumises en attente de vérification</span>
@@ -171,9 +159,9 @@ export function AdminDashboardView() {
             >
               <span className="flex items-center justify-between gap-2">
                 <span className={QUICK_ICON_CLASS}>
-                  <HugeiconsIcon icon={AlertCircleIcon} className="size-4" />
+                  <CircleAlert className="size-4" />
                 </span>
-                <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
+                <ArrowRight className={QUICK_ARROW_CLASS} />
               </span>
               <span className="mt-2.5 block text-[13px] font-semibold">Suivre les compléments</span>
               <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Dossiers en attente de réponse citoyenne</span>
@@ -184,9 +172,9 @@ export function AdminDashboardView() {
             >
               <span className="flex items-center justify-between gap-2">
                 <span className={QUICK_ICON_CLASS}>
-                  <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
+                  <CircleCheck className="size-4" />
                 </span>
-                <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
+                <ArrowRight className={QUICK_ARROW_CLASS} />
               </span>
               <span className="mt-2.5 block text-[13px] font-semibold">Rendre disponibles</span>
               <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Générer les documents</span>
@@ -198,9 +186,9 @@ export function AdminDashboardView() {
               >
                 <span className="flex items-center justify-between gap-2">
                   <span className={QUICK_ICON_CLASS}>
-                    <HugeiconsIcon icon={UserGroupIcon} className="size-4" />
+                    <Users className="size-4" />
                   </span>
-                  <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
+                  <ArrowRight className={QUICK_ARROW_CLASS} />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Comptes agents</span>
                 <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Créer ou désactiver un compte</span>
@@ -213,9 +201,9 @@ export function AdminDashboardView() {
               >
                 <span className="flex items-center justify-between gap-2">
                   <span className={QUICK_ICON_CLASS}>
-                    <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
+                    <Plus className="size-4" />
                   </span>
-                  <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
+                  <ArrowRight className={QUICK_ARROW_CLASS} />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Types de documents</span>
                 <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Catalogue, champs et pièces requises</span>
@@ -228,9 +216,9 @@ export function AdminDashboardView() {
               >
                 <span className="flex items-center justify-between gap-2">
                   <span className={QUICK_ICON_CLASS}>
-                    <HugeiconsIcon icon={Settings02Icon} className="size-4" />
+                    <Settings className="size-4" />
                   </span>
-                  <HugeiconsIcon icon={ArrowRight01Icon} className={QUICK_ARROW_CLASS} />
+                  <ArrowRight className={QUICK_ARROW_CLASS} />
                 </span>
                 <span className="mt-2.5 block text-[13px] font-semibold">Paramètres</span>
                 <span className="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted)]">Code OTP, fichiers et réinitialisation</span>
@@ -254,7 +242,7 @@ export function AdminDashboardView() {
         {recent.length === 0 ? (
           <div className="mt-5">
             <EmptyState
-              icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
+              icon={<FileText className="size-5" />}
               title="Aucune demande dans la file"
               description="Les demandes déposées par les citoyens apparaîtront ici."
             />

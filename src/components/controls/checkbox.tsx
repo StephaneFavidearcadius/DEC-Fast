@@ -1,6 +1,7 @@
 'use client'
 
 import { Checkbox as CheckboxPrimitive, CheckboxIndicator } from '@ui-sdk/react/checkbox'
+import { Check } from 'lucide-react'
 
 export type CheckboxProps = {
   checked?: boolean
@@ -21,11 +22,7 @@ const BOX: Record<'sm' | 'md' | 'lg', string> = {
 }
 
 function CheckMark() {
-  return (
-    <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M3.2 8.4l3 3 6.6-7" />
-    </svg>
-  )
+  return <Check className="size-3.5" strokeWidth={3} aria-hidden />
 }
 
 export function Checkbox({

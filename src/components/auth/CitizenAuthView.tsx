@@ -1,18 +1,9 @@
 'use client'
 
 import { Field, FieldLabel } from '@ui-sdk/react/field'
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  ArrowLeft01Icon,
-  CheckmarkCircle02Icon,
-  IdentityCardIcon,
-  InformationCircleIcon,
-  LockPasswordIcon,
-  Refresh01Icon,
-  ShieldCheckIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft, CircleCheck, IdCard, Info, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { ActionButton, Button } from '@/components/controls'
 import { TextField, TextFieldError } from '@/components/controls/text-field'
@@ -35,6 +26,8 @@ export function CitizenAuthView() {
   const [error, setError] = useState('')
   const [expiresAt, setExpiresAt] = useState<string | null>(null)
   const [resending, setResending] = useState(false)
+  const stepHeading = useRef<HTMLHeadingElement>(null)
+  const previousStep = useRef<Step>('npi')
 
   const otpCode = state?.settings.demoOtpCode ?? '135790'
   const validityMinutes = state?.settings.otpValidityMinutes ?? 10
@@ -42,6 +35,12 @@ export function CitizenAuthView() {
   useEffect(() => {
     if (ready && session?.role === 'citizen') router.replace('/citoyen')
   }, [ready, session, router])
+
+  useEffect(() => {
+    if (previousStep.current === step) return
+    previousStep.current = step
+    stepHeading.current?.focus()
+  }, [step])
 
   const requestOtp = async () => {
     setError('')
@@ -104,7 +103,13 @@ export function CitizenAuthView() {
         <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--brand)]" />
         Espace citoyen · Étape {step === 'npi' ? '1' : '2'} sur 2
       </p>
-      <h1 className={authTitleClass}>{step === 'npi' ? 'Identifiez-vous avec votre NPI' : 'Saisissez le code OTP'}</h1>
+      <h1
+        ref={stepHeading}
+        tabIndex={-1}
+        className={`${authTitleClass} rounded-[var(--control-radius)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none`}
+      >
+        {step === 'npi' ? 'Identifiez-vous avec votre NPI' : 'Saisissez le code OTP'}
+      </h1>
       <p className={authLeadClass}>
         {step === 'npi'
           ? 'Saisissez votre numéro personnel d’identification pour recevoir votre code à usage unique.'
@@ -126,10 +131,12 @@ export function CitizenAuthView() {
                 }`}
                 aria-current={current ? 'step' : undefined}
               >
-                {done ? <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" /> : index + 1}
+                {done ? <CircleCheck className="size-4" aria-hidden /> : index + 1}
               </span>
               <span className={`truncate text-[12.5px] font-semibold ${current || done ? 'text-[var(--ink)]' : 'text-[var(--muted)]'}`}>
                 {item.label}
+                {done ? <span className="sr-only"> (étape terminée)</span> : null}
+                {!current && !done ? <span className="sr-only"> (étape à venir)</span> : null}
               </span>
               {index === 0 ? <span aria-hidden className="h-px flex-1 bg-[var(--line-strong)]" /> : null}
             </li>
@@ -137,9 +144,22 @@ export function CitizenAuthView() {
         })}
       </ol>
 
+      <div
+        className="dec-step-progress mt-4"
+        role="progressbar"
+        aria-label="Progression de la connexion"
+        aria-valuemin={1}
+        aria-valuemax={2}
+        aria-valuenow={step === 'npi' ? 1 : 2}
+        aria-valuetext={`Étape ${step === 'npi' ? 1 : 2} sur 2`}
+      >
+        <span style={{ width: step === 'npi' ? '50%' : '100%' }} />
+      </div>
+
       {step === 'npi' ? (
         <form
-          className="mt-6 flex flex-col gap-4"
+          key="request-otp"
+          className="dec-step-enter mt-6 flex flex-col gap-4"
           noValidate
           onSubmit={(event) => {
             event.preventDefault()
@@ -163,7 +183,7 @@ export function CitizenAuthView() {
                 setNpi(next.replace(/\D/g, '').slice(0, 13))
                 if (error) setError('')
               }}
-              start={<HugeiconsIcon icon={IdentityCardIcon} />}
+              start={<IdCard />}
               clearLabel="Effacer le NPI"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? 'npi-error' : 'npi-help'}
@@ -203,7 +223,8 @@ export function CitizenAuthView() {
         </form>
       ) : (
         <form
-          className="mt-6 flex flex-col gap-4"
+          key="verify-otp"
+          className="dec-step-enter mt-6 flex flex-col gap-4"
           noValidate
           onSubmit={(event) => {
             event.preventDefault()
@@ -211,7 +232,7 @@ export function CitizenAuthView() {
           }}
         >
           <div className="dec-alert dec-alert-brand">
-            <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0" />
+            <Info className="mt-0.5 size-4 shrink-0" />
             <div className="min-w-0">
               <p className="font-semibold">Code OTP pour cette connexion</p>
               <p className="mt-1 font-mono text-[24px] leading-none font-bold tracking-[0.28em] text-[var(--ink)] select-all">
@@ -231,14 +252,13 @@ export function CitizenAuthView() {
               pattern="[0-9]{6}"
               maxLength={6}
               required
-              autoFocus
               placeholder="••••••"
               value={code}
               onValueChange={(next) => {
                 setCode(next.replace(/\D/g, '').slice(0, 6))
                 if (error) setError('')
               }}
-              start={<HugeiconsIcon icon={LockPasswordIcon} />}
+              start={<LockKeyhole />}
               clearLabel="Effacer le code"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? 'otp-error' : undefined}
@@ -277,7 +297,7 @@ export function CitizenAuthView() {
               }}
               className={backLinkClass}
             >
-              <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+              <ArrowLeft className="size-4" />
               Modifier le NPI
             </Button>
             <Button
@@ -285,13 +305,13 @@ export function CitizenAuthView() {
               disabled={resending}
               className={`${textActionClass} disabled:opacity-50`}
             >
-              <HugeiconsIcon icon={Refresh01Icon} className={`size-4 ${resending ? 'animate-spin motion-reduce:animate-none' : ''}`} />
+              <RefreshCw className={`size-4 ${resending ? 'animate-spin motion-reduce:animate-none' : ''}`} />
               {resending ? 'Nouveau code en cours' : 'Demander un nouveau code'}
             </Button>
           </div>
 
           <p className={authHintClass}>
-            <HugeiconsIcon icon={ShieldCheckIcon} className="mr-1.5 inline size-4 align-[-3px] text-[var(--brand-ink)]" />
+            <ShieldCheck className="mr-1.5 inline size-4 align-[-3px] text-[var(--brand-ink)]" />
             Après 5 codes erronés ou à l’expiration, demandez un nouveau code.
           </p>
         </form>

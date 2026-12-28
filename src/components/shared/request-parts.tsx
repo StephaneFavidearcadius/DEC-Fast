@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { CheckmarkCircle02Icon, Download04Icon, Loading03Icon } from '@hugeicons/core-free-icons'
+import { CircleCheck, Download, LoaderCircle } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button } from '@/components/controls'
@@ -48,7 +47,7 @@ export function CitizenProgress({ status }: { status: RequestRecord['status'] })
                     : 'bg-[var(--soft-strong)] text-[var(--muted)]'
               }`}
             >
-              {done ? <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" /> : entry.step}
+              {done ? <CircleCheck className="size-4" /> : entry.step}
             </span>
             <span className="min-w-0">
               <span className={`block text-[13px] leading-snug font-semibold ${current ? 'text-[var(--brand-ink)]' : done ? 'text-[var(--ink)]' : 'text-[var(--muted)]'}`}>
@@ -125,9 +124,9 @@ export function DownloadPdfButton({
       className={`${primaryButtonClass} ${compact ? 'dec-btn-sm' : ''} ${className}`}
     >
       {busy ? (
-        <HugeiconsIcon icon={Loading03Icon} className="size-4 animate-spin motion-reduce:animate-none" />
+        <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" />
       ) : (
-        <HugeiconsIcon icon={Download04Icon} className="size-4" />
+        <Download className="size-4" />
       )}
       {busy ? 'Préparation du PDF' : compact ? 'PDF' : 'Télécharger le PDF'}
     </Button>

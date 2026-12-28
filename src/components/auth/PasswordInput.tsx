@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { EyeIcon, EyeOffIcon, LockPasswordIcon } from '@hugeicons/core-free-icons'
+import { Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button } from '@/components/controls'
@@ -16,7 +15,7 @@ export function PasswordInput({ clearLabel = 'Effacer le mot de passe', ...props
     <TextField
       {...props}
       type={visible ? 'text' : 'password'}
-      start={<HugeiconsIcon icon={LockPasswordIcon} />}
+      start={<LockKeyhole />}
       clearLabel={clearLabel}
       end={
         <Button
@@ -25,7 +24,7 @@ export function PasswordInput({ clearLabel = 'Effacer le mot de passe', ...props
           aria-pressed={visible}
           className="grid size-11 shrink-0 place-items-center rounded-[var(--control-radius)] text-[var(--muted)] transition-colors hover:bg-[var(--soft-strong)] hover:text-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none"
         >
-          <HugeiconsIcon icon={visible ? EyeOffIcon : EyeIcon} className="size-4" />
+          {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
         </Button>
       }
     />

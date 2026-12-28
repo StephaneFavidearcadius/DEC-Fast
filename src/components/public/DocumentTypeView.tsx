@@ -1,15 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  Attachment01Icon,
-  InformationCircleIcon,
-  Note01Icon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft, ArrowRight, CircleCheck, Clock, Info, Paperclip, StickyNote } from 'lucide-react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 
@@ -34,7 +25,7 @@ export function DocumentTypeView() {
     return (
       <div className="mx-auto w-full max-w-[900px] px-4 py-10 sm:px-6 lg:px-8">
         <EmptyState
-          icon={<HugeiconsIcon icon={InformationCircleIcon} className="size-5" />}
+          icon={<Info className="size-5" />}
           title="Document indisponible"
           description="Ce type de document n’existe pas ou n’est plus proposé dans le catalogue."
         >
@@ -65,7 +56,7 @@ export function DocumentTypeView() {
         href="/documents"
         className={backLinkClass}
       >
-        <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+        <ArrowLeft className="size-4" />
         Catalogue des documents
       </Link>
 
@@ -76,7 +67,7 @@ export function DocumentTypeView() {
       >
         <Button onClick={startRequest} className={`${primaryButtonClass} dec-btn-lg`}>
           {session?.role === 'citizen' ? 'Déposer une demande' : 'Commencer une demande'}
-          <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+          <ArrowRight className="size-4" />
         </Button>
         <p className="text-center text-[12px] text-[var(--muted)] lg:text-right">
           {session?.role === 'citizen'
@@ -90,7 +81,7 @@ export function DocumentTypeView() {
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
-                <HugeiconsIcon icon={Note01Icon} className="size-5" />
+                <StickyNote className="size-5" />
               </span>
               <div>
                 <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Conditions</h2>
@@ -100,7 +91,7 @@ export function DocumentTypeView() {
             <ul className="mt-4 flex flex-col gap-2.5">
               {type.conditions.map((condition) => (
                 <li key={condition} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-[var(--ink)]">
-                  <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
+                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
                   <span>{condition}</span>
                 </li>
               ))}
@@ -110,7 +101,7 @@ export function DocumentTypeView() {
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
-                <HugeiconsIcon icon={Note01Icon} className="size-5" />
+                <StickyNote className="size-5" />
               </span>
               <div>
                 <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Informations demandées</h2>
@@ -145,7 +136,7 @@ export function DocumentTypeView() {
           <Panel className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
-                <HugeiconsIcon icon={Attachment01Icon} className="size-5" />
+                <Paperclip className="size-5" />
               </span>
               <div>
                 <h2 className="text-[18px] font-semibold tracking-[-0.02em]">Pièces justificatives</h2>
@@ -195,14 +186,14 @@ export function DocumentTypeView() {
             </div>
             <dl className="mt-5 flex flex-col gap-4 text-[13px]">
               <div className="flex items-start gap-2.5">
-                <HugeiconsIcon icon={Clock01Icon} className="mt-0.5 size-4 shrink-0 text-[var(--muted)]" />
+                <Clock className="mt-0.5 size-4 shrink-0 text-[var(--muted)]" />
                 <div>
                   <dt className="text-[var(--muted)]">Délai indicatif</dt>
                   <dd className="font-semibold">{type.processingDays} jours ouvrés</dd>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--muted)]" />
+                <Info className="mt-0.5 size-4 shrink-0 text-[var(--muted)]" />
                 <div>
                   <dt className="text-[var(--muted)]">Frais indicatifs</dt>
                   <dd className="font-semibold">{type.demoFee > 0 ? `${type.demoFee.toLocaleString('fr-FR')} FCFA` : 'Aucun frais'}</dd>

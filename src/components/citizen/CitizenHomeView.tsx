@@ -1,14 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  AlertCircleIcon,
-  ArrowRight01Icon,
-  Download04Icon,
-  File01Icon,
-  PlusSignIcon,
-  QrCode01Icon,
-} from '@hugeicons/core-free-icons'
+import { ArrowRight, CircleAlert, Download, FileText, Plus, QrCode } from 'lucide-react'
 import Link from 'next/link'
 
 import { EmptyState, PageLead, PageLoading, Panel, StatCard, primaryButtonClass, secondaryButtonClass, textActionClass } from '@/components/layout/ui'
@@ -40,12 +32,12 @@ export function CitizenHomeView() {
         description="Retrouvez vos demandes de documents, les compléments éventuels à fournir et les PDF disponibles au téléchargement."
       >
         <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
-          <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
+          <Plus className="size-4" />
           Nouvelle demande
         </Link>
         <Link href="/citoyen/demandes" className={secondaryButtonClass}>
           Toutes mes demandes
-          <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+          <ArrowRight className="size-4" />
         </Link>
       </PageLead>
 
@@ -54,25 +46,25 @@ export function CitizenHomeView() {
           label="Demandes en cours"
           value={String(open.length)}
           caption="Dossiers en vérification, traitement ou préparation"
-          icon={<HugeiconsIcon icon={File01Icon} className="size-4" />}
+          icon={<FileText className="size-4" />}
         />
         <StatCard
           label="En attente de complément"
           value={String(waiting.length)}
           caption={waiting.length > 0 ? 'Une pièce ou une précision est attendue' : 'Aucune action requise de votre part'}
-          icon={<HugeiconsIcon icon={AlertCircleIcon} className="size-4" />}
+          icon={<CircleAlert className="size-4" />}
         />
         <StatCard
           label="Documents disponibles"
           value={String(documents.length)}
           caption="PDF téléchargeables"
-          icon={<HugeiconsIcon icon={Download04Icon} className="size-4" />}
+          icon={<Download className="size-4" />}
         />
         <StatCard
           label="Notifications non lues"
           value={String(unread.length)}
           caption={`${notifications.length} notification${notifications.length > 1 ? 's' : ''} au total`}
-          icon={<HugeiconsIcon icon={QrCode01Icon} className="size-4" />}
+          icon={<QrCode className="size-4" />}
         />
       </div>
 
@@ -91,12 +83,12 @@ export function CitizenHomeView() {
           {requests.length === 0 ? (
             <div className="mt-5">
               <EmptyState
-                icon={<HugeiconsIcon icon={File01Icon} className="size-5" />}
+                icon={<FileText className="size-5" />}
                 title="Aucune demande pour le moment"
                 description="Déposez votre première demande : choisissez un type de document, renseignez le formulaire et transmettez vos pièces."
               >
                 <Link href="/citoyen/demandes/nouvelle" className={primaryButtonClass}>
-                  <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
+                  <Plus className="size-4" />
                   Déposer une demande
                 </Link>
               </EmptyState>
@@ -124,7 +116,7 @@ export function CitizenHomeView() {
                           {timeAgo(request.updatedAt)}
                         </span>
                       </span>
-                      <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 shrink-0 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="size-4 shrink-0 text-[var(--muted)] transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   </li>
                 )

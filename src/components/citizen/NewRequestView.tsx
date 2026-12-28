@@ -1,18 +1,21 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  AlertCircleIcon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  Attachment01Icon,
-  Cancel01Icon,
-  CheckmarkCircle02Icon,
-  Delete02Icon,
-  FileUploadIcon,
-  InformationCircleIcon,
-  Upload04Icon,
-} from '@hugeicons/core-free-icons'
+  ArrowLeft,
+  ArrowRight,
+  CircleAlert,
+  CircleCheck,
+  FileUp,
+  GraduationCap,
+  Info,
+  Paperclip,
+  StickyNote,
+  Trash2,
+  Upload,
+  UserRound,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -68,12 +71,80 @@ type DraftShape = {
   step?: Step
 }
 
-const STEPS: { step: Step; label: string; hint: string }[] = [
-  { step: 1, label: 'Document', hint: 'Choisir le type de document' },
-  { step: 2, label: 'Informations', hint: 'Renseigner le formulaire' },
-  { step: 3, label: 'Pièces', hint: 'Joindre les justificatifs demandés' },
-  { step: 4, label: 'Vérification', hint: 'Relire et soumettre la demande' },
+const STEPS: { step: Step; label: string; hint: string; objective: string }[] = [
+  {
+    step: 1,
+    label: 'Document',
+    hint: 'Choisir le type de document',
+    objective: 'Choisissez le document à demander parmi le catalogue actif.',
+  },
+  {
+    step: 2,
+    label: 'Informations',
+    hint: 'Renseigner le formulaire',
+    objective: 'Renseignez les informations qui figureront sur votre document.',
+  },
+  {
+    step: 3,
+    label: 'Pièces',
+    hint: 'Joindre les justificatifs demandés',
+    objective: 'Joignez les justificatifs demandés pour permettre la vérification.',
+  },
+  {
+    step: 4,
+    label: 'Vérification',
+    hint: 'Relire et soumettre la demande',
+    objective: 'Relisez votre demande puis soumettez-la pour lancer le traitement.',
+  },
 ]
+
+type FieldGroup = {
+  id: string
+  title: string
+  description: string
+  icon: LucideIcon
+  fields: FormField[]
+}
+
+const stepTitleClass =
+  'rounded-[var(--control-radius)] text-[18px] font-semibold tracking-[-0.02em] focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] focus-visible:outline-none'
+
+const IDENTITY_KEYS = new Set(['lastName', 'firstNames', 'birthDate', 'birthPlace'])
+
+function groupFormFields(fields: FormField[]): FieldGroup[] {
+  const identity = fields.filter((field) => IDENTITY_KEYS.has(field.key))
+  const notes = fields.filter((field) => field.key === 'notes')
+  const exam = fields.filter((field) => !IDENTITY_KEYS.has(field.key) && field.key !== 'notes')
+  const groups: FieldGroup[] = []
+  if (identity.length > 0) {
+    groups.push({
+      id: 'identity',
+      title: 'Identité du demandeur',
+      description: 'Les informations personnelles telles qu’elles apparaissent sur vos pièces.',
+      icon: UserRound,
+      fields: identity,
+    })
+  }
+  if (exam.length > 0) {
+    groups.push({
+      id: 'exam',
+      title: 'Examen ou scolarité',
+      description: 'Les références de votre parcours scolaire ou de l’examen concerné.',
+      icon: GraduationCap,
+      fields: exam,
+    })
+  }
+  if (notes.length > 0) {
+    groups.push({
+      id: 'notes',
+      title: 'Précisions facultatives',
+      description: 'Ajoutez si besoin une information utile au service instructeur.',
+      icon: StickyNote,
+      fields: notes,
+    })
+  }
+  return groups
+}
 
 function readDraft(): DraftShape | null {
   try {
@@ -99,8 +170,12 @@ export function NewRequestView() {
   const [formError, setFormError] = useState('')
   const [draftRestored, setDraftRestored] = useState(false)
   const [savedAt, setSavedAt] = useState<string | null>(null)
+  const [submittedRequest, setSubmittedRequest] = useState<{ id: string; reference: string } | null>(null)
   const initialised = useRef(false)
   const submitted = useRef(false)
+  const stepHeading = useRef<HTMLHeadingElement>(null)
+  const previousStep = useRef(step)
+  const redirectTimer = useRef<number | null>(null)
 
   const activeTypes = useMemo(
     () => (state ? state.documentTypes.filter((item) => item.isActive) : []),
@@ -151,6 +226,18 @@ export function NewRequestView() {
       // Le brouillon local est optionnel.
     }
   }, [state, typeId, type, data, retrieval, files, step])
+
+  useEffect(() => {
+    if (previousStep.current === step) return
+    previousStep.current = step
+    stepHeading.current?.focus({ preventScroll: false })
+  }, [step])
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimer.current !== null) window.clearTimeout(redirectTimer.current)
+    }
+  }, [])
 
   if (!state) return <PageLoading label="Préparation du formulaire de demande" />
 
@@ -302,7 +389,12 @@ export function NewRequestView() {
     toast.success('Demande soumise', {
       description: `Référence ${result.value.request.reference}. Vous pouvez suivre son traitement depuis votre espace.`,
     })
-    router.push(`/citoyen/demandes/${result.value.request.id}`)
+    setSubmittedRequest({ id: result.value.request.id, reference: result.value.request.reference })
+    if (redirectTimer.current !== null) window.clearTimeout(redirectTimer.current)
+    redirectTimer.current = window.setTimeout(() => {
+      redirectTimer.current = null
+      router.push(`/citoyen/demandes/${result.value.request.id}`)
+    }, 900)
     return result
   }
 
@@ -327,6 +419,32 @@ export function NewRequestView() {
     )
   }
 
+  if (submittedRequest) {
+    return (
+      <div className="flex flex-col gap-5" data-reveal-skip>
+        <Panel className="flex flex-col items-center px-6 py-12 text-center sm:py-16">
+          <span className="dec-pop-in grid size-16 place-items-center rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+            <CircleCheck className="size-8" aria-hidden />
+          </span>
+          <h2 className="mt-5 text-[22px] font-semibold tracking-[-0.025em]">Demande soumise avec succès</h2>
+          <p className="mt-2 max-w-[48ch] text-[13.5px] leading-relaxed text-[var(--muted)]">
+            Votre demande a bien été enregistrée. Vous allez être redirigé vers son suivi détaillé dans un instant.
+          </p>
+          <p className="mt-4 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--soft)] px-3 py-1.5 font-mono text-[12.5px] font-semibold text-[var(--ink)]">
+            {submittedRequest.reference}
+          </p>
+        </Panel>
+      </div>
+    )
+  }
+
+  const currentStep = STEPS[step - 1]
+  const progress = Math.round((step / STEPS.length) * 100)
+  const requiredFields = type ? type.formFields.filter((field) => field.required) : []
+  const filledRequiredFields = requiredFields.filter((field) => (data[field.key] ?? '').trim().length > 0).length
+  const requiredPieces = type ? type.requiredDocuments.filter((doc) => doc.required) : []
+  const providedRequiredPieces = requiredPieces.filter((doc) => files[doc.code]).length
+
   return (
     <div className="flex flex-col gap-5">
       <PageLead
@@ -335,7 +453,7 @@ export function NewRequestView() {
         description="Quatre étapes : choisissez le document, renseignez les informations demandées, joignez les pièces justificatives puis relisez avant de soumettre."
       >
         <Link href="/citoyen/demandes" className={secondaryButtonClass}>
-          <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+          <ArrowLeft className="size-4" />
           Mes demandes
         </Link>
       </PageLead>
@@ -343,18 +461,41 @@ export function NewRequestView() {
       {draftRestored ? (
         <div className="dec-alert dec-alert-brand flex-wrap items-center justify-between">
           <span className="flex items-start gap-2">
-            <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0" />
+            <Info className="mt-0.5 size-4 shrink-0" />
             <span>
               <span className="font-semibold">Brouillon local restauré.</span> Vous pouvez poursuivre votre demande là où
               vous l’aviez laissée. Ce brouillon reste uniquement dans ce navigateur.
             </span>
           </span>
           <Button onClick={clearDraft} className={`${secondaryButtonClass} dec-btn-sm`}>
-            <HugeiconsIcon icon={Delete02Icon} className="size-3.5" />
+            <Trash2 className="size-3.5" />
             Recommencer
           </Button>
         </div>
       ) : null}
+
+      <div className="dec-card p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <p className="text-[12px] font-semibold tracking-[0.12em] text-[var(--brand-ink)] uppercase">
+            Étape {step} sur {STEPS.length}
+          </p>
+          <p className="text-[12px] font-medium text-[var(--muted)] tabular-nums">{progress} % du formulaire</p>
+        </div>
+        <div
+          className="dec-step-progress mt-2.5"
+          role="progressbar"
+          aria-label="Progression du formulaire"
+          aria-valuemin={1}
+          aria-valuemax={STEPS.length}
+          aria-valuenow={step}
+          aria-valuetext={`Étape ${step} sur ${STEPS.length}`}
+        >
+          <span style={{ width: `${progress}%` }} />
+        </div>
+        <p className="mt-2.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
+          <span className="font-semibold text-[var(--ink)]">{currentStep.label} :</span> {currentStep.objective}
+        </p>
+      </div>
 
       <ol className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4" aria-label="Étapes de la demande">
         {STEPS.map((item) => {
@@ -388,7 +529,7 @@ export function NewRequestView() {
                         : 'bg-[var(--soft-strong)] text-[var(--muted)]'
                   }`}
                 >
-                  {done ? <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" /> : item.step}
+                  {done ? <CircleCheck className="size-4" /> : item.step}
                 </span>
                 <span className="min-w-0">
                   <span className={`block text-[13.5px] leading-snug font-semibold ${current ? 'text-[var(--brand-ink)]' : 'text-[var(--ink)]'}`}>
@@ -403,17 +544,20 @@ export function NewRequestView() {
       </ol>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <Panel className="min-w-0 p-5 sm:p-6">
+        <Panel className="min-w-0 p-5 sm:p-6" data-reveal-skip>
           {formError ? (
             <div role="alert" className="dec-alert dec-alert-danger mb-5 font-medium">
-              <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+              <CircleAlert className="mt-0.5 size-4 shrink-0" />
               {formError}
             </div>
           ) : null}
 
+          <div key={step} className="dec-step-enter" data-reveal-skip>
           {step === 1 ? (
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em]">1. Choisissez le document</h2>
+              <h2 ref={stepHeading} tabIndex={-1} className={stepTitleClass}>
+                1. Choisissez le document
+              </h2>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
                 Seuls les documents actifs sont proposés. Les conditions, délais et frais affichés sont indicatifs.
               </p>
@@ -445,7 +589,7 @@ export function NewRequestView() {
                           </span>
                         </span>
                         {selected ? (
-                          <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-5 shrink-0 text-[var(--brand)]" />
+                          <CircleCheck className="size-5 shrink-0 text-[var(--brand)]" />
                         ) : null}
                       </span>
                       <span className="mt-3 line-clamp-3 text-[12.5px] leading-relaxed text-[var(--muted)]">{item.description}</span>
@@ -464,36 +608,62 @@ export function NewRequestView() {
           {step === 2 && type ? (
             <div>
               <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--brand-ink)] uppercase">{type.category}</p>
-              <h2 className="mt-1 text-[18px] font-semibold tracking-[-0.02em]">2. Informations pour « {type.shortName} »</h2>
+              <h2 ref={stepHeading} tabIndex={-1} className={`${stepTitleClass} mt-1`}>
+                2. Informations pour « {type.shortName} »
+              </h2>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
                 Renseignez les informations demandées. Elles seront reportées sur le PDF du document.
               </p>
               <div className="mt-5 flex flex-col gap-4">
-                {type.formFields.map((field) => (
-                  <DynamicField
-                    key={field.key}
-                    field={field}
-                    value={data[field.key] ?? ''}
-                    error={fieldErrors[field.key]}
-                    onChange={(value) => {
-                      setData((current) => ({ ...current, [field.key]: value }))
-                      if (fieldErrors[field.key]) {
-                        setFieldErrors((current) => {
-                          const next = { ...current }
-                          delete next[field.key]
-                          return next
-                        })
-                      }
-                    }}
-                  />
-                ))}
+                {groupFormFields(type.formFields).map((group) => {
+                  const GroupIcon = group.icon
+                  return (
+                    <section
+                      key={group.id}
+                      className="rounded-[var(--card-radius)] border border-[var(--line)] bg-[var(--surface-2)] p-4 sm:p-5"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                          <GroupIcon className="size-4" aria-hidden />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="text-[13.5px] font-semibold tracking-[-0.01em]">{group.title}</h3>
+                          <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted)]">{group.description}</p>
+                        </div>
+                      </div>
+                      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                        {group.fields.map((field) => (
+                          <div key={field.key} className={field.type === 'textarea' ? 'sm:col-span-2' : undefined}>
+                            <DynamicField
+                              field={field}
+                              value={data[field.key] ?? ''}
+                              error={fieldErrors[field.key]}
+                              onChange={(value) => {
+                                setData((current) => ({ ...current, [field.key]: value }))
+                                if (fieldErrors[field.key]) {
+                                  setFieldErrors((current) => {
+                                    const next = { ...current }
+                                    delete next[field.key]
+                                    return next
+                                  })
+                                }
+                              }}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  )
+                })}
               </div>
             </div>
           ) : null}
 
           {step === 3 && type ? (
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em]">3. Mode de récupération et pièces</h2>
+              <h2 ref={stepHeading} tabIndex={-1} className={stepTitleClass}>
+                3. Mode de récupération et pièces
+              </h2>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
                 Formats acceptés : {state.settings.allowedExtensions.map((extension) => `.${extension}`).join(', ')} ·{' '}
                 {state.settings.maxFileSizeMb} Mo maximum par fichier. Les fichiers ne sont pas envoyés : seules leurs
@@ -581,7 +751,7 @@ export function NewRequestView() {
                         {picked ? (
                           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5">
                             <span className="flex min-w-0 items-center gap-2">
-                              <HugeiconsIcon icon={Attachment01Icon} className="size-4 shrink-0 text-[var(--brand-ink)]" />
+                              <Paperclip className="size-4 shrink-0 text-[var(--brand-ink)]" />
                               <span className="min-w-0">
                                 <span className="block truncate text-[12.5px] font-semibold text-[var(--ink)]">{picked.originalFilename}</span>
                                 <span className="block text-[11px] text-[var(--muted)]">{formatBytes(picked.fileSize)}</span>
@@ -591,7 +761,7 @@ export function NewRequestView() {
                               onClick={() => removeFile(requirement.code)}
                               className="dec-btn dec-btn-ghost-danger dec-btn-sm"
                             >
-                              <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
+                              <X className="size-3.5" />
                               Retirer
                             </Button>
                           </div>
@@ -613,7 +783,7 @@ export function NewRequestView() {
                             className="inline-flex"
                           >
                             <FileInputTrigger className="dec-btn dec-btn-secondary dec-btn-sm dec-file-trigger">
-                              <HugeiconsIcon icon={picked ? Upload04Icon : FileUploadIcon} className="size-4" />
+                              {picked ? <Upload className="size-4" /> : <FileUp className="size-4" />}
                               {picked ? 'Remplacer le fichier' : 'Choisir un fichier'}
                             </FileInputTrigger>
                           </FileInput>
@@ -635,11 +805,38 @@ export function NewRequestView() {
 
           {step === 4 && type ? (
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em]">4. Vérifiez avant de soumettre</h2>
+              <h2 ref={stepHeading} tabIndex={-1} className={stepTitleClass}>
+                4. Vérifiez avant de soumettre
+              </h2>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted)]">
-                Relisez les informations ci-dessous. Après soumission, la demande entre dans le circuit de traitement de
-                traitement et vous pourrez suivre chaque étape.
+                Relisez les informations ci-dessous. Après soumission, la demande entre dans le circuit de traitement et
+                vous pourrez suivre chaque étape.
               </p>
+
+              <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+                {[
+                  { label: 'Document choisi', value: type.shortName },
+                  {
+                    label: 'Informations',
+                    value: `${type.formFields.filter((field) => field.required).length} champs obligatoires`,
+                  },
+                  {
+                    label: 'Pièces fournies',
+                    value: `${filesPayload().length} sur ${type.requiredDocuments.length}`,
+                  },
+                ].map((item) => (
+                  <li
+                    key={item.label}
+                    className="flex items-start gap-2 rounded-[var(--control-radius)] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5"
+                  >
+                    <CircleCheck className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" aria-hidden />
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-medium text-[var(--muted)]">{item.label}</span>
+                      <span className="block text-[12.5px] font-semibold text-[var(--ink)]">{item.value}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
               <section className="mt-5">
                 <h3 className="text-[12.5px] font-semibold tracking-[0.08em] text-[var(--muted)] uppercase">Document demandé</h3>
@@ -691,7 +888,7 @@ export function NewRequestView() {
                         </span>
                         {picked ? (
                           <span className="flex min-w-0 items-center gap-2 text-[12.5px] text-[var(--ink)]">
-                            <HugeiconsIcon icon={Attachment01Icon} className="size-4 shrink-0 text-[var(--brand-ink)]" />
+                            <Paperclip className="size-4 shrink-0 text-[var(--brand-ink)]" />
                             <span className="max-w-[240px] truncate font-medium">{picked.originalFilename}</span>
                             <span className="shrink-0 text-[var(--muted)]">({formatBytes(picked.fileSize)})</span>
                           </span>
@@ -720,11 +917,12 @@ export function NewRequestView() {
               </div>
             </div>
           ) : null}
+          </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-5">
             {step > 1 ? (
               <Button onClick={goPrevious} className={secondaryButtonClass}>
-                <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+                <ArrowLeft className="size-4" />
                 Étape précédente
               </Button>
             ) : (
@@ -734,7 +932,7 @@ export function NewRequestView() {
             {step < 4 ? (
               <Button onClick={goNext} className={primaryButtonClass}>
                 Continuer
-                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+                <ArrowRight className="size-4" />
               </Button>
             ) : (
               <ActionButton
@@ -782,6 +980,44 @@ export function NewRequestView() {
                     </dd>
                   </div>
                 </dl>
+                <div className="mt-4 border-t border-[var(--line)] pt-3">
+                  <p className="text-[11px] font-semibold tracking-[0.1em] text-[var(--muted)] uppercase">Avancement</p>
+                  <ul className="mt-2 flex flex-col gap-1.5 text-[12px] leading-snug">
+                    <li className="flex items-start gap-2">
+                      <CircleCheck className="mt-0.5 size-3.5 shrink-0 text-[var(--brand)]" aria-hidden />
+                      <span>
+                        <span className="font-semibold text-[var(--ink)]">Document :</span>{' '}
+                        <span className="text-[var(--muted)]">{type.shortName}</span>
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      {requiredFields.length > 0 && filledRequiredFields === requiredFields.length ? (
+                        <CircleCheck className="mt-0.5 size-3.5 shrink-0 text-[var(--brand)]" aria-hidden />
+                      ) : (
+                        <span aria-hidden className="mt-1 size-3.5 shrink-0 rounded-full border border-[var(--line-strong)]" />
+                      )}
+                      <span>
+                        <span className="font-semibold text-[var(--ink)]">Informations :</span>{' '}
+                        <span className="text-[var(--muted)]">
+                          {filledRequiredFields} sur {requiredFields.length} champs obligatoires
+                        </span>
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      {requiredPieces.length > 0 && providedRequiredPieces === requiredPieces.length ? (
+                        <CircleCheck className="mt-0.5 size-3.5 shrink-0 text-[var(--brand)]" aria-hidden />
+                      ) : (
+                        <span aria-hidden className="mt-1 size-3.5 shrink-0 rounded-full border border-[var(--line-strong)]" />
+                      )}
+                      <span>
+                        <span className="font-semibold text-[var(--ink)]">Pièces :</span>{' '}
+                        <span className="text-[var(--muted)]">
+                          {providedRequiredPieces} sur {requiredPieces.length} obligatoires fournies
+                        </span>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
                 <p className="mt-3 text-[11.5px] leading-relaxed text-[var(--faint)]">{type.feeNote}</p>
               </div>
             ) : (
@@ -807,7 +1043,7 @@ export function NewRequestView() {
 
           <Panel className="p-5">
             <p className="flex items-center gap-2 text-[12.5px] font-semibold">
-              <HugeiconsIcon icon={InformationCircleIcon} className="size-4 text-[var(--brand-ink)]" />
+              <Info className="size-4 text-[var(--brand-ink)]" />
               Brouillon local
             </p>
             <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted)]">

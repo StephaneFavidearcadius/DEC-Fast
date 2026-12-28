@@ -1,9 +1,13 @@
-import type { ReactNode } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 
 import type { StatusTone } from '@/lib/decfast/workflow'
 
-export function Panel({ className = '', children }: { className?: string; children: ReactNode }) {
-  return <section className={`dec-panel min-w-0 ${className}`}>{children}</section>
+export function Panel({ className = '', children, ...rest }: HTMLAttributes<HTMLElement> & { className?: string; children: ReactNode }) {
+  return (
+    <section {...rest} className={`dec-panel min-w-0 ${className}`}>
+      {children}
+    </section>
+  )
 }
 
 type PageLeadProps = {

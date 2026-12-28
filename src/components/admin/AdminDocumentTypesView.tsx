@@ -1,13 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  Add01Icon,
-  CheckmarkCircle02Icon,
-  Edit02Icon,
-  InformationCircleIcon,
-  PlusSignIcon,
-} from '@hugeicons/core-free-icons'
+import { CircleCheck, Info, Pencil, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import { Button, Tabs, type TabOption } from '@/components/controls'
@@ -86,7 +79,7 @@ export function AdminDocumentTypesView() {
         description="Activez ou désactivez un document, ajustez ses conditions, ses champs de formulaire et les pièces justificatives attendues. Les demandes déjà déposées conservent la configuration de leur dossier."
       >
         <Button onClick={openCreate} className={primaryButtonClass}>
-          <HugeiconsIcon icon={Add01Icon} className="size-4" />
+          <Plus className="size-4" />
           Nouveau type de document
         </Button>
       </PageLead>
@@ -151,7 +144,7 @@ export function AdminDocumentTypesView() {
                     </div>
                   </div>
                   <Button onClick={() => openEdit(type)} className={`${secondaryButtonClass} dec-btn-sm`}>
-                    <HugeiconsIcon icon={Edit02Icon} className="size-3.5" />
+                    <Pencil className="size-3.5" />
                     Modifier
                   </Button>
                 </div>
@@ -214,7 +207,7 @@ export function AdminDocumentTypesView() {
                     />
                   </div>
                   <Button onClick={() => openEdit(type)} className={textActionClass}>
-                    <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
+                    <Plus className="size-3.5" />
                     Configuration complète
                   </Button>
                 </div>
@@ -227,7 +220,7 @@ export function AdminDocumentTypesView() {
       <Panel className="flex flex-col gap-3 p-4 sm:p-5">
         <InfoNote>
           <span className="flex items-start gap-2.5">
-            <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
+            <Info className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
             <span>
               <span className="font-semibold text-[var(--ink)]">Effet de la désactivation :</span> un type inactif disparaît du
               catalogue public et ne peut plus être choisi pour une nouvelle demande. Les demandes déjà déposées restent
@@ -236,7 +229,7 @@ export function AdminDocumentTypesView() {
           </span>
         </InfoNote>
         <p className="flex items-start gap-2.5 px-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
-          <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
+          <CircleCheck className="mt-0.5 size-4 shrink-0 text-[var(--brand-ink)]" />
           <span>
             Chaque création, modification, activation ou désactivation est tracée dans le journal d’audit avec l’auteur et
             l’horodatage.

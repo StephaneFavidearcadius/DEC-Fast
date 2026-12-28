@@ -1,8 +1,7 @@
 'use client'
 
 import { Field, FieldLabel } from '@ui-sdk/react/field'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { AlertCircleIcon, Mail01Icon, ShieldCheckIcon } from '@hugeicons/core-free-icons'
+import { CircleAlert, Mail, ShieldCheck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
@@ -82,7 +81,7 @@ export function StaffAuthView() {
               setEmail(next)
               if (error) setError('')
             }}
-            start={<HugeiconsIcon icon={Mail01Icon} />}
+            start={<Mail />}
             clearLabel="Effacer l’adresse e-mail"
             aria-invalid={fieldErrors.email ? true : undefined}
             className="w-full"
@@ -112,7 +111,7 @@ export function StaffAuthView() {
 
         {error ? (
           <p role="alert" className="dec-alert dec-alert-danger font-medium">
-            <HugeiconsIcon icon={AlertCircleIcon} className="mt-0.5 size-4 shrink-0" />
+            <CircleAlert className="mt-0.5 size-4 shrink-0" />
             {error}
           </p>
         ) : null}
@@ -133,7 +132,7 @@ export function StaffAuthView() {
 
       <div className="dec-metric mt-6 px-4 py-4">
         <p className="flex items-start gap-1.5 text-[12px] leading-relaxed text-[var(--muted)]">
-          <HugeiconsIcon icon={ShieldCheckIcon} className="mt-0.5 size-3.5 shrink-0 text-[var(--brand-ink)]" />
+          <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-[var(--brand-ink)]" />
           Après 5 tentatives échouées, la connexion à un compte est bloquée pendant 5 minutes.
         </p>
       </div>

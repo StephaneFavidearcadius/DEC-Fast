@@ -1,7 +1,6 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import { CheckmarkCircle02Icon, InboxIcon, Notification01Icon } from '@hugeicons/core-free-icons'
+import { Bell, CircleCheck, Inbox } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
@@ -96,7 +95,7 @@ export function CitizenNotificationsView() {
       >
         {unreadCount > 0 ? (
           <Button onClick={() => void markAll()} disabled={markingAll} className={secondaryButtonClass}>
-            <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" />
+            <CircleCheck className="size-4" />
             {markingAll ? 'Mise à jour' : 'Tout marquer comme lu'}
           </Button>
         ) : null}
@@ -116,7 +115,7 @@ export function CitizenNotificationsView() {
       {filtered.length === 0 ? (
         <Panel className="p-6">
           <EmptyState
-            icon={<HugeiconsIcon icon={filter === 'unread' ? CheckmarkCircle02Icon : InboxIcon} className="size-5" />}
+            icon={filter === 'unread' ? <CircleCheck className="size-5" /> : <Inbox className="size-5" />}
             title={
               filter === 'unread'
                 ? 'Aucune notification non lue'
@@ -141,6 +140,7 @@ export function CitizenNotificationsView() {
         <ul className="flex flex-col gap-2.5">
           {filtered.map((notification) => {
             const unread = !notification.readAt
+            const NotificationIcon = notificationIcon(notification.type)
             return (
               <li key={notification.id}>
                 <div
@@ -151,7 +151,7 @@ export function CitizenNotificationsView() {
                   }`}
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--surface)] text-[var(--brand-ink)] ring-1 ring-[var(--line)]">
-                    <HugeiconsIcon icon={notificationIcon(notification.type)} className="size-[18px]" />
+                    <NotificationIcon className="size-[18px]" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -184,7 +184,7 @@ export function CitizenNotificationsView() {
                         }}
                         className={`${secondaryButtonClass} dec-btn-sm`}
                       >
-                        <HugeiconsIcon icon={Notification01Icon} className="size-3.5" />
+                        <Bell className="size-3.5" />
                         Marquer comme lue
                       </Button>
                     ) : null}

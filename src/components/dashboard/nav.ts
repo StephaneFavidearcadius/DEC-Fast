@@ -1,18 +1,8 @@
-import {
-  Audit01Icon,
-  Certificate01Icon,
-  DashboardSquare01Icon,
-  File01Icon,
-  Notification03Icon,
-  PlusSignIcon,
-  Settings02Icon,
-  UserGroupIcon,
-  UserIcon,
-} from '@hugeicons/core-free-icons'
+import { Award, Bell, ClipboardList, FileText, LayoutDashboard, Plus, Settings, User, Users, type LucideIcon } from 'lucide-react'
 
 import type { Permission, Role } from '@/lib/decfast/types'
 
-export type NavIcon = typeof DashboardSquare01Icon
+export type NavIcon = LucideIcon
 
 export type NavBadge = 'citizenRequests' | 'unread' | 'openRequests'
 
@@ -29,33 +19,33 @@ export const CITIZEN_NAV: readonly NavItem[] = [
   {
     href: '/citoyen',
     label: 'Vue d’ensemble',
-    icon: DashboardSquare01Icon,
+    icon: LayoutDashboard,
     description: 'Synthèse de vos demandes, documents disponibles et notifications.',
   },
   {
     href: '/citoyen/demandes',
     label: 'Mes demandes',
-    icon: File01Icon,
+    icon: FileText,
     description: 'Suivez l’avancement de chaque demande.',
     badge: 'citizenRequests',
   },
   {
     href: '/citoyen/demandes/nouvelle',
     label: 'Nouvelle demande',
-    icon: PlusSignIcon,
+    icon: Plus,
     description: 'Déposez une nouvelle demande de document.',
   },
   {
     href: '/citoyen/notifications',
     label: 'Notifications',
-    icon: Notification03Icon,
+    icon: Bell,
     description: 'Retrouvez les messages liés à vos demandes.',
     badge: 'unread',
   },
   {
     href: '/citoyen/profil',
     label: 'Mon profil',
-    icon: UserIcon,
+    icon: User,
     description: 'Informations de votre compte citoyen.',
   },
 ]
@@ -64,41 +54,41 @@ const STAFF_NAV: readonly NavItem[] = [
   {
     href: '/admin',
     label: 'Tableau de bord',
-    icon: DashboardSquare01Icon,
+    icon: LayoutDashboard,
     description: 'Vue d’ensemble du traitement des demandes.',
   },
   {
     href: '/admin/demandes',
     label: 'Demandes',
-    icon: File01Icon,
+    icon: FileText,
     description: 'File de traitement : vérification, décisions et documents.',
     badge: 'openRequests',
   },
   {
     href: '/admin/types-documents',
     label: 'Types de documents',
-    icon: Certificate01Icon,
+    icon: Award,
     description: 'Catalogue, champs de formulaire et pièces requises.',
     permission: 'document_types.manage',
   },
   {
     href: '/admin/agents',
     label: 'Comptes agents',
-    icon: UserGroupIcon,
+    icon: Users,
     description: 'Comptes agents et administrateurs.',
     permission: 'agents.manage',
   },
   {
     href: '/admin/audit',
     label: 'Journal d’audit',
-    icon: Audit01Icon,
+    icon: ClipboardList,
     description: 'Traçabilité des actions sensibles.',
     permission: 'audit.read',
   },
   {
     href: '/admin/parametres',
     label: 'Paramètres',
-    icon: Settings02Icon,
+    icon: Settings,
     description: 'Paramètres du service et réinitialisation des données.',
     permission: 'settings.manage',
   },

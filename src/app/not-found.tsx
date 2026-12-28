@@ -1,5 +1,4 @@
-import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight01Icon, Search01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight, Search } from 'lucide-react'
 import Link from 'next/link'
 
 import { primaryButtonClass, secondaryButtonClass } from '@/components/layout/ui'
@@ -26,10 +25,10 @@ export default function NotFound() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link href="/" className={primaryButtonClass}>
             Retour à l’accueil
-            <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+            <ArrowRight className="size-4" />
           </Link>
           <Link href="/documents" className={secondaryButtonClass}>
-            <HugeiconsIcon icon={Search01Icon} className="size-4" />
+            <Search className="size-4" />
             Catalogue des documents
           </Link>
         </div>

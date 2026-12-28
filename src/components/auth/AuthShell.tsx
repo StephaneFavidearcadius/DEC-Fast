@@ -1,33 +1,25 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  ArrowLeft01Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  FileValidationIcon,
-  IdentityCardIcon,
-  ShieldCheckIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft, CircleCheck, Clock, FileCheck2, IdCard, ShieldCheck, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { backLinkClass } from '@/components/layout/ui'
 import { Brand } from '@/components/layout/theme-options'
 
-const HIGHLIGHTS = [
+const HIGHLIGHTS: { icon: LucideIcon; title: string; text: string }[] = [
   {
-    icon: IdentityCardIcon,
+    icon: IdCard,
     title: 'Identification par NPI et code OTP',
     text: 'Saisissez votre numéro personnel d’identification, puis le code à usage unique affiché à l’écran.',
   },
   {
-    icon: FileValidationIcon,
+    icon: FileCheck2,
     title: 'Suivi transparent de chaque demande',
     text: 'Dépôt des pièces, vérification par un agent, complément éventuel, acceptation, préparation puis mise à disposition.',
   },
   {
-    icon: ShieldCheckIcon,
+    icon: ShieldCheck,
     title: 'Document vérifiable par QR code',
     text: 'Chaque document délivré peut être contrôlé depuis la page publique de vérification, sans donnée personnelle.',
   },
@@ -61,23 +53,26 @@ export function AuthShell({ children, mode = 'citizen' }: { children: ReactNode;
           </p>
 
           <ul className="mt-9 flex flex-col gap-5">
-            {HIGHLIGHTS.map((item) => (
-              <li key={item.title} className="flex items-start gap-3.5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
-                  <HugeiconsIcon icon={item.icon} className="size-[18px]" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[14px] font-semibold">{item.title}</span>
-                  <span className="mt-0.5 block text-[13px] leading-relaxed text-[var(--muted)]">{item.text}</span>
-                </span>
-              </li>
-            ))}
+            {HIGHLIGHTS.map((item) => {
+              const Icon = item.icon
+              return (
+                <li key={item.title} className="flex items-start gap-3.5">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-[var(--control-radius)] bg-[var(--brand-soft)] text-[var(--brand-ink)]">
+                    <Icon className="size-[18px]" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[14px] font-semibold">{item.title}</span>
+                    <span className="mt-0.5 block text-[13px] leading-relaxed text-[var(--muted)]">{item.text}</span>
+                  </span>
+                </li>
+              )
+            })}
           </ul>
         </div>
 
         <div>
           <p className="flex items-center gap-2 border-t border-[var(--line)] pt-6 text-[12px] text-[var(--faint)]">
-            <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 shrink-0 text-[var(--brand-ink)]" />
+            <CircleCheck className="size-4 shrink-0 text-[var(--brand-ink)]" />
             Service en ligne accessible 7 jours sur 7.
           </p>
         </div>
@@ -96,7 +91,7 @@ export function AuthShell({ children, mode = 'citizen' }: { children: ReactNode;
             href="/"
             className={`${backLinkClass} hidden lg:inline-flex`}
           >
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+            <ArrowLeft className="size-4" />
             Retour à l’accueil
           </Link>
         </header>
@@ -107,7 +102,7 @@ export function AuthShell({ children, mode = 'citizen' }: { children: ReactNode;
 
         <footer className="flex flex-wrap items-center justify-between gap-2 px-5 pb-5 text-[12px] text-[var(--faint)] sm:px-8">
           <span className="inline-flex items-center gap-1.5">
-            <HugeiconsIcon icon={Clock01Icon} className="size-3.5" />
+            <Clock className="size-3.5" />
             DEC Fast · Diplômes et attestations
           </span>
         </footer>

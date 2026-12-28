@@ -2,6 +2,7 @@
 
 import { Field, FieldLabel } from '@ui-sdk/react/field'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
+import { ChevronDown } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 export type SelectFieldOption = { value: string; label: ReactNode; disabled?: boolean }
@@ -57,6 +58,7 @@ export function SelectField({
           className="dec-field dec-select flex w-full items-center justify-between gap-2 text-left font-medium data-[placeholder]:text-[var(--faint)]"
         >
           <SelectValue placeholder={placeholder} />
+          <ChevronDown className="size-4 shrink-0 text-[var(--muted)]" aria-hidden />
         </SelectTrigger>
         <SelectContent
           sideOffset={6}

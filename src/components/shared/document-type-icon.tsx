@@ -1,26 +1,21 @@
 'use client'
 
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  Certificate01Icon,
-  DiplomaIcon,
-  School01Icon,
-  Scroll01Icon,
-} from '@hugeicons/core-free-icons'
+import { Award, GraduationCap, School, ScrollText, type LucideIcon } from 'lucide-react'
 
 import type { ReactNode } from 'react'
 
 import type { DocumentTypeIcon as IconName } from '@/lib/decfast/types'
 
-const ICONS = {
-  school: School01Icon,
-  diploma: DiplomaIcon,
-  certificate: Certificate01Icon,
-  scroll: Scroll01Icon,
-} as const
+const ICONS: Record<IconName, LucideIcon> = {
+  school: School,
+  diploma: GraduationCap,
+  certificate: Award,
+  scroll: ScrollText,
+}
 
 export function DocumentTypeIcon({ icon, className = 'size-5' }: { icon: IconName; className?: string }) {
-  return <HugeiconsIcon icon={ICONS[icon] ?? DiplomaIcon} className={className} />
+  const Icon = ICONS[icon] ?? GraduationCap
+  return <Icon className={className} />
 }
 
 export function CategoryLabel({ category, children }: { category?: string; children?: ReactNode }) {
