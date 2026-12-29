@@ -98,7 +98,7 @@ export function CitizenAuthView() {
   }
 
   return (
-    <section className="dec-panel p-6 sm:p-8">
+    <section className="w-full">
       <p className={authEyebrowClass}>
         <span aria-hidden className="size-1.5 rounded-[var(--control-radius)] bg-[var(--brand)]" />
         Espace citoyen · Étape {step === 'npi' ? '1' : '2'} sur 2
